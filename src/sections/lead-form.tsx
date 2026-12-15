@@ -68,7 +68,7 @@ const RangeSelect = () => (
       name="studentRange"
       required
       defaultValue=""
-      className={FIELD_CLASS}
+      className={`${FIELD_CLASS} pr-12`}
     >
       <option value="" disabled>
         Selecione
