@@ -37,6 +37,10 @@ jobs:
 
       - run: npm run build
 
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm run test:e2e
+
       - run: npx lhci autorun --config=./lighthouserc.mobile.js
 
       - run: npx lhci autorun --config=./lighthouserc.desktop.js
