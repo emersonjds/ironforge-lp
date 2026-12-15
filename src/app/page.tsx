@@ -1,3 +1,4 @@
+import { structuredDataJson } from "@/content/structured-data";
 import { AppPreview } from "@/sections/app-preview";
 import { Comparison } from "@/sections/comparison";
 import { Differentiators } from "@/sections/differentiators";
@@ -30,6 +31,12 @@ const Home = () => (
       <FinalCta />
       <StickyCta />
     </main>
+    <script
+      type="application/ld+json"
+      data-keep
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from local content with < escaped
+      dangerouslySetInnerHTML={{ __html: structuredDataJson }}
+    />
     <SiteFooter />
   </>
 );
