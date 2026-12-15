@@ -251,7 +251,7 @@
 
 .site-header-pill {
   --pill-bar-bg: var(--color-ink);
-  --pill-bg: rgb(1 22 14 / 0.7);
+  --pill-bg: rgb(1 22 14 / 0.94);
   --pill-border: rgb(255 255 255 / 0.1);
   --pill-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
   width: calc(100% - 1.5rem);
@@ -604,7 +604,7 @@
 
   & .site-header-pill {
     --pill-bar-bg: #f6f8f5;
-    --pill-bg: rgb(255 255 255 / 0.8);
+    --pill-bg: rgb(255 255 255 / 0.95);
     --pill-border: rgb(27 67 50 / 0.1);
     --pill-shadow: 0 10px 30px rgb(1 22 14 / 0.08);
   }
@@ -786,7 +786,7 @@
 
   & .site-header-pill {
     --pill-bar-bg: var(--color-ink);
-    --pill-bg: rgb(6 42 28 / 0.72);
+    --pill-bg: rgb(6 42 28 / 0.94);
     --pill-border: var(--bento-line);
     --pill-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
   }
