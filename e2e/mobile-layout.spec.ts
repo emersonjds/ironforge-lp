@@ -54,20 +54,21 @@ const findLayoutProblems = () => {
   return problems;
 };
 
-for (const width of WIDTHS) {
-  test(`lays out every section without overlap or overflow at ${width}px`, async ({
-    page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name !== "mobile-375", "sets its own widths");
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    await page.emulateMedia({ reducedMotion: "no-preference" });
+for (const route of ["/", "/versao-b/", "/versao-c/"])
+  for (const width of WIDTHS) {
+    test(`lays out every section of ${route} without overlap or overflow at ${width}px`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== "mobile-375", "sets its own widths");
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
 
-    expect(await page.evaluate(findLayoutProblems)).toEqual([]);
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
-      ),
-    ).toBeLessThanOrEqual(0);
-  });
-}
+      expect(await page.evaluate(findLayoutProblems)).toEqual([]);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+      ).toBeLessThanOrEqual(0);
+    });
+  }

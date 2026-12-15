@@ -6,6 +6,8 @@ module.exports = {
         "http://localhost/",
         "http://localhost/privacidade/",
         "http://localhost/termos/",
+        "http://localhost/versao-b/",
+        "http://localhost/versao-c/",
       ],
       numberOfRuns: 3,
       settings: {

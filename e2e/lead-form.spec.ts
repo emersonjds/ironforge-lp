@@ -123,3 +123,75 @@ test("has no axe violation and no console error with the form", async ({
   await expect(page.getByText(/Pronto!/)).toBeFocused();
   expect(problems).toEqual([]);
 });
+
+test("walks version B with the keyboard and blocks step 1 until it is valid", async ({
+  page,
+}) => {
+  await mockApi(page, 202, { status: "received" });
+  await page.goto("/versao-b/");
+  const stepTwo = page.getByText("Passo 2 de 2");
+  const next = page.getByRole("button", { name: "Continuar" });
+
+  await next.click();
+  await expect(stepTwo).toBeHidden();
+  await page.getByLabel("E-mail").fill("ana@example.com");
+  await next.click();
+  await expect(stepTwo).toBeHidden();
+  await page.getByLabel("E-mail").fill("");
+
+  await page.getByRole("radio", { name: "Até 15" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "16 a 40" })).toBeChecked();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(stepTwo).toBeHidden();
+  await page.keyboard.type("ana@example.com");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(stepTwo).toBeFocused();
+
+  await page.keyboard.press("Tab");
+  await page.keyboard.type("Ana Souza");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+
+  await expect(
+    page.getByText(
+      "Pronto! Sua vaga está reservada. Avisamos por e-mail quando abrir.",
+    ),
+  ).toBeFocused();
+});
+
+test("submits version C", async ({ page }) => {
+  await mockApi(page, 202, { status: "received" });
+  await page.goto("/versao-c/");
+  await fillForm(page);
+  await submit(page);
+
+  await expect(page.getByText(/Pronto!/)).toBeFocused();
+});
+
+for (const route of ["/", "/versao-b/", "/versao-c/"]) {
+  test(`has no axe violation and no console error on ${route}`, async ({
+    page,
+  }) => {
+    const problems: string[] = [];
+    page.on("console", (message) => {
+      if (["error", "warning"].includes(message.type())) {
+        problems.push(message.text());
+      }
+    });
+    page.on("pageerror", (error) => problems.push(error.message));
+    await page.goto(route);
+
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    expect(problems).toEqual([]);
+  });
+}
