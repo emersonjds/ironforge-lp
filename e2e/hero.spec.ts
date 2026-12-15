@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const route of ["/", "/versao-b/"]) {
+for (const route of ["/", "/versao-b/", "/versao-c/"]) {
   test.describe(route, () => {
     const VIEWPORTS = [
       { width: 1440, height: 900 },

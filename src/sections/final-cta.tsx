@@ -8,7 +8,7 @@ export const PROOF_CHIPS = [
   "Feito com personal parceiro",
 ];
 
-const OFFER_CHECKLIST = [
+export const OFFER_CHECKLIST = [
   "30 dias grátis, sem cartão",
   "Treino com vídeo de execução",
   "Atribua a ficha a vários alunos de uma vez",
