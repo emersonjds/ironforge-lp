@@ -20,7 +20,7 @@ describe("site header", () => {
       "/#perguntas",
     ]);
     expect(
-      screen.getByRole("link", { name: "Acesso antecipado" }),
+      screen.getByRole("link", { name: "Entrar na lista" }),
     ).toHaveAttribute("href", "/#acesso-antecipado");
   });
 });
