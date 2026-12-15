@@ -1,0 +1,174 @@
+import { readFileSync } from "node:fs";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { LeadForm } from "./lead-form";
+
+const ENDPOINT = "https://api-production-2a7c791b.up.railway.app/leads";
+const SCRIPT = readFileSync("public/lead-form.js", "utf8");
+
+const loadScript = () => {
+  new Function(SCRIPT)();
+};
+
+const fillValidForm = () => {
+  fireEvent.change(screen.getByLabelText("Nome"), {
+    target: { value: "  Ana Souza " },
+  });
+  fireEvent.change(screen.getByLabelText("E-mail"), {
+    target: { value: "ana@example.com" },
+  });
+  fireEvent.change(screen.getByLabelText(/WhatsApp/), {
+    target: { value: "(11) 98765-4321" },
+  });
+  fireEvent.change(screen.getByLabelText("Quantos alunos você atende?"), {
+    target: { value: "16-40" },
+  });
+  fireEvent.click(screen.getByRole("checkbox"));
+};
+
+const submitWith = async (response: Promise<Response>) => {
+  const fetchMock = vi.fn((_url: string, _init: RequestInit) => response);
+  vi.stubGlobal("fetch", fetchMock);
+  render(<LeadForm />);
+  loadScript();
+  fillValidForm();
+  fireEvent.click(
+    screen.getByRole("button", { name: "Quero meu acesso antecipado" }),
+  );
+  return fetchMock;
+};
+
+const reply = (status: number, body: unknown = {}) =>
+  Promise.resolve(new Response(JSON.stringify(body), { status }));
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("lead form markup", () => {
+  it("labels every visible field", () => {
+    render(<LeadForm />);
+    for (const label of [
+      "Nome",
+      "E-mail",
+      "WhatsApp (opcional)",
+      "Quantos alunos você atende?",
+    ]) {
+      expect(screen.getByLabelText(label)).toBeInTheDocument();
+    }
+    expect(
+      screen.getAllByRole("option").map((option) => option.textContent),
+    ).toEqual([
+      "Selecione",
+      "Até 15",
+      "16 a 40",
+      "41 a 100",
+      "101 a 250",
+      "Mais de 250",
+    ]);
+    expect(
+      screen.getByText(
+        "Sem cartão. Sem spam. Avisamos por e-mail quando sua vaga abrir.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("requires consent with a link to the privacy policy", () => {
+    render(<LeadForm />);
+    expect(screen.getByRole("checkbox")).toBeRequired();
+    expect(
+      screen.getByRole("link", { name: "Política de Privacidade" }),
+    ).toHaveAttribute("href", "/privacidade/");
+  });
+
+  it("hides the honeypot from the accessibility tree", () => {
+    const { container } = render(<LeadForm />);
+    const honeypot = container.querySelector('input[name="website"]');
+    expect(honeypot).toHaveAttribute("tabindex", "-1");
+    expect(honeypot).toHaveAttribute("autocomplete", "off");
+    expect(honeypot?.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(screen.queryByRole("textbox", { name: /site/i })).toBeNull();
+  });
+
+  it("points the form at the leads endpoint", () => {
+    const { container } = render(<LeadForm />);
+    expect(container.querySelector("form")).toHaveAttribute(
+      "data-endpoint",
+      ENDPOINT,
+    );
+  });
+});
+
+describe("lead form script", () => {
+  it("posts the payload and focuses the success message on 202", async () => {
+    const fetchMock = await submitWith(reply(202, { status: "received" }));
+
+    const success = await screen.findByText(
+      "Pronto! Sua vaga está reservada. Avisamos por e-mail quando abrir.",
+    );
+    await waitFor(() => expect(success).toHaveFocus());
+    expect(document.querySelector("form")).toBeNull();
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(ENDPOINT);
+    expect(JSON.parse(String(init.body))).toEqual({
+      name: "Ana Souza",
+      email: "ana@example.com",
+      whatsapp: "11987654321",
+      studentRange: "16-40",
+      consent: true,
+      website: "",
+      source: "lp",
+    });
+  });
+
+  it("marks the fields named by a 422", async () => {
+    await submitWith(
+      reply(422, {
+        error: {
+          code: "VALIDATION",
+          message: "server text",
+          details: { issues: [{ instancePath: "/email" }] },
+        },
+      }),
+    );
+
+    expect(
+      await screen.findByText("Confira os campos destacados e tente de novo."),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("E-mail")).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+    expect(screen.queryByText("server text")).toBeNull();
+  });
+
+  it("asks to wait on 429", async () => {
+    await submitWith(reply(429));
+    expect(
+      await screen.findByText(
+        "Muitas tentativas. Tente de novo em alguns minutos.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("asks to retry on a network error and re-enables the button", async () => {
+    await submitWith(Promise.reject(new TypeError("offline")));
+    expect(
+      await screen.findByText(
+        "Não foi possível enviar agora. Tente de novo em instantes.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Quero meu acesso antecipado" }),
+    ).toBeEnabled();
+  });
+
+  it("does not post an invalid form", () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    render(<LeadForm />);
+    loadScript();
+    fireEvent.submit(document.querySelector("form") as HTMLFormElement);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});

@@ -15,14 +15,16 @@ describe("landing page", () => {
     expect(screen.getByRole("main")).toHaveAttribute("id", "conteudo");
   });
 
-  it("renders the structured data in one script kept by the static build", () => {
+  it("keeps only the structured data and the lead form script in the static build", () => {
     const { container } = render(<Home />);
 
     const scripts = container.querySelectorAll("script");
-    expect(scripts).toHaveLength(1);
+    expect(scripts).toHaveLength(2);
     expect(scripts[0]).toHaveAttribute("type", "application/ld+json");
     expect(scripts[0]).toHaveAttribute("data-keep");
     expect(JSON.parse(scripts[0].innerHTML)["@graph"]).toHaveLength(4);
+    expect(scripts[1]).toHaveAttribute("src", "/lead-form.js");
+    expect(scripts[1]).toHaveAttribute("data-keep");
   });
 
   it("shares a canonical, hreflang and a 1200x630 social image", () => {
