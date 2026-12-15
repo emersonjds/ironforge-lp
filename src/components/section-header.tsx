@@ -5,7 +5,7 @@ export const SectionHeader = ({
 }: {
   id: string;
   title: string;
-  lead: string;
+  lead?: string;
 }) => (
   <div className="mb-10 max-w-4xl md:mb-14">
     <h2
@@ -14,8 +14,10 @@ export const SectionHeader = ({
     >
       {title}
     </h2>
-    <p className="mt-5 max-w-[62ch] text-pretty text-(--muted) text-lead">
-      {lead}
-    </p>
+    {lead ? (
+      <p className="mt-5 max-w-[62ch] text-pretty text-(--muted) text-lead">
+        {lead}
+      </p>
+    ) : null}
   </div>
 );
