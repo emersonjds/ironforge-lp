@@ -30,9 +30,9 @@
   --color-mist: #86af99;
 
   --text-hero: clamp(3.25rem, 1.2rem + 9.4vw, 10rem);
-  --text-hero--line-height: 0.9;
+  --text-hero--line-height: 1.1;
   --text-h2: clamp(2.5rem, 1.4rem + 4.9vw, 6rem);
-  --text-h2--line-height: 0.95;
+  --text-h2--line-height: 1.2;
   --text-num: clamp(3.5rem, 2rem + 7vw, 8rem);
   --text-num--line-height: 0.9;
   --text-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
