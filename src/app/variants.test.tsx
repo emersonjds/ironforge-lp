@@ -21,14 +21,18 @@ describe("final CTA variant pages", () => {
     },
   );
 
-  it("renders the full page with only the final CTA swapped", () => {
+  it("renders every section of the home page with the two-step form", () => {
+    const sectionIds = () =>
+      [...document.querySelectorAll("section[id]")].map(
+        (section) => section.id,
+      );
     const { unmount } = render(<Home />);
-    const sections = screen.getAllByRole("region").length;
+    const homeIds = sectionIds();
     expect(document.querySelector("form[data-steps]")).toBeNull();
     unmount();
 
     render(<VersionB />);
-    expect(screen.getAllByRole("region")).toHaveLength(sections);
+    expect(sectionIds()).toEqual(homeIds);
     expect(document.querySelector("form[data-steps]")).not.toBeNull();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
