@@ -10,6 +10,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
+    css: false,
     include: ["src/**/*.test.{ts,tsx}", "tests/**/*.test.ts"],
     coverage: {
       provider: "v8",
