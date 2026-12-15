@@ -1,0 +1,93 @@
+# IronForge
+
+> Sistema de treino para personal trainer: painel web para montar, atribuir e acompanhar treinos de muitos alunos, e app (iOS e Android) para o aluno treinar com vídeo de execução.
+
+## No ar
+
+- Builder de treino com periodização por blocos (mesociclo)
+- Atribuição da mesma ficha para vários alunos de uma vez
+- Biblioteca de vídeos de execução
+- Gestão de alunos
+- Dieta montada e atribuída pelo personal no painel
+- Treino encerrado pela metade conta no histórico e na frequência
+
+## Em breve
+
+Em desenvolvimento, sem data garantida.
+
+- Registro de série em um toque com progressão de carga
+- Timer na tela de bloqueio e widget
+- Troca de máquina ocupada, registro de RPE e dor
+- Integração com Apple Saúde e Health Connect
+- Dieta no app do aluno
+- Carteira do personal: cobrança recorrente e bloqueio por inadimplência
+- Anamnese, PAR-Q e avaliação física
+- Radar de retenção com mensagem para WhatsApp e check-in semanal
+- Rascunho de ficha com IA, que o personal revisa
+
+## Preços
+
+Quem paga é o personal; o aluno não paga. Todos os recursos em todos os planos. Plano anual: 2 meses grátis. 30 dias grátis, sem cartão.
+
+- Até 15 alunos ativos: R$ 12,90/mês ou R$ 129/ano
+- Até 40 alunos ativos: R$ 19,90/mês ou R$ 199/ano
+- Até 100 alunos ativos: R$ 39,90/mês ou R$ 399/ano
+- Até 250 alunos ativos: R$ 69,90/mês ou R$ 699/ano
+
+## Perguntas frequentes
+
+### Quem paga: o personal ou o aluno?
+
+Quem paga é o personal. O aluno baixa o app e treina sem pagar nada, hoje e depois. Você escolhe o plano pela quantidade de alunos ativos e todos os recursos ficam abertos em qualquer plano.
+
+### Quanto custa?
+
+De R$ 12,90 a R$ 69,90 por mês, conforme seus alunos ativos: até 15, 40, 100 ou 250. No plano anual você paga 10 meses e usa 12. Quem entrar no acesso antecipado trava o preço enquanto mantiver a assinatura.
+
+### Tem teste grátis?
+
+Tem. São 30 dias grátis, sem pedir cartão. Tempo de rodar um ciclo inteiro de treino com seus alunos. Se depois de assinar você não gostar, devolvemos 100% em até 30 dias da primeira cobrança.
+
+### O IronForge é para personal ou para academia?
+
+Para o personal trainer que atende vários alunos, presencial ou online. Academias ainda não são o foco.
+
+### Qual app usar para montar treino e gerenciar alunos como personal trainer?
+
+O IronForge junta um painel web, onde o personal monta, atribui e acompanha os treinos, e um app onde o aluno treina e vê o vídeo de execução. Você monta a ficha uma vez e atribui para vários alunos.
+
+### Como atender mais alunos sem perder qualidade?
+
+Monte a ficha uma vez e atribua de uma só vez para todos os alunos do mesmo bloco. O aluno abre o app e vê o treino do dia com o vídeo de cada exercício, sem pedir a ficha por mensagem.
+
+### Posso montar periodização e progressão de carga?
+
+Sim, você monta o treino por período e define séries, repetições e carga. Registro de série com progressão automática de carga está em breve.
+
+### Se o aluno não terminar o treino, conta?
+
+Conta. O IronForge mede constância, não completude: treino encerrado pela metade entra no histórico e no mapa de frequência.
+
+### Como acompanhar a frequência e evitar que o aluno abandone o treino?
+
+Cada treino registrado entra no histórico e no mapa de frequência do aluno, inclusive o encerrado pela metade. O radar de retenção, que mostra quem está sumindo, está em breve.
+
+### Tem dieta?
+
+O personal monta e atribui dieta no painel hoje. A visualização da dieta no app do aluno está em breve. Orientação nutricional segue as regras da sua profissão: nutricionista prescreve dieta; o recurso é do profissional habilitado.
+
+### Existe alternativa mais barata a apps de treino para personal?
+
+O IronForge custa de R$ 12,90 a R$ 69,90 por mês, conforme a quantidade de alunos ativos, com todos os recursos em todos os planos. O preço é público e não tem taxa de adesão.
+
+### E se eu já uso outra ferramenta ou planilha?
+
+Você monta de novo no builder com a biblioteca de vídeos; importação automática não está prometida. Atribua em massa para reduzir o trabalho.
+
+### Meus dados e os dos meus alunos estão seguros?
+
+Tratamos dados conforme a LGPD. Cada personal só enxerga os seus alunos. Detalhe na Política de Privacidade.
+
+### Quando as novidades chegam e como acompanho?
+
+Cada item “em breve” está no nosso roteiro; avisamos quem entrar na lista de acesso antecipado. Sem datas prometidas.
