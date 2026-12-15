@@ -18,6 +18,12 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: { children: ReactNode }) => (
   <html lang="pt-BR" className={inter.variable}>
     <body className="bg-brand-25 font-inter text-gray-900 antialiased">
+      <a
+        href="#conteudo"
+        className="sr-only rounded-lg bg-brand-500 px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+      >
+        Pular para o conteúdo
+      </a>
       {children}
     </body>
   </html>
