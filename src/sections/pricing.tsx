@@ -2,13 +2,7 @@ import { CtaLink } from "@/components/cta-link";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { SectionWrapper } from "@/components/section-wrapper";
-
-const TIERS = [
-  { name: "Até 15 alunos ativos", monthly: "R$ 12,90", annual: "R$ 129" },
-  { name: "Até 40 alunos ativos", monthly: "R$ 19,90", annual: "R$ 199" },
-  { name: "Até 100 alunos ativos", monthly: "R$ 39,90", annual: "R$ 399" },
-  { name: "Até 250 alunos ativos", monthly: "R$ 69,90", annual: "R$ 699" },
-];
+import { PLANS } from "@/content/product";
 
 const RECOMMENDED = "Até 40 alunos ativos";
 
@@ -50,7 +44,7 @@ export const Pricing = () => (
       ))}
     </fieldset>
     <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-      {TIERS.map((tier, index) => (
+      {PLANS.map((tier, index) => (
         <li key={tier.name}>
           <Reveal delay={index * 0.08} className="h-full">
             <article

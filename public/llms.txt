@@ -1,0 +1,13 @@
+# IronForge
+
+> Sistema de treino para personal trainer: painel web para montar, atribuir e acompanhar treinos de muitos alunos, e app (iOS e Android) para o aluno treinar com vídeo de execução.
+
+## Páginas
+
+- [Página inicial](https://web-production-fe757aee.up.railway.app/): o que o IronForge faz, preços e perguntas frequentes
+- [Conteúdo completo](https://web-production-fe757aee.up.railway.app/llms-full.txt): produto, recursos, preços e perguntas em Markdown
+
+## Opcional
+
+- [Política de Privacidade](https://web-production-fe757aee.up.railway.app/privacidade/)
+- [Termos de Uso](https://web-production-fe757aee.up.railway.app/termos/)
