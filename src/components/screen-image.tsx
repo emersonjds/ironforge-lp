@@ -14,15 +14,18 @@ export const ScreenImage = ({
   priority = false,
 }: ScreenImageProps) => {
   const path = `/screens/${name}`;
+  const sizes = `(max-width: ${width}px) calc(100vw - 40px), ${width}px`;
   return (
     <picture>
       <source
         type="image/avif"
-        srcSet={`${path}-${width}.avif 1x, ${path}-${width * 2}.avif 2x`}
+        srcSet={`${path}-${width}.avif ${width}w, ${path}-${width * 2}.avif ${width * 2}w`}
+        sizes={sizes}
       />
       <img
         src={`${path}-${width}.webp`}
-        srcSet={`${path}-${width}.webp 1x, ${path}-${width * 2}.webp 2x`}
+        srcSet={`${path}-${width}.webp ${width}w, ${path}-${width * 2}.webp ${width * 2}w`}
+        sizes={sizes}
         alt={alt}
         width={width}
         height={height}

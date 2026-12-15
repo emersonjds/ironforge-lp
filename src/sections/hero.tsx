@@ -9,7 +9,7 @@ export const Hero = () => (
       <div>
         <h1
           id="hero-titulo"
-          className="text-balance font-bold text-4xl text-brand-500 tracking-tight md:text-5xl"
+          className="text-balance font-bold text-5xl text-brand-500 leading-tight tracking-tight md:text-6xl"
         >
           Menos planilha. Mais aluno treinando.
         </h1>

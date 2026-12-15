@@ -10,7 +10,7 @@ describe("screen image", () => {
 
     expect(container.querySelector("source")).toHaveAttribute(
       "srcset",
-      "/screens/panel-plans-720.avif 1x, /screens/panel-plans-1440.avif 2x",
+      "/screens/panel-plans-720.avif 720w, /screens/panel-plans-1440.avif 1440w",
     );
     const image = screen.getByRole("img", { name: "Treinos" });
     expect(image).toHaveAttribute("src", "/screens/panel-plans-720.webp");
