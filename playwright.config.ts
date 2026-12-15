@@ -22,6 +22,11 @@ export default defineConfig({
         viewport: { width: 1440, height: 900 },
       },
     },
+    {
+      name: "webkit",
+      testMatch: "devices.spec.ts",
+      use: { ...devices["Desktop Safari"] },
+    },
   ],
   webServer: {
     command: "npm run build && npx serve out -c ../serve.json -l 4320",
