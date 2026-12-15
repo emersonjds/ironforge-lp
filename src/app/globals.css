@@ -494,15 +494,15 @@
     visibility: hidden;
   }
 
-  .compare,
-  .compare tbody,
-  .compare tr,
-  .compare th,
-  .compare td {
+  :is(.compare, .estudio-compare, .estudio-plans),
+  :is(.compare, .estudio-compare, .estudio-plans) tbody,
+  :is(.compare, .estudio-compare) tr,
+  :is(.compare, .estudio-compare, .estudio-plans) th,
+  :is(.compare, .estudio-compare) td {
     display: block;
   }
 
-  .compare thead {
+  :is(.compare, .estudio-compare, .estudio-plans) thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -511,20 +511,20 @@
     white-space: nowrap;
   }
 
-  .compare tr {
+  :is(.compare, .estudio-compare) tr {
     margin-bottom: 1rem;
     border: 1px solid rgb(255 255 255 / 0.15);
     border-radius: 14px;
     overflow: hidden;
   }
 
-  .compare td {
+  :is(.compare, .estudio-compare) td {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  .compare td::before {
+  :is(.compare, .estudio-compare, .estudio-plans) td::before {
     content: attr(data-label) / "";
     font-weight: 400;
   }
@@ -671,6 +671,49 @@
 
   & .estudio-cta:hover {
     background: var(--color-brand-600);
+  }
+
+  & .billing input:focus-visible + label {
+    outline-color: var(--color-forest);
+  }
+
+  @media (max-width: 767px) {
+    & .estudio-compare tr {
+      border-color: rgb(27 67 50 / 0.1);
+      background: var(--color-white);
+    }
+
+    & .estudio-plans tr {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgb(27 67 50 / 0.1);
+      border-radius: 16px;
+      background: var(--color-white);
+    }
+
+    & .estudio-plans th {
+      flex-basis: 100%;
+      padding-bottom: 0.25rem;
+    }
+
+    & .estudio-plans td {
+      display: flex;
+      flex: 1 1 0;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.5rem 0.25rem 1rem;
+      font-size: 0.875rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    & .estudio-plans td::before {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

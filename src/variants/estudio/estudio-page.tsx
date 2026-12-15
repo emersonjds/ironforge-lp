@@ -1,18 +1,22 @@
 import localFont from "next/font/local";
 import { structuredDataJson } from "@/content/structured-data";
-import { AppPreview } from "@/sections/app-preview";
-import { Comparison } from "@/sections/comparison";
-import { Differentiators } from "@/sections/differentiators";
-import { Faq } from "@/sections/faq";
-import { FinalCta } from "@/sections/final-cta";
-import { Pricing } from "@/sections/pricing";
-import { SiteFooter } from "@/sections/site-footer";
-import { StickyCta } from "@/sections/sticky-cta";
-import { Testimonials } from "@/sections/testimonials";
+import {
+  EstudioFaq,
+  EstudioFinalCta,
+  EstudioFooter,
+  EstudioStickyCta,
+} from "./estudio-closing";
 import { EstudioHeader } from "./estudio-header";
 import { EstudioHero } from "./estudio-hero";
 import { EstudioHowItWorks } from "./estudio-how-it-works";
+import { EstudioPricing } from "./estudio-pricing";
 import { EstudioProblem, EstudioProof } from "./estudio-problem";
+import {
+  EstudioApp,
+  EstudioComparison,
+  EstudioDifferentiators,
+  EstudioTestimonials,
+} from "./estudio-showcase";
 
 const fraunces = localFont({
   src: [
@@ -39,14 +43,14 @@ export const EstudioPage = () => (
       <EstudioProof />
       <EstudioProblem />
       <EstudioHowItWorks />
-      <AppPreview />
-      <Differentiators />
-      <Comparison />
-      <Testimonials />
-      <Pricing />
-      <Faq />
-      <FinalCta variant="b" />
-      <StickyCta />
+      <EstudioApp />
+      <EstudioDifferentiators />
+      <EstudioComparison />
+      <EstudioTestimonials />
+      <EstudioPricing />
+      <EstudioFaq />
+      <EstudioFinalCta />
+      <EstudioStickyCta />
     </main>
     <script
       type="application/ld+json"
@@ -55,6 +59,6 @@ export const EstudioPage = () => (
       dangerouslySetInnerHTML={{ __html: structuredDataJson }}
     />
     <script src="/lead-form.js" defer data-keep />
-    <SiteFooter />
+    <EstudioFooter />
   </div>
 );
