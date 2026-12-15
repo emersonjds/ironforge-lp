@@ -85,6 +85,41 @@
   -webkit-text-stroke: 2px var(--color-lime);
 }
 
+.footer-wordmark {
+  font-size: min(18vw, 16rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mockup {
+  container-type: inline-size;
+}
+
+.mockup-panel {
+  font-size: 1.7cqw;
+}
+
+.mockup-app {
+  height: 100%;
+  font-size: 4cqw;
+}
+
+@media (min-width: 1024px) {
+  .step-rail {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .step-rail::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: var(--color-lime);
+    transform-origin: top;
+  }
+}
+
 .hero-glow::before {
   content: "";
   position: absolute;
@@ -187,17 +222,6 @@
 @keyframes grow-y {
   from {
     transform: scaleY(0);
-  }
-}
-
-@keyframes step-in {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  15%,
-  85% {
-    opacity: 1;
   }
 }
 
@@ -304,51 +328,11 @@
       animation-range: cover 0% cover 100%;
     }
 
-    @media (min-width: 768px) {
-      .scene {
-        height: 300svh;
-        view-timeline: --scene block;
-      }
-
-      .scene-stage {
-        position: sticky;
-        top: 0;
-        height: 100svh;
-        padding-block: 2rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      .scene-steps {
-        display: grid;
-      }
-
-      .scene-steps > li {
-        grid-area: 1 / 1;
-        opacity: 0;
-        animation: step-in linear both;
-        animation-timeline: --scene;
-      }
-
-      .scene-steps > li:nth-child(1) {
-        animation-range: contain 0% contain 28%;
-      }
-
-      .scene-steps > li:nth-child(2) {
-        animation-range: contain 33% contain 61%;
-      }
-
-      .scene-steps > li:nth-child(3) {
-        animation-range: contain 66% contain 94%;
-      }
-
-      .scene-rail {
-        display: block;
-        transform-origin: top;
+    @media (min-width: 1024px) {
+      .step-rail::before {
         animation: grow-y linear both;
-        animation-timeline: --scene;
-        animation-range: contain 0% contain 100%;
+        animation-timeline: view();
+        animation-range: cover 15% cover 45%;
       }
     }
   }
