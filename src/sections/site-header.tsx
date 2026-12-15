@@ -2,10 +2,10 @@ import { CtaLink } from "@/components/cta-link";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 
 const NAV_LINKS = [
-  { href: "#como-funciona", label: "Como funciona" },
-  { href: "#app-do-aluno", label: "App do aluno" },
-  { href: "#diferenciais", label: "Diferenciais" },
-  { href: "#perguntas", label: "Perguntas" },
+  { href: "/#como-funciona", label: "Como funciona" },
+  { href: "/#app-do-aluno", label: "App do aluno" },
+  { href: "/#diferenciais", label: "Diferenciais" },
+  { href: "/#perguntas", label: "Perguntas" },
 ];
 
 export const SiteHeader = () => (
@@ -28,7 +28,7 @@ export const SiteHeader = () => (
           ))}
         </ul>
       </nav>
-      <CtaLink href="#acesso-antecipado" variant="compact">
+      <CtaLink href="/#acesso-antecipado" variant="compact">
         Acesso antecipado
       </CtaLink>
     </div>

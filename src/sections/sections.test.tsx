@@ -14,14 +14,14 @@ describe("site header", () => {
       .getAllByRole("link")
       .map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual([
-      "#como-funciona",
-      "#app-do-aluno",
-      "#diferenciais",
-      "#perguntas",
+      "/#como-funciona",
+      "/#app-do-aluno",
+      "/#diferenciais",
+      "/#perguntas",
     ]);
     expect(
       screen.getByRole("link", { name: "Acesso antecipado" }),
-    ).toHaveAttribute("href", "#acesso-antecipado");
+    ).toHaveAttribute("href", "/#acesso-antecipado");
   });
 });
 
@@ -68,12 +68,12 @@ describe("problem", () => {
 });
 
 describe("site footer", () => {
-  it("shows only the copyright line", () => {
+  it("shows the copyright line and only the legal links", () => {
     render(<SiteFooter />);
 
     expect(screen.getByRole("contentinfo")).toHaveTextContent(
       "© 2026 IronForge. Todos os direitos reservados.",
     );
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("link")).toHaveLength(2);
   });
 });
