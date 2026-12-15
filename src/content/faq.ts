@@ -20,6 +20,17 @@ export const FAQ = [
       "Para o personal trainer que atende vários alunos, presencial ou online. Academias ainda não são o foco.",
   },
   {
+    question:
+      "Qual app usar para montar treino e gerenciar alunos como personal trainer?",
+    answer:
+      "O IronForge junta um painel web, onde o personal monta, atribui e acompanha os treinos, e um app onde o aluno treina e vê o vídeo de execução. Você monta a ficha uma vez e atribui para vários alunos.",
+  },
+  {
+    question: "Como atender mais alunos sem perder qualidade?",
+    answer:
+      "Monte a ficha uma vez e atribua de uma só vez para todos os alunos do mesmo bloco. O aluno abre o app e vê o treino do dia com o vídeo de cada exercício, sem pedir a ficha por mensagem.",
+  },
+  {
     question: "Posso montar periodização e progressão de carga?",
     answer:
       "Sim, você monta o treino por período e define séries, repetições e carga. Registro de série com progressão automática de carga está em breve.",
@@ -30,9 +41,20 @@ export const FAQ = [
       "Conta. O IronForge mede constância, não completude: treino encerrado pela metade entra no histórico e no mapa de frequência.",
   },
   {
+    question:
+      "Como acompanhar a frequência e evitar que o aluno abandone o treino?",
+    answer:
+      "Cada treino registrado entra no histórico e no mapa de frequência do aluno, inclusive o encerrado pela metade. O radar de retenção, que mostra quem está sumindo, está em breve.",
+  },
+  {
     question: "Tem dieta?",
     answer:
       "O personal monta e atribui dieta no painel hoje. A visualização da dieta no app do aluno está em breve. Orientação nutricional segue as regras da sua profissão: nutricionista prescreve dieta; o recurso é do profissional habilitado.",
+  },
+  {
+    question: "Existe alternativa mais barata a apps de treino para personal?",
+    answer:
+      "O IronForge custa de R$ 12,90 a R$ 69,90 por mês, conforme a quantidade de alunos ativos, com todos os recursos em todos os planos. O preço é público e não tem taxa de adesão.",
   },
   {
     question: "E se eu já uso outra ferramenta ou planilha?",
