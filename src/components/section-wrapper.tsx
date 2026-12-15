@@ -4,6 +4,7 @@ const THEME_CLASS = {
   light: "bg-paper text-gray-900",
   dark: "bg-ink text-white",
   forest: "bg-forest text-white",
+  lime: "bg-lime text-ink",
 } as const;
 
 export const SectionWrapper = ({
