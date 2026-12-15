@@ -16,6 +16,7 @@ const anton = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://web-production-fe757aee.up.railway.app"),
   title: "IronForge | Sistema de treino para personal trainer",
   description:
     "Monte, entregue e acompanhe o treino de muitos alunos sem planilha nem WhatsApp. O app deixa o aluno treinar sem pensar.",
