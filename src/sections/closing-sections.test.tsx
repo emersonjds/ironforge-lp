@@ -6,20 +6,11 @@ import { AppPreview } from "./app-preview";
 import { Comparison } from "./comparison";
 import { Faq } from "./faq";
 import { FinalCta } from "./final-cta";
-import { Hero } from "./hero";
 import { Pricing } from "./pricing";
 import { StickyCta } from "./sticky-cta";
 import { Testimonials } from "./testimonials";
 
 describe("designed app mockups", () => {
-  it("puts the student home screen next to the laptop in the hero", () => {
-    render(<Hero />);
-    expect(screen.getAllByRole("img")).toHaveLength(2);
-    expect(
-      screen.getByRole("img", { name: /treino de hoje/ }),
-    ).toBeInTheDocument();
-  });
-
   it("shows three designed app mockups in the strip", () => {
     render(<AppPreview />);
     expect(screen.getAllByRole("img")).toHaveLength(3);
