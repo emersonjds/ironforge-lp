@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { HomePage } from "../home-page";
+import { EstudioPage } from "@/variants/estudio/estudio-page";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   robots: { index: false, follow: false },
 };
 
-const VersionB = () => <HomePage ctaVariant="b" />;
+const VersionB = () => <EstudioPage />;
 
 export default VersionB;

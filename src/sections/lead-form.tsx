@@ -68,7 +68,7 @@ const RangeSelect = () => (
       name="studentRange"
       required
       defaultValue=""
-      className={FIELD_CLASS}
+      className={`${FIELD_CLASS} pr-12`}
     >
       <option value="" disabled>
         Selecione
@@ -126,7 +126,7 @@ const Consent = () => (
       Concordo com a{" "}
       <a
         href="/privacidade/"
-        className="font-semibold underline decoration-2 underline-offset-4"
+        className="py-1 font-semibold underline decoration-2 underline-offset-4"
       >
         Política de Privacidade
       </a>{" "}

@@ -3,12 +3,12 @@ import { LeadForm } from "./lead-form";
 
 export type CtaVariant = "a" | "b" | "c";
 
-const PROOF_CHIPS = [
+export const PROOF_CHIPS = [
   "Preço fundador travado para os 100 primeiros",
   "Feito com personal parceiro",
 ];
 
-const OFFER_CHECKLIST = [
+export const OFFER_CHECKLIST = [
   "30 dias grátis, sem cartão",
   "Treino com vídeo de execução",
   "Atribua a ficha a vários alunos de uma vez",
