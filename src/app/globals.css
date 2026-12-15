@@ -67,6 +67,7 @@
   --color-on-strong: var(--on-strong);
 }
 
+:root,
 [data-theme="placar"] {
   --bg: #0f0f0f;
   --surface: #1a1a1a;
@@ -98,6 +99,9 @@
   --mock-chrome: #050505;
   --mock-on-chrome: #f5f1ea;
   --mock-bezel: #050505;
+}
+
+[data-theme="placar"] {
   --color-ink: #0f0f0f;
   --color-paper: #1a1a1a;
   --color-forest: #f5f1ea;

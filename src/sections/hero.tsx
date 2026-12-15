@@ -22,7 +22,7 @@ export const Hero = () => (
         </p>
         <h1
           id="hero-titulo"
-          className="mt-2 font-display lg:mt-4 text-hero uppercase leading-[0.92] tracking-[0.005em]"
+          className="mt-2 font-display lg:mt-4 text-hero uppercase tracking-[0.005em]"
         >
           Menos planilha. Mais aluno{" "}
           <span className="text-outline">treinando.</span>
