@@ -3,6 +3,7 @@
 @theme {
   --font-*: initial;
   --font-inter: var(--font-inter-local), Inter, sans-serif;
+  --font-display: var(--font-anton-local), Impact, sans-serif;
 
   --color-white: #ffffff;
   --color-brand-25: #f3f9f5;
@@ -19,6 +20,26 @@
   --color-brand-950: #01160e;
   --color-gray-700: #2b322d;
   --color-gray-900: #11150f;
+
+  --color-ink: #01160e;
+  --color-forest: #1b4332;
+  --color-lime: #c6f432;
+  --color-lime-hover: #d9ff5a;
+  --color-paper: #f3f9f5;
+  --color-mist: #86af99;
+
+  --text-hero: clamp(3.25rem, 1.2rem + 9.4vw, 10rem);
+  --text-hero--line-height: 0.9;
+  --text-h2: clamp(2.5rem, 1.4rem + 4.9vw, 6rem);
+  --text-h2--line-height: 0.95;
+  --text-num: clamp(3.5rem, 2rem + 7vw, 8rem);
+  --text-num--line-height: 0.9;
+  --text-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-h3--line-height: 1;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+
+  --ease-snap: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
 @layer base {
@@ -26,14 +47,309 @@
     scroll-behavior: smooth;
   }
 
+  [id] {
+    scroll-margin-top: 72px;
+  }
+
+  [data-theme="light"] {
+    --heading: var(--color-forest);
+    --muted: var(--color-gray-700);
+    --ring: var(--color-forest);
+  }
+
+  [data-theme="dark"],
+  [data-theme="forest"] {
+    --heading: var(--color-white);
+    --muted: var(--color-mist);
+    --ring: var(--color-lime);
+  }
+
+  [data-theme="forest"] {
+    --muted: var(--color-white);
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-brand-400);
+    outline: 3px solid var(--ring, var(--color-forest));
     outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+  }
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-lime);
+}
+
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: -20% -20% auto auto;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(
+    closest-side,
+    rgb(198 244 50 / 0.08),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.tilt {
+  transform: perspective(1400px) rotateY(-6deg);
+}
+
+@media (min-width: 1024px) {
+  .tilt {
+    transform: perspective(1400px) rotateY(-12deg) rotateX(4deg);
+  }
+}
+
+.strike {
+  position: relative;
+}
+
+.strike::after {
+  content: "";
+  position: absolute;
+  inset: 52% -0.05em auto;
+  height: 0.08em;
+  background: var(--color-forest);
+  transform-origin: left;
+}
+
+.spot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: -50% auto -50% -160px;
+  z-index: -1;
+  width: 320px;
+  background: radial-gradient(
+    closest-side,
+    rgb(198 244 50 / 0.18),
+    transparent
+  );
+  transform: translateX(-40%);
+  pointer-events: none;
+}
+
+.marquee-dup {
+  display: none;
+}
+
+.cta-arrow {
+  display: inline-block;
+  transition: transform 160ms var(--ease-snap);
+}
+
+.scroll-progress {
+  transform: scaleX(0);
+}
+
+@media (hover: hover) {
+  .cta-primary:hover .cta-arrow {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes word-up {
+  from {
+    transform: translateY(110%) rotate(6deg);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes step-in {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-40%);
+  }
+  to {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(48px);
+  }
+  to {
+    transform: translateY(-48px);
+  }
+}
+
+@keyframes untilt {
+  to {
+    transform: perspective(1400px) rotateY(0) rotateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .words-now .words-reveal .word {
+    animation: word-up 700ms var(--ease-snap) both;
+    animation-delay: calc(var(--word-index, 0) * 60ms);
+  }
+
+  .marquee-dup {
+    display: flex;
+  }
+
+  .marquee-track {
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: marquee 22s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (min-width: 1024px) {
+    .marquee-track {
+      animation-duration: 30s;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-delay, 0) * 100%) entry
+        calc(60% + var(--reveal-delay, 0) * 100%);
+    }
+
+    .words-reveal .word {
+      animation: word-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--word-index, 0) * 4%) entry
+        calc(45% + var(--word-index, 0) * 4%);
+    }
+
+    .strike::after {
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry calc(40% + var(--strike-index, 0) * 15%) cover
+        calc(45% + var(--strike-index, 0) * 15%);
+    }
+
+    .spot::after {
+      animation: sweep linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .tilt {
+      animation: untilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+
+    .frame-phone {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    @media (min-width: 768px) {
+      .scene {
+        height: 300svh;
+        view-timeline: --scene block;
+      }
+
+      .scene-stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        padding-block: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .scene-steps {
+        display: grid;
+      }
+
+      .scene-steps > li {
+        grid-area: 1 / 1;
+        opacity: 0;
+        animation: step-in linear both;
+        animation-timeline: --scene;
+      }
+
+      .scene-steps > li:nth-child(1) {
+        animation-range: contain 0% contain 28%;
+      }
+
+      .scene-steps > li:nth-child(2) {
+        animation-range: contain 33% contain 61%;
+      }
+
+      .scene-steps > li:nth-child(3) {
+        animation-range: contain 66% contain 94%;
+      }
+
+      .scene-rail {
+        display: block;
+        transform-origin: top;
+        animation: grow-y linear both;
+        animation-timeline: --scene;
+        animation-range: contain 0% contain 100%;
+      }
     }
   }
 }
