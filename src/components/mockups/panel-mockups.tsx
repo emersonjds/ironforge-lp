@@ -49,6 +49,14 @@ export const StudentsMockup = () => (
     active="Alunos"
     title="Alunos"
   >
+    <div className="flex items-center justify-between gap-[0.8em]">
+      <span className="flex-1 rounded-[0.5em] bg-white px-[0.8em] py-[0.45em] text-[#3d5247] shadow-sm">
+        Buscar aluno
+      </span>
+      <span className="rounded-[0.5em] bg-[#1b4332] px-[0.9em] py-[0.45em] font-semibold text-white">
+        Atribuir treino a 3
+      </span>
+    </div>
     <div className="overflow-hidden rounded-[0.7em] bg-white shadow-sm">
       <div className="grid grid-cols-[1.3fr_1fr_1.2fr] bg-[#e3ece7] px-[1em] py-[0.55em] font-semibold text-[#3d5247]">
         <span>Aluno</span>
@@ -78,12 +86,30 @@ export const StudentsMockup = () => (
 const DAYS = [
   [
     "Treino A",
-    ["Supino reto 4 × 10", "Crucifixo 3 × 12", "Tríceps corda 3 × 12"],
+    [
+      "Supino reto 4 × 10",
+      "Crucifixo 3 × 12",
+      "Tríceps corda 3 × 12",
+      "Elevação lateral 3 × 15",
+    ],
   ],
-  ["Treino B", ["Agachamento 4 × 8", "Leg press 3 × 12", "Panturrilha 4 × 15"]],
+  [
+    "Treino B",
+    [
+      "Agachamento 4 × 8",
+      "Leg press 3 × 12",
+      "Cadeira extensora 3 × 12",
+      "Panturrilha 4 × 15",
+    ],
+  ],
   [
     "Treino C",
-    ["Remada curvada 4 × 10", "Puxada frente 3 × 12", "Rosca direta 3 × 12"],
+    [
+      "Remada curvada 4 × 10",
+      "Puxada frente 3 × 12",
+      "Rosca direta 3 × 12",
+      "Face pull 3 × 15",
+    ],
   ],
 ] as const;
 
@@ -93,7 +119,7 @@ export const PlanBuilderMockup = () => (
     active="Treinos"
     title="Ficha: Hipertrofia, 4 semanas"
   >
-    <div className="grid flex-1 grid-cols-3 gap-[0.8em]">
+    <div className="grid grid-cols-3 items-start gap-[0.8em]">
       {DAYS.map(([day, exercises]) => (
         <div
           key={day}
@@ -137,7 +163,7 @@ export const DashboardMockup = () => (
         </div>
       ))}
     </div>
-    <div className="grid grid-cols-[1fr_1fr] gap-[0.8em]">
+    <div className="grid flex-1 grid-cols-[1fr_1fr] gap-[0.8em]">
       <div className="rounded-[0.7em] bg-white p-[0.8em] shadow-sm">
         <span className="mb-[0.5em] block font-semibold">Constância</span>
         <Heatmap levels="3213021320312231230113203130" />
