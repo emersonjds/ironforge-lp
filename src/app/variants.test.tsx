@@ -1,9 +1,13 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Home from "./page";
 import sitemap from "./sitemap";
 import VersionB, { metadata as versionBMetadata } from "./versao-b/page";
 import VersionC, { metadata as versionCMetadata } from "./versao-c/page";
+
+vi.mock("next/font/local", () => ({
+  default: () => ({ variable: "font-fraunces" }),
+}));
 
 describe("final CTA variant pages", () => {
   it.each([
@@ -17,14 +21,18 @@ describe("final CTA variant pages", () => {
     },
   );
 
-  it("renders the full page with only the final CTA swapped", () => {
+  it("renders every section of the home page with the two-step form", () => {
+    const sectionIds = () =>
+      [...document.querySelectorAll("section[id]")].map(
+        (section) => section.id,
+      );
     const { unmount } = render(<Home />);
-    const sections = screen.getAllByRole("region").length;
+    const homeIds = sectionIds();
     expect(document.querySelector("form[data-steps]")).toBeNull();
     unmount();
 
     render(<VersionB />);
-    expect(screen.getAllByRole("region")).toHaveLength(sections);
+    expect(sectionIds()).toEqual(homeIds);
     expect(document.querySelector("form[data-steps]")).not.toBeNull();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
