@@ -28,7 +28,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "IronForge",
-    url: "/",
     images: [
       {
         url: OG_IMAGE,
