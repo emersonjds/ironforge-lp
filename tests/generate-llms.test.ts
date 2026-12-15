@@ -16,7 +16,13 @@ describe("buildLlmsFiles", () => {
       expect(full).toContain(item.question);
       expect(full).toContain(item.answer);
     }
-    expect(full).toContain("R$ 12,90");
+    expect(full).toContain(
+      "- Pro: alunos ilimitados, R$ 49,90/mês ou R$ 499/ano",
+    );
+    expect(full).toContain(
+      "- Rede (em breve): a partir de R$ 39,90 por personal/mês, mínimo 3",
+    );
+    expect(full).not.toMatch(/12,90|19,90|69,90/);
     expect(full).toContain("Em breve");
   });
 });

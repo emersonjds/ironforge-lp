@@ -2,12 +2,12 @@ export const FAQ = [
   {
     question: "Quem paga: o personal ou o aluno?",
     answer:
-      "Quem paga é o personal. O aluno baixa o app e treina sem pagar nada, hoje e depois. Você escolhe o plano pela quantidade de alunos ativos e todos os recursos ficam abertos em qualquer plano.",
+      "Quem paga é o personal. O aluno baixa o app e treina sem pagar nada, hoje e depois. Cada plano libera recursos: o Essencial cobre o dia a dia, o Pro soma os recursos para crescer.",
   },
   {
     question: "Quanto custa?",
     answer:
-      "De R$ 12,90 a R$ 69,90 por mês, conforme seus alunos ativos: até 15, 40, 100 ou 250. No plano anual você paga 10 meses e usa 12. Quem entrar no acesso antecipado trava o preço enquanto mantiver a assinatura.",
+      "Grátis para até 2 alunos. Essencial por R$ 39,90 e Pro por R$ 49,90 por mês, os dois com alunos ilimitados. No plano anual você paga 10 meses e usa 12. Quem entrar no acesso antecipado trava o preço enquanto mantiver a assinatura.",
   },
   {
     question: "Tem teste grátis?",
@@ -17,7 +17,7 @@ export const FAQ = [
   {
     question: "O IronForge é para personal ou para academia?",
     answer:
-      "Para o personal trainer que atende vários alunos, presencial ou online. Academias ainda não são o foco.",
+      "Para o personal trainer que atende vários alunos, presencial ou online. Para academias e redes, o plano Rede (em breve) dá licenças Pro para cada personal da equipe: cada um mantém os próprios alunos, e a academia acompanha uso e constância sem ver dados de saúde dos alunos.",
   },
   {
     question:
@@ -54,7 +54,7 @@ export const FAQ = [
   {
     question: "Existe alternativa mais barata a apps de treino para personal?",
     answer:
-      "O IronForge custa de R$ 12,90 a R$ 69,90 por mês, conforme a quantidade de alunos ativos, com todos os recursos em todos os planos. O preço é público e não tem taxa de adesão.",
+      "O IronForge tem plano Grátis para até 2 alunos, Essencial por R$ 39,90 e Pro por R$ 49,90 por mês, com alunos ilimitados. O preço é público e não tem taxa de adesão.",
   },
   {
     question: "E se eu já uso outra ferramenta ou planilha?",
