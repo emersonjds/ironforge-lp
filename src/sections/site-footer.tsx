@@ -5,9 +5,9 @@ const LEGAL_LINKS = [
 
 export const SiteFooter = () => (
   <footer data-theme="dark" className="overflow-hidden bg-ink text-white">
-    <div className="mx-auto w-full max-w-7xl px-5 pt-12 md:px-8">
+    <div className="mx-auto w-full max-w-7xl px-5 pt-12 pb-8 text-center md:px-8">
       <nav aria-label="Documentos legais">
-        <ul className="flex flex-wrap gap-x-6">
+        <ul className="flex flex-wrap justify-center gap-x-6">
           {LEGAL_LINKS.map((link) => (
             <li key={link.href}>
               <a
@@ -25,7 +25,7 @@ export const SiteFooter = () => (
       </p>
       <p
         aria-hidden="true"
-        className="text-outline pointer-events-none mt-8 -mb-[0.3em] select-none font-display text-hero uppercase"
+        className="footer-wordmark text-outline pointer-events-none mt-8 select-none font-display uppercase"
       >
         IronForge
       </p>
