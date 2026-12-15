@@ -17,7 +17,7 @@ export const WordsReveal = ({
           return (
             // biome-ignore lint/suspicious/noArrayIndexKey: a sentence may repeat a word and never reorders
             <span key={index}>
-              <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+              <span className="-mt-[0.25em] inline-block overflow-hidden pt-[0.25em] pb-[0.12em] align-bottom">
                 <span
                   className={`word inline-block origin-bottom-left ${outlineLast && isLast ? "text-outline" : ""}`}
                   style={{ "--word-index": index } as CSSProperties}

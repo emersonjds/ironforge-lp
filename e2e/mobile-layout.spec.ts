@@ -54,6 +54,30 @@ const findLayoutProblems = () => {
   return problems;
 };
 
+test("display headings leave room for accented capitals", async ({ page }) => {
+  await page.goto("/");
+  const tightHeadings = await page.evaluate(() =>
+    [...document.querySelectorAll("main h1, main h2")]
+      .map((heading) => {
+        const style = getComputedStyle(heading);
+        const words = heading.querySelector(".words-reveal .word");
+        const lineBox = words?.parentElement ?? heading;
+        const lineHeight =
+          Number.parseFloat(getComputedStyle(lineBox).lineHeight) /
+          Number.parseFloat(style.fontSize);
+        const maskTop = words
+          ? Number.parseFloat(getComputedStyle(lineBox).paddingTop) /
+            Number.parseFloat(style.fontSize)
+          : 1;
+        return { text: heading.textContent?.slice(0, 30), lineHeight, maskTop };
+      })
+      .filter(
+        ({ lineHeight, maskTop }) => lineHeight < 1.099 || maskTop < 0.249,
+      ),
+  );
+  expect(tightHeadings).toEqual([]);
+});
+
 for (const route of ["/", "/versao-b/", "/versao-c/"])
   for (const width of WIDTHS) {
     test(`lays out every section of ${route} without overlap or overflow at ${width}px`, async ({
