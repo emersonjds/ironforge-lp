@@ -94,9 +94,7 @@ describe("BentoPage closing sections", () => {
     });
     expect(within(checklist).getAllByRole("listitem")).toHaveLength(4);
     expect(checklist).toHaveTextContent("30 dias grátis, sem cartão");
-    expect(
-      section.querySelector("[data-slot=lead-form] form"),
-    ).not.toBeNull();
+    expect(section.querySelector("[data-slot=lead-form] form")).not.toBeNull();
   });
 
   it("closes with a dark footer and a mint sticky call to action", () => {

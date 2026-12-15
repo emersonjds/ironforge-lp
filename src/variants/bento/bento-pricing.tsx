@@ -136,7 +136,9 @@ export const BentoPricing = () => (
       ))}
     </ul>
     <article className="bento-deep mt-8 flex flex-col gap-4 p-7 md:p-10">
-      <p className="bento-badge w-fit">Em breve · piloto com as primeiras academias</p>
+      <p className="bento-badge w-fit">
+        Em breve · piloto com as primeiras academias
+      </p>
       <h3 className="bento-display text-3xl">
         Plano {NETWORK_PLAN.name} para academias e redes
       </h3>

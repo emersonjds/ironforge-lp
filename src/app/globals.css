@@ -499,14 +499,17 @@
   }
 
   :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans),
-  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans) tbody,
+  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans)
+    tbody,
   :is(.compare, .estudio-compare, .bento-compare) tr,
-  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans) th,
+  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans)
+    th,
   :is(.compare, .estudio-compare, .bento-compare) td {
     display: block;
   }
 
-  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans) thead {
+  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans)
+    thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -528,7 +531,8 @@
     gap: 1rem;
   }
 
-  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans) td::before {
+  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans)
+    td::before {
     content: attr(data-label) / "";
     font-weight: 400;
   }
@@ -966,12 +970,12 @@
     background:
       linear-gradient(var(--bento-surface), var(--bento-surface)) padding-box,
       linear-gradient(
-          135deg,
-          var(--bento-mint),
-          var(--bento-mint-light) 40%,
-          rgb(116 198 157 / 0.15)
-        )
-        border-box;
+        135deg,
+        var(--bento-mint),
+        var(--bento-mint-light) 40%,
+        rgb(116 198 157 / 0.15)
+      )
+      border-box;
     box-shadow: 0 0 60px rgb(116 198 157 / 0.15);
   }
 
@@ -987,9 +991,8 @@
       var(--bento-surface);
   }
 
-  & .faq-plus::before,
-  & .faq-plus::after {
-    background: var(--bento-mint);
+  & .faq-plus {
+    --color-forest: var(--bento-mint);
   }
 
   & .billing input:focus-visible + label {
