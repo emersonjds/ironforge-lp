@@ -19,7 +19,7 @@ export const Mockup = ({
   <div role="img" aria-label={label} className="mockup h-full">
     <div
       aria-hidden="true"
-      className={`mockup-${kind} bg-[#f4f7f5] text-[#01160e] leading-tight`}
+      className={`mockup-${kind} ${kind === "app" ? "bg-[#f3f9f5]" : "bg-[#f4f7f5]"} text-[#01160e] leading-tight`}
     >
       {children}
     </div>

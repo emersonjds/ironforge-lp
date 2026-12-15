@@ -1,14 +1,14 @@
-import { DeviceFrame } from "@/components/device-frame";
+import { IphoneFrame } from "@/components/iphone-frame";
 import {
+  AppHomeMockup,
   ProgressMockup,
-  TodayMockup,
   WorkoutMockup,
 } from "@/components/mockups/app-mockups";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { SectionWrapper } from "@/components/section-wrapper";
 
-const SCREENS = [TodayMockup, WorkoutMockup, ProgressMockup];
+const SCREENS = [AppHomeMockup, WorkoutMockup, ProgressMockup];
 
 export const AppPreview = () => (
   <SectionWrapper id="app-do-aluno" theme="dark" aria-labelledby="app-titulo">
@@ -30,9 +30,9 @@ export const AppPreview = () => (
             className="w-[72vw] max-w-[260px] shrink-0 snap-center"
           >
             <Reveal delay={index * 0.08}>
-              <DeviceFrame kind="phone">
+              <IphoneFrame>
                 <Screen />
-              </DeviceFrame>
+              </IphoneFrame>
             </Reveal>
           </li>
         ))}
