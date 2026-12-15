@@ -1,9 +1,13 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Home from "./page";
 import sitemap from "./sitemap";
 import VersionB, { metadata as versionBMetadata } from "./versao-b/page";
 import VersionC, { metadata as versionCMetadata } from "./versao-c/page";
+
+vi.mock("next/font/local", () => ({
+  default: () => ({ variable: "font-fraunces" }),
+}));
 
 describe("final CTA variant pages", () => {
   it.each([
