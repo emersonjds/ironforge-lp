@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { HomePage } from "../home-page";
+import { BentoPage } from "@/variants/bento/bento-page";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   robots: { index: false, follow: false },
 };
 
-const VersionC = () => <HomePage ctaVariant="c" />;
+const VersionC = () => <BentoPage />;
 
 export default VersionC;
