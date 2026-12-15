@@ -214,6 +214,7 @@ test("loads the Fraunces display font only on version B", async ({
   };
   const home = await fontsOf("/");
   const versionB = await fontsOf("/versao-b/");
-  expect(home.size).toBe(2);
-  expect([...versionB].filter((url) => !home.has(url))).toHaveLength(2);
+  const isFraunces = (url: string) => url.includes("fraunces");
+  expect([...home].filter(isFraunces)).toEqual([]);
+  expect([...versionB].filter(isFraunces)).toHaveLength(2);
 });
