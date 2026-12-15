@@ -3,6 +3,7 @@ import { DeviceFrame } from "@/components/device-frame";
 import { WordsReveal } from "@/components/motion/words-reveal";
 import { ScreenImage } from "@/components/screen-image";
 import { SectionWrapper } from "@/components/section-wrapper";
+import { APP_TODAY_ALT } from "@/sections/app-preview";
 
 export const Hero = () => (
   <SectionWrapper
@@ -44,7 +45,7 @@ export const Hero = () => (
           primeiros.
         </p>
       </div>
-      <figure className="lg:col-span-5">
+      <figure className="relative pb-10 lg:col-span-5">
         <div className="tilt">
           <DeviceFrame kind="laptop">
             <ScreenImage
@@ -53,6 +54,16 @@ export const Hero = () => (
               width={720}
               height={450}
               priority
+            />
+          </DeviceFrame>
+        </div>
+        <div className="frame-phone absolute right-0 bottom-0 w-[30%] max-w-[180px]">
+          <DeviceFrame kind="phone">
+            <ScreenImage
+              name="app-today"
+              alt={APP_TODAY_ALT}
+              width={260}
+              height={565}
             />
           </DeviceFrame>
         </div>
