@@ -3,7 +3,7 @@ import { AppPreview } from "@/sections/app-preview";
 import { Comparison } from "@/sections/comparison";
 import { Differentiators } from "@/sections/differentiators";
 import { Faq } from "@/sections/faq";
-import { FinalCta } from "@/sections/final-cta";
+import { type CtaVariant, FinalCta } from "@/sections/final-cta";
 import { Hero } from "@/sections/hero";
 import { HowItWorks } from "@/sections/how-it-works";
 import { Marquee } from "@/sections/marquee";
@@ -14,7 +14,7 @@ import { SiteHeader } from "@/sections/site-header";
 import { StickyCta } from "@/sections/sticky-cta";
 import { Testimonials } from "@/sections/testimonials";
 
-const Home = () => (
+export const HomePage = ({ ctaVariant = "a" }: { ctaVariant?: CtaVariant }) => (
   <>
     <SiteHeader />
     <main id="conteudo">
@@ -28,7 +28,7 @@ const Home = () => (
       <Testimonials />
       <Pricing />
       <Faq />
-      <FinalCta />
+      <FinalCta variant={ctaVariant} />
       <StickyCta />
     </main>
     <script
@@ -41,5 +41,3 @@ const Home = () => (
     <SiteFooter />
   </>
 );
-
-export default Home;
