@@ -580,6 +580,7 @@
 
 [data-theme="estudio"] {
   --color-paper: #f6f8f5;
+  --font-serif: var(--font-fraunces-local), Georgia, serif;
   --muted: var(--color-gray-700);
   --ring: var(--color-forest);
   color: var(--color-ink);
