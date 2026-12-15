@@ -1,6 +1,6 @@
 import { CtaLink } from "@/components/cta-link";
-import { DeviceFrame } from "@/components/device-frame";
-import { TodayMockup } from "@/components/mockups/app-mockups";
+import { IphoneFrame } from "@/components/iphone-frame";
+import { AppHomeMockup } from "@/components/mockups/app-mockups";
 import { SectionWrapper } from "@/components/section-wrapper";
 
 const CHIPS = [
@@ -45,12 +45,12 @@ export const EstudioHero = () => (
           30 dias grátis · sem cartão · aluno não paga
         </p>
       </div>
-      <div className="hero-stage relative order-1 mx-auto mt-6 w-[min(62vw,260px)] lg:order-none lg:mt-0 lg:ml-0 lg:w-[min(100%,260px)] xl:w-[min(100%,290px)]">
+      <div className="hero-stage relative order-1 mx-auto mt-6 w-[min(62vw,260px)] lg:order-none lg:mt-0 lg:w-[min(100%,260px)] xl:w-[min(100%,290px)]">
         <div className="hero-crop">
           <div className="hero-phone">
-            <DeviceFrame kind="phone">
-              <TodayMockup />
-            </DeviceFrame>
+            <IphoneFrame>
+              <AppHomeMockup />
+            </IphoneFrame>
           </div>
         </div>
         {CHIPS.map((chip) => (

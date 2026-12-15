@@ -131,6 +131,34 @@ for (const route of ["/", "/versao-b/", "/versao-c/"]) {
       });
     }
 
+    test("fills the iPhone screen down to the tab bar at 1440x900", async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(route);
+
+      const filled = await page.evaluate(() => {
+        const screen = document.querySelector(
+          ".hero-phone [data-part='screen']",
+        ) as HTMLElement;
+        const walker = document.createTreeWalker(
+          screen.querySelector("[role='img']") as Node,
+          NodeFilter.SHOW_TEXT,
+        );
+        let bottom = 0;
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (!node.textContent?.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          bottom = Math.max(bottom, range.getBoundingClientRect().bottom);
+        }
+        const box = screen.getBoundingClientRect();
+        return (bottom - box.top) / box.height;
+      });
+      expect(filled).toBeGreaterThanOrEqual(0.85);
+    });
+
     test("keeps the hero inside the viewport at 320px", async ({
       page,
     }, testInfo) => {

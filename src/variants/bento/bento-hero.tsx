@@ -1,5 +1,6 @@
 import { DeviceFrame } from "@/components/device-frame";
-import { TodayMockup } from "@/components/mockups/app-mockups";
+import { IphoneFrame } from "@/components/iphone-frame";
+import { AppHomeMockup } from "@/components/mockups/app-mockups";
 import { DashboardMockup } from "@/components/mockups/panel-mockups";
 import { SectionWrapper } from "@/components/section-wrapper";
 
@@ -40,9 +41,9 @@ export const BentoHero = () => (
         <div className="bento-stage order-1 mt-8 w-[min(62vw,260px)] lg:absolute lg:-top-24 lg:right-0 lg:z-10 lg:mt-0 lg:w-[180px]">
           <div className="hero-crop">
             <div className="hero-phone bento-rise">
-              <DeviceFrame kind="phone">
-                <TodayMockup />
-              </DeviceFrame>
+              <IphoneFrame>
+                <AppHomeMockup />
+              </IphoneFrame>
             </div>
           </div>
         </div>

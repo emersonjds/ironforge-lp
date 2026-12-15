@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ProgressMockup, TodayMockup, WorkoutMockup } from "./app-mockups";
+import { AppHomeMockup, ProgressMockup, WorkoutMockup } from "./app-mockups";
 import {
   DashboardMockup,
   PlanBuilderMockup,
@@ -11,7 +11,7 @@ const MOCKUPS = [
   { Mockup: StudentsMockup, label: /lista de alunos/ },
   { Mockup: PlanBuilderMockup, label: /montagem de treino/ },
   { Mockup: DashboardMockup, label: /resumo da semana/ },
-  { Mockup: TodayMockup, label: /treino de hoje/ },
+  { Mockup: AppHomeMockup, label: /treino de hoje/ },
   { Mockup: WorkoutMockup, label: /treino em andamento/ },
   { Mockup: ProgressMockup, label: /progresso/ },
 ];

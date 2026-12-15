@@ -1,7 +1,7 @@
-import { DeviceFrame } from "@/components/device-frame";
+import { IphoneFrame } from "@/components/iphone-frame";
 import {
+  AppHomeMockup,
   ProgressMockup,
-  TodayMockup,
   WorkoutMockup,
 } from "@/components/mockups/app-mockups";
 import { Reveal } from "@/components/motion/reveal";
@@ -10,7 +10,7 @@ import { TESTIMONIALS } from "@/content/testimonials";
 import { COLUMNS, ROWS } from "@/sections/comparison";
 import { BentoHeading } from "./bento-heading";
 
-const SCREENS = [TodayMockup, WorkoutMockup, ProgressMockup];
+const SCREENS = [AppHomeMockup, WorkoutMockup, ProgressMockup];
 
 export const BentoCheck = () => (
   <span aria-hidden="true" className="font-semibold text-(--bento-mint)">
@@ -46,9 +46,9 @@ export const BentoApp = () => (
             className="w-[72vw] max-w-[280px] shrink-0 snap-center"
           >
             <Reveal delay={index * 0.08} className="bento-glass bento-glow p-3">
-              <DeviceFrame kind="phone">
+              <IphoneFrame>
                 <Screen />
-              </DeviceFrame>
+              </IphoneFrame>
             </Reveal>
           </li>
         ))}

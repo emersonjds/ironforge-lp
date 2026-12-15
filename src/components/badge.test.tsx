@@ -12,15 +12,9 @@ describe("badge", () => {
 });
 
 describe("device frame", () => {
-  it("wraps the screen in a phone or a laptop frame", () => {
-    render(
-      <>
-        <DeviceFrame kind="phone">app</DeviceFrame>
-        <DeviceFrame kind="laptop">painel</DeviceFrame>
-      </>,
-    );
+  it("wraps the screen in a laptop frame", () => {
+    render(<DeviceFrame kind="laptop">painel</DeviceFrame>);
 
-    expect(screen.getByText("app")).toHaveAttribute("data-device", "phone");
     expect(screen.getByText("painel")).toHaveAttribute("data-device", "laptop");
   });
 });

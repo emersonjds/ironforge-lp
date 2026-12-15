@@ -1,7 +1,7 @@
-import { DeviceFrame } from "@/components/device-frame";
+import { IphoneFrame } from "@/components/iphone-frame";
 import {
+  AppHomeMockup,
   ProgressMockup,
-  TodayMockup,
   WorkoutMockup,
 } from "@/components/mockups/app-mockups";
 import { Reveal } from "@/components/motion/reveal";
@@ -11,7 +11,7 @@ import { COLUMNS, ROWS } from "@/sections/comparison";
 import { CARDS } from "@/sections/differentiators";
 import { EstudioHeading } from "./estudio-heading";
 
-const SCREENS = [TodayMockup, WorkoutMockup, ProgressMockup];
+const SCREENS = [AppHomeMockup, WorkoutMockup, ProgressMockup];
 
 export const SoonBadge = () => (
   <span className="inline-flex w-fit shrink-0 items-center rounded-full bg-brand-100 px-3 py-1 font-semibold text-forest text-xs">
@@ -40,9 +40,9 @@ export const EstudioApp = () => (
             className="w-[72vw] max-w-[280px] shrink-0 snap-center"
           >
             <Reveal delay={index * 0.08} className="estudio-card p-3">
-              <DeviceFrame kind="phone">
+              <IphoneFrame>
                 <Screen />
-              </DeviceFrame>
+              </IphoneFrame>
             </Reveal>
           </li>
         ))}
