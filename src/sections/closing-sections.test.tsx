@@ -6,20 +6,11 @@ import { AppPreview } from "./app-preview";
 import { Comparison } from "./comparison";
 import { Faq } from "./faq";
 import { FinalCta } from "./final-cta";
-import { Hero } from "./hero";
 import { Pricing } from "./pricing";
 import { StickyCta } from "./sticky-cta";
 import { Testimonials } from "./testimonials";
 
 describe("designed app mockups", () => {
-  it("puts the student home screen next to the laptop in the hero", () => {
-    render(<Hero />);
-    expect(screen.getAllByRole("img")).toHaveLength(2);
-    expect(
-      screen.getByRole("img", { name: /treino de hoje/ }),
-    ).toBeInTheDocument();
-  });
-
   it("shows three designed app mockups in the strip", () => {
     render(<AppPreview />);
     expect(screen.getAllByRole("img")).toHaveLength(3);
@@ -71,21 +62,92 @@ describe("testimonials", () => {
 });
 
 describe("pricing", () => {
-  it("lists four tiers with a labelled billing toggle and a CTA each", () => {
+  const card = (name: string) => {
+    const article = screen
+      .getByRole("heading", { level: 3, name })
+      .closest("article");
+    if (!article) throw new Error(`no card for ${name}`);
+    return within(article);
+  };
+
+  it("lists the three tiers with monthly and annual prices behind a labelled toggle", () => {
     const { container } = render(<Pricing />);
     expect(container.querySelector("section")).toHaveAttribute("id", "precos");
     expect(screen.getByRole("radio", { name: "Mensal" })).toBeChecked();
     expect(
       screen.getByRole("radio", { name: "Anual (2 meses grátis)" }),
     ).not.toBeChecked();
-    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
-    expect(screen.getByText("R$ 19,90")).toBeInTheDocument();
-    expect(screen.getByText("R$ 199")).toBeInTheDocument();
-    expect(screen.getByText("Mais escolhido")).toBeInTheDocument();
+    expect(card("Grátis").getAllByText("R$ 0")).toHaveLength(2);
+    expect(card("Grátis").getByText("Até 2 alunos")).toBeInTheDocument();
+    expect(card("Essencial").getByText("R$ 39,90")).toBeInTheDocument();
+    expect(card("Essencial").getByText("R$ 399")).toBeInTheDocument();
+    expect(card("Pro").getByText("R$ 49,90")).toBeInTheDocument();
+    expect(card("Pro").getByText("R$ 499")).toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: /Quero meu acesso antecipado/ }),
-    ).toHaveLength(4);
+    ).toHaveLength(3);
     expect(screen.getByText(/Devolvemos 100%/)).toBeInTheDocument();
+  });
+
+  it("recommends only Pro", () => {
+    render(<Pricing />);
+    expect(screen.getAllByText("Recomendado")).toHaveLength(1);
+    expect(card("Pro").getByText("Recomendado")).toBeInTheDocument();
+  });
+
+  it("shows the Rede band with a per-seat starting price and its CTA", () => {
+    render(<Pricing />);
+    const rede = card("Plano Rede para academias e redes");
+    expect(rede.getByText(/a partir de/)).toHaveTextContent(
+      "a partir de R$ 39,90 por personal/mês",
+    );
+    expect(rede.getByText("mínimo de 3 personais")).toBeInTheDocument();
+    expect(
+      rede.getByRole("link", { name: "Falar sobre o plano Rede" }),
+    ).toHaveAttribute("href", "?plano=rede#acesso-antecipado");
+  });
+
+  it("marks as em breve only the planned items", () => {
+    render(<Pricing />);
+    const soonItems = screen
+      .getAllByRole("listitem")
+      .filter((item) =>
+        Array.from(item.children).some(
+          (child) => child.textContent === "Em breve",
+        ),
+      )
+      .map((item) => item.textContent?.replace("Em breve", "").trim());
+    expect(soonItems).toEqual([
+      "dieta no app do aluno",
+      "Anamnese, PAR-Q e avaliação física",
+      "Radar de retenção com WhatsApp e check-in semanal",
+      "Cobrança recorrente dos seus alunos",
+      "Rascunho de ficha com IA, que o personal revisa",
+      "A conta da academia distribui licenças Pro para os seus personais",
+      "Cada personal mantém os próprios alunos e dados. A academia vê uso e constância, nunca os dados de saúde dos alunos",
+      "Painel da academia e modelos de treino compartilhados entre os personais",
+    ]);
+    expect(card("Grátis").queryByText("Em breve")).toBeNull();
+  });
+
+  it("compares the plans with a row per feature and a column per tier", () => {
+    render(<Pricing />);
+    const table = screen.getByRole("table", { name: "Compare os planos" });
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((header) => header.textContent),
+    ).toEqual(["Recurso", "Grátis", "Essencial", "Pro", "Rede"]);
+    const rows = within(table).getAllByRole("row").slice(1);
+    expect(rows).toHaveLength(10);
+    for (const row of rows) {
+      expect(within(row).getAllByRole("cell")).toHaveLength(4);
+    }
+    const radar = within(table)
+      .getByRole("rowheader", { name: "Radar de retenção" })
+      .closest("tr");
+    if (!radar) throw new Error("no radar row");
+    expect(within(radar).getAllByText("Em breve")).toHaveLength(2);
   });
 });
 
@@ -96,6 +158,17 @@ describe("faq", () => {
       expect(item.answer.trim()).not.toBe("");
     }
     expect(FAQ[0].question).toBe("Quem paga: o personal ou o aluno?");
+  });
+
+  it("points gyms to the Rede plan and prices the tiers", () => {
+    const answerTo = (question: string) =>
+      FAQ.find((item) => item.question === question)?.answer;
+    expect(answerTo("O IronForge é para personal ou para academia?")).toContain(
+      "plano Rede",
+    );
+    expect(answerTo("Quanto custa?")).toContain(
+      "Essencial por R$ 39,90 e Pro por R$ 49,90",
+    );
   });
 
   it("renders an exclusive native accordion with the first item open", () => {

@@ -1,7 +1,9 @@
 import { FAQ } from "./faq";
-import { PLANS, PRODUCT, SITE_URL } from "./product";
+import { NETWORK_PLAN, PLANS, PRODUCT, SITE_URL } from "./product";
 
-const monthlyPrices = PLANS.map((plan) =>
+const offers = [...PLANS, NETWORK_PLAN];
+
+const monthlyPrices = offers.map((plan) =>
   Number(plan.monthly.replace("R$ ", "").replace(",", ".")),
 );
 
@@ -35,7 +37,7 @@ const structuredData = {
         lowPrice: Math.min(...monthlyPrices),
         highPrice: Math.max(...monthlyPrices),
         priceCurrency: "BRL",
-        offerCount: PLANS.length,
+        offerCount: offers.length,
       },
     },
     {

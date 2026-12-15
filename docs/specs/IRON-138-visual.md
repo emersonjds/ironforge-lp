@@ -33,7 +33,7 @@ Borrows from: Fitonist (one accent on dark), Togethxr (uppercase block color), S
 - Scale (fluid, 375 to 1440):
 
 ```css
---text-hero: clamp(3.25rem, 1.2rem + 9.4vw, 10rem);   /* 52px -> 160px, line-height .9 */
+--text-hero: clamp(2.75rem, 1rem + 7vw, 6.5rem);       /* 44px -> 104px, line-height 1.1 (IRON-188: CTAs above the fold) */
 --text-h2:   clamp(2.5rem, 1.4rem + 4.9vw, 6rem);     /* 40px -> 96px, line-height .95 */
 --text-num:  clamp(3.5rem, 2rem + 7vw, 8rem);         /* stats, prices */
 --text-h3:   clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);

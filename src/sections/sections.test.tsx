@@ -23,6 +23,12 @@ describe("site header", () => {
       screen.getByRole("link", { name: "Entrar na lista" }),
     ).toHaveAttribute("href", "/#acesso-antecipado");
   });
+
+  it("wraps the bar in the shared pill that morphs on scroll", () => {
+    const { container } = render(<SiteHeader />);
+
+    expect(container.querySelector("header .site-header-pill")).not.toBeNull();
+  });
 });
 
 describe("hero", () => {
@@ -43,9 +49,23 @@ describe("hero", () => {
       screen.getByRole("link", { name: "Ver como funciona" }),
     ).toHaveAttribute("href", "#como-funciona");
     expect(screen.queryByText("Dados de exemplo")).not.toBeInTheDocument();
+  });
+
+  it("floats the today-workout phone with three decorative chips", () => {
+    const { container } = render(<Hero />);
+
     expect(
-      screen.getByRole("img", { name: /lista de alunos/ }),
+      screen.getByRole("img", { name: /treino de hoje/ }),
     ).toBeInTheDocument();
+    const chips = container.querySelectorAll(".hero-chip");
+    expect([...chips].map((chip) => chip.textContent)).toEqual([
+      "Treino parcial conta",
+      "Ficha para a turma toda",
+      "30 dias grátis",
+    ]);
+    for (const chip of chips) {
+      expect(chip).toHaveAttribute("aria-hidden", "true");
+    }
   });
 });
 
