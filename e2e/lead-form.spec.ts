@@ -1,0 +1,125 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+const ENDPOINT = "https://api-production-2a7c791b.up.railway.app/leads";
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "content-type",
+  "access-control-allow-methods": "POST",
+};
+
+const mockApi = async (page: Page, status: number, body: unknown = {}) => {
+  await page.route(ENDPOINT, (route) =>
+    route.request().method() === "OPTIONS"
+      ? route.fulfill({ status: 204, headers: CORS })
+      : route.fulfill({
+          status,
+          headers: CORS,
+          contentType: "application/json",
+          body: JSON.stringify(body),
+        }),
+  );
+};
+
+const fillForm = async (page: Page) => {
+  await page.getByLabel("Nome").fill("Ana Souza");
+  await page.getByLabel("E-mail").fill("ana@example.com");
+  await page.getByLabel("Quantos alunos você atende?").selectOption("16-40");
+  await page.getByRole("checkbox").check();
+};
+
+const submit = (page: Page) =>
+  page.getByRole("button", { name: "Quero meu acesso antecipado" }).click();
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+});
+
+test("focuses the success message after a 202", async ({ page }) => {
+  await mockApi(page, 202, { status: "received" });
+  await fillForm(page);
+  await submit(page);
+
+  await expect(
+    page.getByText(
+      "Pronto! Sua vaga está reservada. Avisamos por e-mail quando abrir.",
+    ),
+  ).toBeFocused();
+});
+
+test("marks the fields named by a 422", async ({ page }) => {
+  await mockApi(page, 422, {
+    error: {
+      code: "VALIDATION",
+      message: "server text",
+      details: { issues: [{ instancePath: "/email" }] },
+    },
+  });
+  await fillForm(page);
+  await submit(page);
+
+  await expect(
+    page.getByText("Confira os campos destacados e tente de novo."),
+  ).toBeVisible();
+  await expect(page.getByLabel("E-mail")).toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
+});
+
+test("asks to wait after a 429", async ({ page }) => {
+  await mockApi(page, 429);
+  await fillForm(page);
+  await submit(page);
+
+  await expect(
+    page.getByText("Muitas tentativas. Tente de novo em alguns minutos."),
+  ).toBeVisible();
+});
+
+test("submits with the keyboard only", async ({ page }) => {
+  await mockApi(page, 202, { status: "received" });
+  await page.getByLabel("Nome").focus();
+  await page.keyboard.type("Ana Souza");
+  await page.keyboard.press("Tab");
+  await page.keyboard.type("ana@example.com");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.type("16");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+
+  await expect(
+    page.getByText(
+      "Pronto! Sua vaga está reservada. Avisamos por e-mail quando abrir.",
+    ),
+  ).toBeFocused();
+});
+
+test("has no axe violation and no console error with the form", async ({
+  page,
+}) => {
+  const problems: string[] = [];
+  page.on("console", (message) => {
+    if (["error", "warning"].includes(message.type())) {
+      problems.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => problems.push(error.message));
+  await mockApi(page, 202, { status: "received" });
+  await page.reload();
+  await fillForm(page);
+
+  const results = await new AxeBuilder({ page })
+    .include("#acesso-antecipado")
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
+
+  await submit(page);
+  await expect(page.getByText(/Pronto!/)).toBeFocused();
+  expect(problems).toEqual([]);
+});
