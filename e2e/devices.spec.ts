@@ -179,9 +179,19 @@ for (const { name, width, height, ...options } of DEVICES) {
 
         const form = page.locator("#acesso-antecipado");
         await form.scrollIntoViewIfNeeded();
-        await form.locator("input:not([type=radio])").first().focus();
+        await form
+          .locator("input:not([type=radio], [tabindex='-1'])")
+          .first()
+          .focus();
         await expect.poll(() => stickyBarCovers(page), at).toBe(false);
-        await form.locator("button").last().focus();
+        await form
+          .getByRole("button", {
+            name:
+              route === "/versao-b/"
+                ? "Continuar"
+                : "Quero meu acesso antecipado",
+          })
+          .focus();
         await expect.poll(() => stickyBarCovers(page), at).toBe(false);
       }
       expect(errors).toEqual([]);
