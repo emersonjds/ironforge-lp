@@ -1,9 +1,13 @@
 import { SectionHeader } from "@/components/section-header";
 import { SectionWrapper } from "@/components/section-wrapper";
 
-const COLUMNS = ["Planilha + WhatsApp", "Sistema comum", "IronForge"] as const;
+export const COLUMNS = [
+  "Planilha + WhatsApp",
+  "Sistema comum",
+  "IronForge",
+] as const;
 
-const ROWS = [
+export const ROWS = [
   [
     "Monte a ficha uma vez e atribua para todos os alunos",
     "Não",

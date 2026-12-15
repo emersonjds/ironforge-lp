@@ -3,7 +3,7 @@ import { LeadForm } from "./lead-form";
 
 export type CtaVariant = "a" | "b" | "c";
 
-const PROOF_CHIPS = [
+export const PROOF_CHIPS = [
   "Preço fundador travado para os 100 primeiros",
   "Feito com personal parceiro",
 ];

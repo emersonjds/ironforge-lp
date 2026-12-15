@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { SectionWrapper } from "@/components/section-wrapper";
 
-const CARDS = [
+export const CARDS = [
   {
     title: "Constância, não completude.",
     text: "Treino parcial conta e pinta o dia no mapa de frequência.",
