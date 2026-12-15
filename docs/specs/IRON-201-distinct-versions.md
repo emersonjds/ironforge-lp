@@ -45,7 +45,7 @@ Accent in B and C is never text and never the only signal: text on it is `--text
 
 ## Mockup tokens
 
-`:root` holds A's values, so a mockup outside any theme still renders. The phone frame (`src/components/iphone-frame.tsx` after IRON-199) and `src/components/mockups/*` replace every hard-coded brand class (39 today across `app-mockups.tsx`, `mockup.tsx`, `panel-mockups.tsx`) with `bg-(--mock-bg)`, `text-(--mock-text)` and so on.
+No defaults: each version's `[data-theme]` root sets every `--mock-*` (A on `[data-theme="placar"]`, the wrapper `HomePage` renders). `--mock-chrome` is the dark chrome (panel sidebar, video placeholder, laptop frame) with `--mock-on-chrome` as its text; `--mock-bezel` is the phone bezel. Until slices B and C land, `estudio` and `bento` set the `--mock-*` to the forest values they had, so they render unchanged. The phone frame (`src/components/iphone-frame.tsx` after IRON-199) and `src/components/mockups/*` replace every hard-coded brand class (39 today across `app-mockups.tsx`, `mockup.tsx`, `panel-mockups.tsx`) with `bg-(--mock-bg)`, `text-(--mock-text)` and so on.
 
 | Token | A Placar | B Estúdio | C Bento |
 |---|---|---|---|
@@ -61,6 +61,9 @@ Accent in B and C is never text and never the only signal: text on it is `--text
 | `--mock-chart-2` | `#ffb38a` | `#d8b48c` | `#ff5c8a` |
 | `--mock-chart-3` | `#f5f1ea` | `#6b5a4e` | `#17133a` |
 | `--mock-chart-4` | `#6b6560` | `#e9dccb` | `#b9b0ff` |
+| `--mock-chrome` | `#050505` | `#2b1d16` | `#17133a` |
+| `--mock-on-chrome` | `#f5f1ea` | `#f4eee6` | `#ffffff` |
+| `--mock-bezel` | `#050505` | `#cfc3b3` | `#ffffff` |
 
 Phone bezel: A matte black `#050505`, B warm titanium `#cfc3b3`, C white `#ffffff` with a `#dcd8f0` hairline.
 
@@ -80,6 +83,8 @@ Phone bezel: A matte black `#050505`, B warm titanium `#cfc3b3`, C white `#fffff
 | mock text on mock card | 13.79 | 16.28 | 14.84 |
 | mock muted on mock card | 6.14 | 6.57 | 5.84 |
 | mock primary on mock card | n/a | n/a | 5.15 |
+| mock on-primary on mock primary | 6.17 | 6.35 | 6.12 |
+| mock on-chrome on mock chrome | 18.10 | 14.12 | 17.64 |
 | ring on bg (non-text, 3:1) | 6.17 | 14.13 | 5.51 |
 
 Every text pair clears 4.5:1, so body and large text both pass. C's coral accent on white is 2.94:1, so it is never a border, icon or text on its own. Borders are decorative; inputs keep a 3:1 edge with `--muted` as the border colour.

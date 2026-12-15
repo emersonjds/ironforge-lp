@@ -15,7 +15,7 @@ import { StickyCta } from "@/sections/sticky-cta";
 import { Testimonials } from "@/sections/testimonials";
 
 export const HomePage = ({ ctaVariant = "a" }: { ctaVariant?: CtaVariant }) => (
-  <>
+  <div data-theme="placar">
     <SiteHeader />
     <main id="conteudo">
       <Hero />
@@ -39,5 +39,5 @@ export const HomePage = ({ ctaVariant = "a" }: { ctaVariant?: CtaVariant }) => (
     />
     <script src="/lead-form.js" defer data-keep />
     <SiteFooter />
-  </>
+  </div>
 );
