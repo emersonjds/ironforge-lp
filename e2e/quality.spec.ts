@@ -55,16 +55,18 @@ test("focuses the skip link on the first Tab", async ({ page }) => {
   await expect(page.locator(":focus")).toBeInViewport();
 });
 
-test("sizes every image and loads the hero image eagerly", async ({ page }) => {
+test("sizes every image and ships no screenshot in the hero", async ({
+  page,
+}) => {
   await page.goto("/");
 
   for (const image of await page.locator("img").all()) {
     await expect(image).toHaveAttribute("width", /\d+/);
     await expect(image).toHaveAttribute("height", /\d+/);
   }
-  const heroImage = page.locator("main section").first().locator("img").first();
-  await expect(heroImage).toHaveAttribute("fetchpriority", "high");
-  await expect(heroImage).not.toHaveAttribute("loading", "lazy");
+  await expect(page.locator("main section").first().locator("img")).toHaveCount(
+    0,
+  );
 });
 
 test("ships valid JSON-LD in the static HTML", async ({ request }) => {

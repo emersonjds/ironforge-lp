@@ -1,23 +1,14 @@
 import { DeviceFrame } from "@/components/device-frame";
+import {
+  ProgressMockup,
+  TodayMockup,
+  WorkoutMockup,
+} from "@/components/mockups/app-mockups";
 import { Reveal } from "@/components/motion/reveal";
-import { ScreenImage } from "@/components/screen-image";
 import { SectionHeader } from "@/components/section-header";
 import { SectionWrapper } from "@/components/section-wrapper";
 
-export const APP_TODAY_ALT =
-  "App do aluno na tela inicial: treino de hoje de peito e tríceps com o botão Iniciar treino, hidratação, suplementação e frequência semanal";
-
-const SCREENS = [
-  { name: "app-today", alt: APP_TODAY_ALT },
-  {
-    name: "app-workout",
-    alt: "App do aluno durante o treino: supino reto com barra, com carga, repetições e RIR de cada série",
-  },
-  {
-    name: "app-progress",
-    alt: "App do aluno na tela de progresso: gráfico de evolução do peso corporal por data e espaço para fotos de progresso",
-  },
-];
+const SCREENS = [TodayMockup, WorkoutMockup, ProgressMockup];
 
 export const AppPreview = () => (
   <SectionWrapper id="app-do-aluno" theme="dark" aria-labelledby="app-titulo">
@@ -33,25 +24,15 @@ export const AppPreview = () => (
       className="-mx-5 snap-x snap-mandatory overflow-x-auto px-5 pb-6 md:mx-0 md:px-0"
     >
       <ul className="flex gap-6 md:justify-center">
-        {SCREENS.map((screen, index) => (
+        {SCREENS.map((Screen, index) => (
           <li
-            key={screen.name}
+            key={Screen.name}
             className="w-[72vw] max-w-[260px] shrink-0 snap-center"
           >
             <Reveal delay={index * 0.08}>
-              <figure>
-                <DeviceFrame kind="phone">
-                  <ScreenImage
-                    name={screen.name}
-                    alt={screen.alt}
-                    width={260}
-                    height={565}
-                  />
-                </DeviceFrame>
-                <figcaption className="mt-3 text-center text-mist text-sm">
-                  Dados de exemplo
-                </figcaption>
-              </figure>
+              <DeviceFrame kind="phone">
+                <Screen />
+              </DeviceFrame>
             </Reveal>
           </li>
         ))}

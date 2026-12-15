@@ -11,22 +11,20 @@ import { Pricing } from "./pricing";
 import { StickyCta } from "./sticky-cta";
 import { Testimonials } from "./testimonials";
 
-describe("real app screens", () => {
+describe("designed app mockups", () => {
   it("puts the student home screen next to the laptop in the hero", () => {
     render(<Hero />);
     expect(screen.getAllByRole("img")).toHaveLength(2);
     expect(
-      screen.getByRole("img", { name: /App do aluno na tela inicial/ }),
+      screen.getByRole("img", { name: /treino de hoje/ }),
     ).toBeInTheDocument();
   });
 
-  it("shows three captured app screens in the strip", () => {
+  it("shows three designed app mockups in the strip", () => {
     render(<AppPreview />);
     expect(screen.getAllByRole("img")).toHaveLength(3);
-    expect(
-      screen.getByRole("img", { name: /tela de progresso/ }),
-    ).toBeInTheDocument();
-    expect(screen.getAllByText("Dados de exemplo")).toHaveLength(3);
+    expect(screen.getByRole("img", { name: /progresso/ })).toBeInTheDocument();
+    expect(screen.queryByText("Dados de exemplo")).not.toBeInTheDocument();
   });
 });
 
