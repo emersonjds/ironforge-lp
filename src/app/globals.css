@@ -485,6 +485,10 @@
     scroll-padding-bottom: 88px;
   }
 
+  body:has(#acesso-antecipado :focus) .sticky-cta {
+    visibility: hidden;
+  }
+
   .compare,
   .compare tbody,
   .compare tr,
