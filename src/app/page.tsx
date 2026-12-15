@@ -37,6 +37,7 @@ const Home = () => (
       // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from local content with < escaped
       dangerouslySetInnerHTML={{ __html: structuredDataJson }}
     />
+    <script src="/lead-form.js" defer data-keep />
     <SiteFooter />
   </>
 );

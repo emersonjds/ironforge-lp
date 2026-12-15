@@ -1,4 +1,5 @@
 import { SectionWrapper } from "@/components/section-wrapper";
+import { LeadForm } from "./lead-form";
 
 export const FinalCta = () => (
   <SectionWrapper
@@ -18,6 +19,8 @@ export const FinalCta = () => (
     <p className="mt-3 font-semibold text-ink">
       30 dias grátis, sem cartão. Preço fundador travado para os 100 primeiros.
     </p>
-    <div data-slot="lead-form" className="mt-10" />
+    <div data-slot="lead-form" className="mt-10">
+      <LeadForm />
+    </div>
   </SectionWrapper>
 );
