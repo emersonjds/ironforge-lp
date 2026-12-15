@@ -8,12 +8,12 @@ export const Badge = ({
   onDark?: boolean;
 }) => (
   <span
-    className={`inline-flex w-fit shrink-0 items-center rounded-full px-3 py-1 font-semibold text-xs ${
+    className={`inline-flex w-fit shrink-0 items-center rounded-[2px] px-3 py-1 font-semibold text-xs ${
       status === "live"
-        ? "bg-forest text-white"
+        ? "bg-primary text-on-primary"
         : onDark
-          ? "border border-lime border-dashed text-lime"
-          : "border border-forest border-dashed text-forest"
+          ? "border border-primary border-dashed text-primary"
+          : "border border-primary border-dashed text-primary"
     }`}
   >
     {LABEL[status]}

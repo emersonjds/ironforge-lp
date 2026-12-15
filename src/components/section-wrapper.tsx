@@ -2,10 +2,9 @@ import type { ComponentProps } from "react";
 
 const THEME_CLASS = {
   light: "bg-paper text-gray-900",
-  dark: "bg-ink text-white",
-  forest: "bg-forest text-white",
-  lime: "bg-lime text-ink",
-  mint: "bg-mint text-ink",
+  dark: "bg-base text-fg",
+  lime: "bg-primary text-on-primary",
+  mint: "bg-accent text-on-primary",
 } as const;
 
 export const SectionWrapper = ({

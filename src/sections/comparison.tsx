@@ -51,7 +51,7 @@ export const Comparison = () => (
             <th
               key={column}
               scope="col"
-              className={`p-4 font-display uppercase ${column === "IronForge" ? "border-lime border-t-4 bg-forest text-lime" : "text-mist"}`}
+              className={`p-4 font-display uppercase ${column === "IronForge" ? "border-primary border-t-4 bg-primary text-on-primary" : "text-subtle"}`}
             >
               {column}
             </th>
@@ -60,7 +60,7 @@ export const Comparison = () => (
       </thead>
       <tbody>
         {ROWS.map(([feature, ...values]) => (
-          <tr key={feature} className="border-white/10 border-b">
+          <tr key={feature} className="border-line border-b">
             <th scope="row" className="p-4 font-semibold">
               {feature}
             </th>
@@ -68,7 +68,7 @@ export const Comparison = () => (
               <td
                 key={COLUMNS[index]}
                 data-label={COLUMNS[index]}
-                className={`p-4 ${index === 2 ? "bg-forest font-semibold text-lime" : "text-mist"}`}
+                className={`p-4 ${index === 2 ? "bg-primary font-semibold text-on-primary" : "text-subtle"}`}
               >
                 {value}
               </td>
@@ -77,7 +77,7 @@ export const Comparison = () => (
         ))}
       </tbody>
     </table>
-    <p className="mt-6 text-mist text-sm">
+    <p className="mt-6 text-subtle text-sm">
       Em breve = em desenvolvimento, sem data garantida.
     </p>
   </SectionWrapper>

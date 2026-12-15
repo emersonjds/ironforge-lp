@@ -30,7 +30,7 @@ export const HowItWorks = () => (
     id="como-funciona"
     data-theme="forest"
     aria-labelledby="como-funciona-titulo"
-    className="bg-forest text-white"
+    className="bg-surface text-fg"
   >
     <div className="mx-auto w-full max-w-7xl px-5 py-[clamp(4rem,3rem+6vw,9rem)] md:px-8">
       <SectionHeader
@@ -45,7 +45,10 @@ export const HowItWorks = () => (
             className="step-rail grid items-center gap-6 lg:grid-cols-2 lg:gap-12"
           >
             <div>
-              <p aria-hidden="true" className="font-display text-h2 text-lime">
+              <p
+                aria-hidden="true"
+                className="font-display text-h2 text-primary"
+              >
                 0{index + 1}
               </p>
               <h3 className="mt-2 text-balance font-display text-h3 uppercase">

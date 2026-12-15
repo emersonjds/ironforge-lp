@@ -18,7 +18,7 @@ export const Problem = () => (
   <SectionWrapper aria-labelledby="problema-titulo">
     <p
       aria-hidden="true"
-      className="mb-12 flex flex-col gap-2 font-display text-[2.5rem] text-forest uppercase leading-none md:flex-row md:flex-wrap md:gap-x-12 md:text-[6rem]"
+      className="mb-12 flex flex-col gap-2 font-display text-[2.5rem] text-primary uppercase leading-none md:flex-row md:flex-wrap md:gap-x-12 md:text-[6rem]"
     >
       {STRUCK.map((word, index) => (
         <span
@@ -41,9 +41,9 @@ export const Problem = () => (
       {PAINS.map((pain) => (
         <li
           key={pain.lead}
-          className="rounded-[14px] border border-brand-100 bg-white p-6 text-gray-700 leading-relaxed"
+          className="rounded-[2px] border border-line bg-card p-6 text-subtle leading-relaxed"
         >
-          <strong className="text-forest">{pain.lead}</strong>
+          <strong className="text-fg">{pain.lead}</strong>
           {pain.rest}
         </li>
       ))}
