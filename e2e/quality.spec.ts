@@ -54,7 +54,7 @@ test("sizes every image and loads the hero image eagerly", async ({ page }) => {
     await expect(image).toHaveAttribute("width", /\d+/);
     await expect(image).toHaveAttribute("height", /\d+/);
   }
-  const heroImage = page.locator("main section").first().locator("img");
+  const heroImage = page.locator("main section").first().locator("img").first();
   await expect(heroImage).toHaveAttribute("fetchpriority", "high");
   await expect(heroImage).not.toHaveAttribute("loading", "lazy");
 });

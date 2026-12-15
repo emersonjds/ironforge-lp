@@ -44,7 +44,7 @@ describe("hero", () => {
     ).toHaveAttribute("href", "#como-funciona");
     expect(screen.getByText("Dados de exemplo")).toBeInTheDocument();
 
-    const image = screen.getByRole("img");
+    const image = screen.getByRole("img", { name: /Painel do personal/ });
     expect(image).toHaveAttribute("fetchpriority", "high");
     expect(image).toHaveAttribute("loading", "eager");
     expect(image).toHaveAttribute("width");

@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   title: "IronForge | Sistema de treino para personal trainer",
   description:
     "Monte, entregue e acompanhe o treino de muitos alunos sem planilha nem WhatsApp. O app deixa o aluno treinar sem pensar.",
+  robots: { index: false, follow: false },
 };
 
 const RootLayout = ({ children }: { children: ReactNode }) => (

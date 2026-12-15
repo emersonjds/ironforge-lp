@@ -18,4 +18,8 @@ describe("serve.json", () => {
     expect(headers["Content-Security-Policy"]).toContain("default-src 'self'");
     expect(headers["X-Frame-Options"]).toBe("DENY");
   });
+
+  it("keeps the page out of search engines while personas are live", () => {
+    expect(headersFor("**")["X-Robots-Tag"]).toBe("noindex, nofollow");
+  });
 });

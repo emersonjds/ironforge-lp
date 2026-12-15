@@ -1,20 +1,21 @@
 import { DeviceFrame } from "@/components/device-frame";
 import { Reveal } from "@/components/motion/reveal";
+import { ScreenImage } from "@/components/screen-image";
 import { SectionHeader } from "@/components/section-header";
 import { SectionWrapper } from "@/components/section-wrapper";
 
+export const APP_TODAY_ALT =
+  "App do aluno na tela inicial: treino de hoje de peito e tríceps com o botão Iniciar treino, hidratação, suplementação e frequência semanal";
+
 const SCREENS = [
+  { name: "app-today", alt: APP_TODAY_ALT },
   {
-    title: "Treino de hoje na primeira tela.",
-    text: "Sem menu, sem procurar.",
+    name: "app-workout",
+    alt: "App do aluno durante o treino: supino reto com barra, com carga, repetições e RIR de cada série",
   },
   {
-    title: "Vídeo de execução",
-    text: "em cada exercício, gravado por personal.",
-  },
-  {
-    title: "Terminou antes? Tudo bem.",
-    text: "Treino encerrado pela metade conta. O que importa é a constância.",
+    name: "app-progress",
+    alt: "App do aluno na tela de progresso: gráfico de evolução do peso corporal por data e espaço para fotos de progresso",
   },
 ];
 
@@ -34,24 +35,33 @@ export const AppPreview = () => (
       <ul className="flex gap-6 md:justify-center">
         {SCREENS.map((screen, index) => (
           <li
-            key={screen.title}
+            key={screen.name}
             className="w-[72vw] max-w-[260px] shrink-0 snap-center"
           >
             <Reveal delay={index * 0.08}>
-              <DeviceFrame kind="phone">
-                <div className="flex h-full flex-col justify-end gap-3 bg-forest p-6">
-                  <p className="font-display text-h3 text-lime uppercase">
-                    {screen.title}
-                  </p>
-                  <p className="text-white">{screen.text}</p>
-                </div>
-              </DeviceFrame>
+              <figure>
+                <DeviceFrame kind="phone">
+                  <ScreenImage
+                    name={screen.name}
+                    alt={screen.alt}
+                    width={260}
+                    height={565}
+                  />
+                </DeviceFrame>
+                <figcaption className="mt-3 text-center text-mist text-sm">
+                  Dados de exemplo
+                </figcaption>
+              </figure>
             </Reveal>
           </li>
         ))}
       </ul>
     </section>
-    <p className="mt-6 max-w-[62ch] text-mist text-sm">
+    <p className="mt-6 max-w-[62ch] text-lead text-white">
+      Terminou antes? Tudo bem. Treino encerrado pela metade conta. O que
+      importa é a constância.
+    </p>
+    <p className="mt-4 max-w-[62ch] text-mist text-sm">
       Em breve: registro de série com progressão de carga, timer na tela de
       bloqueio, Apple Saúde e Health Connect.
     </p>

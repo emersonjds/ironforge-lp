@@ -5,6 +5,8 @@ module.exports = {
       url: ["http://localhost/"],
       numberOfRuns: 3,
       settings: {
+        // page is noindex while personas are live (IRON-141)
+        skipAudits: ["is-crawlable"],
         preset: "desktop",
         chromeFlags: "--headless=new --no-sandbox",
       },
@@ -15,6 +17,8 @@ module.exports = {
         "categories:accessibility": ["error", { minScore: 1 }],
         "categories:best-practices": ["error", { minScore: 1 }],
         "categories:seo": ["error", { minScore: 1 }],
+        // page is noindex while personas are live (IRON-141)
+        "is-crawlable": "off",
       },
     },
     upload: {

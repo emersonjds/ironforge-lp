@@ -7,6 +7,8 @@ const VARIANT_CLASS = {
     "min-h-11 px-1 font-semibold text-base underline decoration-2 underline-offset-8",
   compact:
     "min-h-11 rounded-[10px] bg-lime px-4 font-display text-base text-ink uppercase tracking-[0.03em] hover:bg-lime-hover",
+  outline:
+    "min-h-11 rounded-[10px] border-2 border-lime px-4 font-display text-base text-white uppercase tracking-[0.03em] hover:bg-lime hover:text-ink",
 } as const;
 
 export const CtaLink = ({
