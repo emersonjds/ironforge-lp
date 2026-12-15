@@ -179,10 +179,16 @@ export const Pricing = () => (
       Trocou de plano? Nada se perde: o que era do plano anterior fica
       disponível para consulta, e o treino dos seus alunos não para.
     </p>
-    <table className="compare mt-10 w-full border-collapse text-left">
-      <caption className="mb-4 text-left font-display text-h3 uppercase">
-        Compare os planos
-      </caption>
+    <h3
+      id="compare-planos"
+      className="mt-10 mb-4 font-display text-h3 uppercase"
+    >
+      Compare os planos
+    </h3>
+    <table
+      aria-labelledby="compare-planos"
+      className="compare w-full border-collapse text-left"
+    >
       <thead>
         <tr>
           <th scope="col" className="p-4">
