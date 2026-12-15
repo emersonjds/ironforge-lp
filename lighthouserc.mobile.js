@@ -2,7 +2,11 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: "./out",
-      url: ["http://localhost/"],
+      url: [
+        "http://localhost/",
+        "http://localhost/privacidade/",
+        "http://localhost/termos/",
+      ],
       numberOfRuns: 3,
       settings: {
         // page is noindex while personas are live (IRON-141)
