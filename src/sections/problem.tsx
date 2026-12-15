@@ -18,7 +18,7 @@ export const Problem = () => (
   <SectionWrapper aria-labelledby="problema-titulo">
     <p
       aria-hidden="true"
-      className="mb-12 flex flex-col gap-2 font-display text-[2.5rem] text-forest uppercase leading-none md:flex-row md:gap-12 md:text-[6rem]"
+      className="mb-12 flex flex-col gap-2 font-display text-[2.5rem] text-forest uppercase leading-none md:flex-row md:flex-wrap md:gap-x-12 md:text-[6rem]"
     >
       {STRUCK.map((word, index) => (
         <span
