@@ -67,9 +67,7 @@ describe("lead form markup", () => {
       "Mais de 250",
     ]);
     expect(
-      screen.getByText(
-        "Sem cartão. Sem spam. Avisamos por e-mail quando sua vaga abrir.",
-      ),
+      screen.getByText("30 dias grátis, sem cartão. Cancele quando quiser."),
     ).toBeInTheDocument();
   });
 
@@ -161,6 +159,62 @@ describe("lead form script", () => {
     expect(
       screen.getByRole("button", { name: "Quero meu acesso antecipado" }),
     ).toBeEnabled();
+  });
+
+  it("walks the two steps and posts the same payload as the single form", async () => {
+    const fetchMock = vi.fn((_url: string, _init: RequestInit) =>
+      reply(202, { status: "received" }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const { container } = render(<LeadForm steps />);
+    loadScript();
+    const [stepOne, stepTwo] = container.querySelectorAll("form > fieldset");
+    expect(stepTwo).not.toBeVisible();
+
+    const next = screen.getByRole("button", { name: "Continuar" });
+    fireEvent.click(next);
+    expect(stepTwo).not.toBeVisible();
+
+    fireEvent.click(screen.getByRole("radio", { name: "16 a 40" }));
+    fireEvent.click(next);
+    expect(stepTwo).not.toBeVisible();
+
+    fireEvent.change(screen.getByLabelText("E-mail"), {
+      target: { value: "ana@example.com" },
+    });
+    fireEvent.submit(container.querySelector("form") as HTMLFormElement);
+    expect(stepOne).not.toBeVisible();
+    expect(stepTwo).toBeVisible();
+    expect(screen.getByText("Passo 2 de 2")).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
+    expect(stepOne).toBeVisible();
+    expect(screen.getByText("Passo 1 de 2")).toHaveFocus();
+    fireEvent.click(next);
+
+    fireEvent.change(screen.getByLabelText("Nome"), {
+      target: { value: "  Ana Souza " },
+    });
+    fireEvent.change(screen.getByLabelText(/WhatsApp/), {
+      target: { value: "(11) 98765-4321" },
+    });
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Garantir minha vaga" }),
+    );
+
+    await screen.findByText(
+      "Pronto! Sua vaga está reservada. Avisamos por e-mail quando abrir.",
+    );
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1].body))).toEqual({
+      name: "Ana Souza",
+      email: "ana@example.com",
+      whatsapp: "11987654321",
+      studentRange: "16-40",
+      consent: true,
+      website: "",
+      source: "lp",
+    });
   });
 
   it("does not post an invalid form", () => {
