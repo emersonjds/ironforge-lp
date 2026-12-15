@@ -1,45 +1,5 @@
-import { structuredDataJson } from "@/content/structured-data";
-import { AppPreview } from "@/sections/app-preview";
-import { Comparison } from "@/sections/comparison";
-import { Differentiators } from "@/sections/differentiators";
-import { Faq } from "@/sections/faq";
-import { FinalCta } from "@/sections/final-cta";
-import { Hero } from "@/sections/hero";
-import { HowItWorks } from "@/sections/how-it-works";
-import { Marquee } from "@/sections/marquee";
-import { Pricing } from "@/sections/pricing";
-import { Problem } from "@/sections/problem";
-import { SiteFooter } from "@/sections/site-footer";
-import { SiteHeader } from "@/sections/site-header";
-import { StickyCta } from "@/sections/sticky-cta";
-import { Testimonials } from "@/sections/testimonials";
+import { HomePage } from "./home-page";
 
-const Home = () => (
-  <>
-    <SiteHeader />
-    <main id="conteudo">
-      <Hero />
-      <Marquee />
-      <Problem />
-      <HowItWorks />
-      <AppPreview />
-      <Differentiators />
-      <Comparison />
-      <Testimonials />
-      <Pricing />
-      <Faq />
-      <FinalCta />
-      <StickyCta />
-    </main>
-    <script
-      type="application/ld+json"
-      data-keep
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from local content with < escaped
-      dangerouslySetInnerHTML={{ __html: structuredDataJson }}
-    />
-    <script src="/lead-form.js" defer data-keep />
-    <SiteFooter />
-  </>
-);
+const Home = () => <HomePage />;
 
 export default Home;

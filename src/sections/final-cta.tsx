@@ -1,26 +1,106 @@
 import { SectionWrapper } from "@/components/section-wrapper";
 import { LeadForm } from "./lead-form";
 
-export const FinalCta = () => (
-  <SectionWrapper
-    id="acesso-antecipado"
-    theme="lime"
-    aria-labelledby="acesso-titulo"
+export type CtaVariant = "a" | "b" | "c";
+
+const PROOF_CHIPS = [
+  "Preço fundador travado para os 100 primeiros",
+  "Feito com personal parceiro",
+];
+
+const OFFER_CHECKLIST = [
+  "30 dias grátis, sem cartão",
+  "Treino com vídeo de execução",
+  "Atribua a ficha a vários alunos de uma vez",
+  "Cancele quando quiser",
+];
+
+const Heading = () => (
+  <h2
+    id="acesso-titulo"
+    className="text-balance text-center font-display text-h2 text-ink uppercase tracking-[0.01em]"
   >
-    <h2
-      id="acesso-titulo"
-      className="text-balance font-display text-h2 text-ink uppercase tracking-[0.01em]"
-    >
-      Seu próximo aluno já pode entrar sem mais uma planilha.
-    </h2>
-    <p className="mt-5 max-w-[62ch] text-ink text-lead">
-      Entre na lista de acesso antecipado e teste com seus alunos.
-    </p>
-    <p className="mt-3 font-semibold text-ink">
-      30 dias grátis, sem cartão. Preço fundador travado para os 100 primeiros.
-    </p>
-    <div data-slot="lead-form" className="mt-10">
-      <LeadForm />
-    </div>
-  </SectionWrapper>
+    Seu próximo aluno já pode entrar sem mais uma planilha.
+  </h2>
 );
+
+const Lead = () => (
+  <p className="mt-5 text-ink text-lead">
+    Entre na lista de acesso antecipado e teste com seus alunos.
+  </p>
+);
+
+const ProofChips = () => (
+  <ul className="mt-5 flex flex-wrap justify-center gap-2">
+    {PROOF_CHIPS.map((chip) => (
+      <li
+        key={chip}
+        className="rounded-full border-2 border-ink px-3 py-1 font-semibold text-ink text-sm"
+      >
+        {chip}
+      </li>
+    ))}
+  </ul>
+);
+
+const OfferCard = () => (
+  <div className="rounded-[14px] border-2 border-ink p-6 text-ink">
+    <h3 className="font-display text-h3 uppercase">Preço fundador</h3>
+    <p className="mt-3">
+      Trave seu preço enquanto mantiver a assinatura (primeiros 100 personais).
+    </p>
+    <ul aria-label="O que você leva" className="mt-5 grid gap-3">
+      {OFFER_CHECKLIST.map((line) => (
+        <li key={line} className="flex items-start gap-3 font-semibold">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="mt-0.5 size-5 shrink-0"
+          >
+            <path
+              d="M4 12l5 5L20 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+            />
+          </svg>
+          {line}
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+export const FinalCta = ({ variant = "a" }: { variant?: CtaVariant }) =>
+  variant === "c" ? (
+    <SectionWrapper
+      id="acesso-antecipado"
+      theme="mint"
+      aria-labelledby="acesso-titulo"
+    >
+      <div className="mx-auto max-w-[1100px]">
+        <Heading />
+        <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-[2fr_3fr]">
+          <OfferCard />
+          <div data-slot="lead-form">
+            <LeadForm />
+          </div>
+        </div>
+      </div>
+    </SectionWrapper>
+  ) : (
+    <SectionWrapper
+      id="acesso-antecipado"
+      theme="lime"
+      aria-labelledby="acesso-titulo"
+    >
+      <div className="mx-auto max-w-[560px] text-center">
+        <Heading />
+        <Lead />
+        <ProofChips />
+        <div data-slot="lead-form" className="mt-10">
+          <LeadForm steps={variant === "b"} />
+        </div>
+      </div>
+    </SectionWrapper>
+  );

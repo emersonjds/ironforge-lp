@@ -19,7 +19,7 @@ describe("marquee", () => {
 });
 
 describe("how it works", () => {
-  it("walks the trainer through three steps with panel screenshots", () => {
+  it("walks the trainer through three steps with panel mockups and the CTA after them", () => {
     const { container } = render(<HowItWorks />);
 
     expect(container.querySelector("section")).toHaveAttribute(
@@ -36,6 +36,14 @@ describe("how it works", () => {
     expect(steps).toHaveLength(3);
     expect(steps[1]).toHaveTextContent("Atribua a um aluno ou a uma turma");
     expect(screen.getAllByRole("img")).toHaveLength(3);
+    const cta = screen.getByRole("link", {
+      name: "Quero meu acesso antecipado",
+    });
+    expect(
+      screen.getByRole("list").compareDocumentPosition(cta) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(cta.closest(".absolute, .sticky")).toBeNull();
   });
 });
 

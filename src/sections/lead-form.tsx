@@ -13,113 +13,212 @@ const STUDENT_RANGES = [
 const LABEL_CLASS = "font-semibold text-ink";
 const FIELD_CLASS =
   "mt-2 block min-h-12 w-full rounded-[10px] border-2 border-ink bg-white px-4 text-base text-ink aria-[invalid=true]:border-[3px] aria-[invalid=true]:border-dashed";
+const BUTTON_CLASS =
+  "inline-flex min-h-14 w-full items-center justify-center rounded-[14px] bg-ink px-7 text-center font-display text-lime text-xl uppercase tracking-[0.03em] transition-transform duration-150 ease-snap hover:-translate-y-0.5 active:translate-y-px disabled:cursor-wait disabled:opacity-80";
+const STEP_CLASS = "grid min-w-0 gap-5";
+const STEP_LEGEND_CLASS =
+  "mb-5 font-semibold text-ink text-sm uppercase tracking-[0.12em]";
 
-export const LeadForm = () => (
-  <div className="max-w-xl">
-    <form data-lead-form data-endpoint={ENDPOINT} className="grid gap-5">
-      <label className={LABEL_CLASS}>
-        Nome
-        <input
-          name="name"
-          type="text"
-          required
-          minLength={2}
-          maxLength={120}
-          autoComplete="name"
-          className={FIELD_CLASS}
-        />
-      </label>
-      <label className={LABEL_CLASS}>
-        E-mail
-        <input
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          className={FIELD_CLASS}
-        />
-      </label>
-      <label className={LABEL_CLASS}>
-        WhatsApp (opcional)
-        <input
-          name="whatsapp"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          pattern="(?:[\s\(\)\+\-]*\d){10,13}[\s\(\)\+\-]*"
-          className={FIELD_CLASS}
-        />
-      </label>
-      <label className={LABEL_CLASS}>
-        Quantos alunos você atende?
-        <select
-          name="studentRange"
-          required
-          defaultValue=""
-          className={FIELD_CLASS}
+const NameField = () => (
+  <label className={LABEL_CLASS}>
+    Nome
+    <input
+      name="name"
+      type="text"
+      required
+      minLength={2}
+      maxLength={120}
+      autoComplete="name"
+      className={FIELD_CLASS}
+    />
+  </label>
+);
+
+const EmailField = () => (
+  <label className={LABEL_CLASS}>
+    E-mail
+    <input
+      name="email"
+      type="email"
+      required
+      autoComplete="email"
+      className={FIELD_CLASS}
+    />
+  </label>
+);
+
+const WhatsappField = () => (
+  <label className={LABEL_CLASS}>
+    WhatsApp (opcional)
+    <input
+      name="whatsapp"
+      type="tel"
+      inputMode="tel"
+      autoComplete="tel"
+      pattern="(?:[\s\(\)\+\-]*\d){10,13}[\s\(\)\+\-]*"
+      className={FIELD_CLASS}
+    />
+  </label>
+);
+
+const RangeSelect = () => (
+  <label className={LABEL_CLASS}>
+    Quantos alunos você atende?
+    <select
+      name="studentRange"
+      required
+      defaultValue=""
+      className={FIELD_CLASS}
+    >
+      <option value="" disabled>
+        Selecione
+      </option>
+      {STUDENT_RANGES.map(([value, label]) => (
+        <option key={value} value={value}>
+          {label}
+        </option>
+      ))}
+    </select>
+  </label>
+);
+
+const RangeChips = () => (
+  <fieldset className="min-w-0">
+    <legend className={LABEL_CLASS}>Quantos alunos você atende?</legend>
+    <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {STUDENT_RANGES.map(([value, label]) => (
+        <label
+          key={value}
+          className="relative flex min-h-12 items-center justify-center rounded-[10px] border-2 border-ink bg-white px-3 font-semibold text-ink has-checked:bg-ink has-checked:text-lime"
         >
-          <option value="" disabled>
-            Selecione
-          </option>
-          {STUDENT_RANGES.map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <div aria-hidden="true" className="absolute -left-[9999px] size-px">
-        <label>
-          Site
-          <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+          <input
+            name="studentRange"
+            type="radio"
+            value={value}
+            required
+            className="absolute inset-0 cursor-pointer appearance-none rounded-[10px]"
+          />
+          {label}
         </label>
-      </div>
-      <label className="flex min-h-11 items-start gap-3 text-ink">
-        <input
-          name="consent"
-          type="checkbox"
-          required
-          className="mt-0.5 size-6 shrink-0 accent-ink"
-        />
-        <span>
-          Concordo com a{" "}
-          <a
-            href="/privacidade/"
-            className="font-semibold underline decoration-2 underline-offset-4"
-          >
-            Política de Privacidade
-          </a>{" "}
-          e em receber contato sobre o acesso antecipado.
-        </span>
-      </label>
-      <div>
-        <button
-          type="submit"
-          disabled
-          className="inline-flex min-h-14 w-full items-center justify-center rounded-[14px] bg-ink px-7 text-center font-display text-lime text-xl uppercase tracking-[0.03em] transition-transform duration-150 ease-snap hover:-translate-y-0.5 active:translate-y-px disabled:cursor-wait disabled:opacity-80 sm:w-auto"
-        >
-          Quero meu acesso antecipado
-        </button>
-        <p className="mt-3 text-ink text-sm">
-          Sem cartão. Sem spam. Avisamos por e-mail quando sua vaga abrir.
-        </p>
-      </div>
-      <p
-        data-lead-status
-        aria-live="polite"
-        className="font-semibold text-ink"
-      />
-      <noscript>
-        <p className="text-ink">
-          Ative o JavaScript do navegador para enviar o formulário.
-        </p>
-      </noscript>
+      ))}
+    </div>
+  </fieldset>
+);
+
+const Honeypot = () => (
+  <div aria-hidden="true" className="absolute -left-[9999px] size-px">
+    <label>
+      Site
+      <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+    </label>
+  </div>
+);
+
+const Consent = () => (
+  <label className="flex min-h-11 items-start gap-3 text-ink">
+    <input
+      name="consent"
+      type="checkbox"
+      required
+      className="mt-0.5 size-6 shrink-0 accent-ink"
+    />
+    <span>
+      Concordo com a{" "}
+      <a
+        href="/privacidade/"
+        className="font-semibold underline decoration-2 underline-offset-4"
+      >
+        Política de Privacidade
+      </a>{" "}
+      e em receber contato sobre o acesso antecipado.
+    </span>
+  </label>
+);
+
+const SubmitWithTrust = ({ label }: { label: string }) => (
+  <div className="text-center text-ink text-sm">
+    <p className="mb-3 font-semibold">
+      30 dias grátis, sem cartão. Cancele quando quiser.
+    </p>
+    <button type="submit" disabled className={BUTTON_CLASS}>
+      {label}
+    </button>
+    <p className="mt-3">Seus dados ficam só com o IronForge.</p>
+    <p className="mt-1">Respondemos em até 1 dia útil.</p>
+  </div>
+);
+
+const FormStatus = () => (
+  <>
+    <p data-lead-status aria-live="polite" className="font-semibold text-ink" />
+    <noscript>
+      <p className="text-ink">
+        Ative o JavaScript do navegador para enviar o formulário.
+      </p>
+    </noscript>
+  </>
+);
+
+const SingleStepFields = () => (
+  <>
+    <NameField />
+    <EmailField />
+    <WhatsappField />
+    <RangeSelect />
+    <Honeypot />
+    <Consent />
+    <SubmitWithTrust label="Quero meu acesso antecipado" />
+  </>
+);
+
+const TwoStepFields = () => (
+  <>
+    <fieldset data-step className={STEP_CLASS}>
+      <legend tabIndex={-1} className={STEP_LEGEND_CLASS}>
+        Passo 1 de 2
+      </legend>
+      <RangeChips />
+      <EmailField />
+      <button type="button" data-next className={BUTTON_CLASS}>
+        Continuar
+      </button>
+    </fieldset>
+    <fieldset data-step className={STEP_CLASS}>
+      <legend tabIndex={-1} className={STEP_LEGEND_CLASS}>
+        Passo 2 de 2
+      </legend>
+      <NameField />
+      <WhatsappField />
+      <Honeypot />
+      <Consent />
+      <SubmitWithTrust label="Garantir minha vaga" />
+      <button
+        type="button"
+        data-back
+        className="mx-auto min-h-11 px-3 font-semibold text-ink underline decoration-2 underline-offset-4"
+      >
+        Voltar
+      </button>
+    </fieldset>
+  </>
+);
+
+export const LeadForm = ({ steps = false }: { steps?: boolean }) => (
+  <div className="w-full text-left">
+    <form
+      data-lead-form
+      data-steps={steps || undefined}
+      data-endpoint={ENDPOINT}
+      className="grid gap-5"
+    >
+      {steps ? <TwoStepFields /> : <SingleStepFields />}
+      <FormStatus />
     </form>
     <p
       data-lead-success
       hidden
       tabIndex={-1}
-      className="font-display text-h3 text-ink uppercase"
+      className="text-center font-display text-h3 text-ink uppercase"
     >
       Pronto! Sua vaga está reservada. Avisamos por e-mail quando abrir.
     </p>

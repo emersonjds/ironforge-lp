@@ -20,13 +20,13 @@ describe("site header", () => {
       "/#perguntas",
     ]);
     expect(
-      screen.getByRole("link", { name: "Acesso antecipado" }),
+      screen.getByRole("link", { name: "Entrar na lista" }),
     ).toHaveAttribute("href", "/#acesso-antecipado");
   });
 });
 
 describe("hero", () => {
-  it("states the promise with both CTAs and a priority panel screenshot", () => {
+  it("states the promise with both CTAs and a designed panel mockup", () => {
     render(<Hero />);
 
     expect(
@@ -42,13 +42,10 @@ describe("hero", () => {
     expect(
       screen.getByRole("link", { name: "Ver como funciona" }),
     ).toHaveAttribute("href", "#como-funciona");
-    expect(screen.getByText("Dados de exemplo")).toBeInTheDocument();
-
-    const image = screen.getByRole("img", { name: /Painel do personal/ });
-    expect(image).toHaveAttribute("fetchpriority", "high");
-    expect(image).toHaveAttribute("loading", "eager");
-    expect(image).toHaveAttribute("width");
-    expect(image).toHaveAttribute("height");
+    expect(screen.queryByText("Dados de exemplo")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: /lista de alunos/ }),
+    ).toBeInTheDocument();
   });
 });
 
@@ -75,5 +72,13 @@ describe("site footer", () => {
       "© 2026 IronForge. Todos os direitos reservados.",
     );
     expect(screen.getAllByRole("link")).toHaveLength(2);
+  });
+
+  it("centers the links, the copyright and the wordmark", () => {
+    const { container } = render(<SiteFooter />);
+
+    expect(container.querySelector("footer > div")).toHaveClass("text-center");
+    expect(screen.getByRole("list")).toHaveClass("justify-center");
+    expect(screen.getByText("IronForge")).toHaveClass("footer-wordmark");
   });
 });

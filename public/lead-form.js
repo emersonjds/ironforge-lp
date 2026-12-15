@@ -1,13 +1,33 @@
 (() => {
   const form = document.querySelector("[data-lead-form]");
   if (!form) return;
-  const button = form.querySelector("button");
+  const button = form.querySelector("[type=submit]");
   const status = form.querySelector("[data-lead-status]");
   const messages = {
     422: "Confira os campos destacados e tente de novo.",
     429: "Muitas tentativas. Tente de novo em alguns minutos.",
   };
   button.disabled = false;
+
+  const steps = form.querySelectorAll("[data-step]");
+  const showStep = (index) => {
+    steps.forEach((step, position) => {
+      step.hidden = position !== index;
+    });
+    steps[index].querySelector("legend").focus();
+  };
+  const nextStep = () => {
+    if ([...steps[0].elements].every((field) => field.reportValidity())) {
+      showStep(1);
+    }
+  };
+  if (steps.length) {
+    steps[1].hidden = true;
+    form.querySelector("[data-next]").addEventListener("click", nextStep);
+    form
+      .querySelector("[data-back]")
+      .addEventListener("click", () => showStep(0));
+  }
 
   const buildPayload = () => {
     const data = new FormData(form);
@@ -33,6 +53,7 @@
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (steps[1]?.hidden) return nextStep();
     if (!form.reportValidity()) return;
     for (const field of form.querySelectorAll("[aria-invalid]")) {
       field.removeAttribute("aria-invalid");
