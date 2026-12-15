@@ -1,0 +1,16 @@
+# Local tooling, never committed
+.claude/
+.santi
+CLAUDE.md
+AGENTS.md
+
+node_modules/
+.next/
+out/
+coverage/
+.lighthouseci/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
