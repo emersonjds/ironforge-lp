@@ -29,7 +29,7 @@ export const SiteHeader = () => (
         </ul>
       </nav>
       <CtaLink href="/#acesso-antecipado" variant="compact">
-        Acesso antecipado
+        Entrar na lista
       </CtaLink>
     </div>
     <ScrollProgress />

@@ -1,9 +1,9 @@
 import { CtaLink } from "@/components/cta-link";
 import { DeviceFrame } from "@/components/device-frame";
+import { TodayMockup } from "@/components/mockups/app-mockups";
+import { StudentsMockup } from "@/components/mockups/panel-mockups";
 import { WordsReveal } from "@/components/motion/words-reveal";
-import { ScreenImage } from "@/components/screen-image";
 import { SectionWrapper } from "@/components/section-wrapper";
-import { APP_TODAY_ALT } from "@/sections/app-preview";
 
 export const Hero = () => (
   <SectionWrapper
@@ -45,32 +45,18 @@ export const Hero = () => (
           primeiros.
         </p>
       </div>
-      <figure className="relative pb-10 lg:col-span-5">
+      <div className="relative pb-10 lg:col-span-5">
         <div className="tilt">
           <DeviceFrame kind="laptop">
-            <ScreenImage
-              name="panel-students"
-              alt="Painel do personal com a lista de alunos, objetivo e nível de cada um"
-              width={720}
-              height={450}
-              priority
-            />
+            <StudentsMockup />
           </DeviceFrame>
         </div>
         <div className="frame-phone absolute right-0 bottom-0 w-[30%] max-w-[180px]">
           <DeviceFrame kind="phone">
-            <ScreenImage
-              name="app-today"
-              alt={APP_TODAY_ALT}
-              width={260}
-              height={565}
-            />
+            <TodayMockup />
           </DeviceFrame>
         </div>
-        <figcaption className="mt-3 text-center text-mist text-sm">
-          Dados de exemplo
-        </figcaption>
-      </figure>
+      </div>
     </div>
   </SectionWrapper>
 );
