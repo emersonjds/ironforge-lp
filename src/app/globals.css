@@ -29,7 +29,7 @@
   --color-paper: #f3f9f5;
   --color-mist: #86af99;
 
-  --text-hero: clamp(3.25rem, 1.2rem + 9.4vw, 10rem);
+  --text-hero: clamp(2.75rem, 1rem + 7vw, 6.5rem);
   --text-hero--line-height: 1.1;
   --text-h2: clamp(2.5rem, 1.4rem + 4.9vw, 6rem);
   --text-h2--line-height: 1.2;
@@ -135,8 +135,119 @@
   pointer-events: none;
 }
 
-.tilt {
-  transform: perspective(1400px) rotateY(-6deg);
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgb(198 244 50 / 0.22),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.hero-phone {
+  transform: perspective(1400px) rotateY(-14deg) rotateX(6deg);
+}
+
+.hero-phone [data-device] {
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.3),
+    0 18px 36px rgb(0 0 0 / 0.35),
+    0 40px 80px rgb(1 22 14 / 0.6);
+}
+
+.hero-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(1 22 14 / 0.72);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hero-chip::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-lime);
+  box-shadow: 0 0 0 3px rgb(198 244 50 / 0.2);
+}
+
+.hero-crop {
+  height: 300px;
+  overflow-x: visible;
+  overflow-y: clip;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.hero-chip:nth-of-type(1) {
+  top: -0.75rem;
+  left: -12%;
+}
+
+.hero-chip:nth-of-type(2) {
+  bottom: 1rem;
+  right: -8%;
+}
+
+.hero-chip:nth-of-type(3) {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-crop {
+    height: auto;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .hero-chip:nth-of-type(n) {
+    left: calc(100% - 10px);
+    right: auto;
+  }
+
+  .hero-chip:nth-of-type(1) {
+    top: 12%;
+  }
+
+  .hero-chip:nth-of-type(2) {
+    top: 44%;
+    bottom: auto;
+  }
+
+  .hero-chip:nth-of-type(3) {
+    display: inline-flex;
+    top: 76%;
+  }
+}
+
+.site-header-pill {
+  --pill-bar-bg: var(--color-ink);
+  --pill-bg: rgb(1 22 14 / 0.7);
+  --pill-border: rgb(255 255 255 / 0.1);
+  --pill-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  width: calc(100% - 1.5rem);
+  max-width: 900px;
+  margin-inline: auto;
+  padding-block: 0.375rem;
+  translate: 0 12px;
+  border: 1px solid var(--pill-border);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--pill-shadow);
 }
 
 @media (min-width: 1024px) {
@@ -241,12 +352,22 @@
   }
 }
 
-@keyframes lift {
-  from {
-    transform: translateY(48px);
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
   }
-  to {
-    transform: translateY(-48px);
+}
+
+@keyframes header-bar {
+  from {
+    width: 100%;
+    max-width: 100%;
+    padding-block: 0.75rem;
+    translate: 0 0;
+    border-color: transparent;
+    border-radius: 0;
+    background: var(--pill-bar-bg);
+    box-shadow: none;
   }
 }
 
@@ -257,9 +378,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .words-now .words-reveal .word {
-    animation: word-up 700ms var(--ease-snap) both;
-    animation-delay: calc(var(--word-index, 0) * 60ms);
+  .hero-chip {
+    animation: bob 6s ease-in-out infinite;
+  }
+
+  .hero-chip:nth-of-type(2) {
+    animation-delay: -2s;
+  }
+
+  .hero-chip:nth-of-type(3) {
+    animation-delay: -4s;
   }
 
   .marquee-dup {
@@ -317,16 +445,16 @@
       animation-range: cover 0% cover 100%;
     }
 
-    .tilt {
+    .hero-phone {
       animation: untilt linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 50%;
+      animation-range: exit 0% exit 80%;
     }
 
-    .frame-phone {
-      animation: lift linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
+    .site-header-pill {
+      animation: header-bar linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
     }
 
     @media (min-width: 1024px) {

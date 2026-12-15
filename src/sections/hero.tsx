@@ -1,38 +1,38 @@
 import { CtaLink } from "@/components/cta-link";
 import { DeviceFrame } from "@/components/device-frame";
 import { TodayMockup } from "@/components/mockups/app-mockups";
-import { StudentsMockup } from "@/components/mockups/panel-mockups";
-import { WordsReveal } from "@/components/motion/words-reveal";
 import { SectionWrapper } from "@/components/section-wrapper";
+
+const CHIPS = [
+  "Treino parcial conta",
+  "Ficha para a turma toda",
+  "30 dias grátis",
+];
 
 export const Hero = () => (
   <SectionWrapper
     theme="dark"
     aria-labelledby="hero-titulo"
-    className="hero-glow relative overflow-hidden"
+    className="hero-glow relative overflow-hidden pt-4 lg:pt-12"
   >
-    <div className="grid items-center gap-12 lg:grid-cols-12">
-      <div className="lg:col-span-7">
+    <div className="grid items-center lg:grid-cols-[11fr_9fr] lg:gap-12">
+      <div className="contents lg:block">
         <p className="font-semibold text-lime text-sm uppercase tracking-[0.12em]">
           Para personal trainers
         </p>
         <h1
           id="hero-titulo"
-          className="mt-4 font-display text-hero uppercase tracking-[0.01em]"
+          className="mt-2 font-display lg:mt-4 text-hero uppercase tracking-[0.01em]"
         >
-          <span className="words-now block">
-            <WordsReveal
-              text="Menos planilha. Mais aluno treinando."
-              outlineLast
-            />
-          </span>
+          Menos planilha. Mais aluno{" "}
+          <span className="text-outline">treinando.</span>
         </h1>
-        <p className="mt-6 max-w-[62ch] text-pretty text-lead text-mist">
+        <p className="order-2 mt-6 max-w-[62ch] lg:order-none lg:mt-6 text-pretty text-lead text-mist">
           O IronForge monta, entrega e acompanha o treino de todos os seus
           alunos em um só lugar. Você escala sem escalar a rotina
           administrativa.
         </p>
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="order-2 mt-5 flex flex-col lg:order-none gap-3 sm:flex-row sm:gap-4 lg:mt-8 sm:items-center">
           <CtaLink href="#acesso-antecipado">
             Quero meu acesso antecipado
           </CtaLink>
@@ -40,22 +40,24 @@ export const Hero = () => (
             Ver como funciona
           </CtaLink>
         </div>
-        <p className="mt-6 text-mist text-sm">
+        <p className="order-last mt-6 text-mist text-sm">
           30 dias grátis, sem cartão. Preço fundador travado para os 100
           primeiros.
         </p>
       </div>
-      <div className="relative pb-10 lg:col-span-5">
-        <div className="tilt">
-          <DeviceFrame kind="laptop">
-            <StudentsMockup />
-          </DeviceFrame>
+      <div className="hero-stage relative order-1 mx-auto mt-6 w-[min(62vw,260px)] lg:order-none lg:mt-0 lg:ml-0 lg:w-[min(100%,260px)] xl:w-[min(100%,290px)]">
+        <div className="hero-crop">
+          <div className="hero-phone">
+            <DeviceFrame kind="phone">
+              <TodayMockup />
+            </DeviceFrame>
+          </div>
         </div>
-        <div className="frame-phone absolute right-0 bottom-0 w-[30%] max-w-[180px]">
-          <DeviceFrame kind="phone">
-            <TodayMockup />
-          </DeviceFrame>
-        </div>
+        {CHIPS.map((chip) => (
+          <span key={chip} aria-hidden="true" className="hero-chip">
+            {chip}
+          </span>
+        ))}
       </div>
     </div>
   </SectionWrapper>
