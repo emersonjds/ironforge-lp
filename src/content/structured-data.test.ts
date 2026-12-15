@@ -22,8 +22,8 @@ describe("structured data", () => {
     expect(software.operatingSystem).toBe("Web, iOS, Android");
     expect(software.offers).toEqual({
       "@type": "AggregateOffer",
-      lowPrice: 12.9,
-      highPrice: 69.9,
+      lowPrice: 0,
+      highPrice: 49.9,
       priceCurrency: "BRL",
       offerCount: 4,
     });
