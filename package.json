@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "serve out -l tcp://0.0.0.0:${PORT:-3000}",
+    "start": "serve out -c ../serve.json -l tcp://0.0.0.0:${PORT:-3000}",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
