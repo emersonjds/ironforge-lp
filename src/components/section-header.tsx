@@ -7,14 +7,14 @@ export const SectionHeader = ({
   title: string;
   lead: string;
 }) => (
-  <div className="mb-10 max-w-2xl md:mb-14">
+  <div className="mb-10 max-w-4xl md:mb-14">
     <h2
       id={id}
-      className="text-balance font-bold text-3xl text-brand-500 tracking-tight md:text-4xl"
+      className="text-balance font-display text-(--heading) text-h2 uppercase tracking-[0.01em]"
     >
       {title}
     </h2>
-    <p className="mt-4 text-pretty text-gray-700 text-lg leading-relaxed">
+    <p className="mt-5 max-w-[62ch] text-pretty text-(--muted) text-lead">
       {lead}
     </p>
   </div>
