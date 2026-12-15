@@ -1,4 +1,5 @@
 import { CtaLink } from "@/components/cta-link";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 
 const NAV_LINKS = [
   { href: "#como-funciona", label: "Como funciona" },
@@ -8,21 +9,18 @@ const NAV_LINKS = [
 ];
 
 export const SiteHeader = () => (
-  <header className="border-brand-100 border-b bg-white">
-    <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3 md:px-8">
-      <p className="font-bold text-brand-500 text-xl tracking-tight">
+  <header data-theme="dark" className="sticky top-0 z-40 bg-ink text-white">
+    <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
+      <p className="font-display text-2xl uppercase tracking-[0.01em]">
         IronForge
       </p>
-      <nav
-        aria-label="Principal"
-        className="order-last w-full md:order-none md:w-auto"
-      >
-        <ul className="-mx-3 flex flex-wrap">
+      <nav aria-label="Principal" className="hidden md:block">
+        <ul className="flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex min-h-11 items-center rounded-md px-3 text-gray-700 text-sm hover:text-brand-500"
+                className="inline-flex min-h-11 items-center rounded-md px-3 text-mist text-sm transition-colors duration-150 hover:text-white"
               >
                 {link.label}
               </a>
@@ -30,11 +28,10 @@ export const SiteHeader = () => (
           ))}
         </ul>
       </nav>
-      <div className="hidden sm:block">
-        <CtaLink href="#acesso-antecipado">
-          Quero testar com meus alunos
-        </CtaLink>
-      </div>
+      <CtaLink href="#acesso-antecipado" variant="compact">
+        Acesso antecipado
+      </CtaLink>
     </div>
+    <ScrollProgress />
   </header>
 );
