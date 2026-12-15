@@ -29,8 +29,13 @@ Copy source: `docs/content.md` section 2. Write it with correct pt-BR accents (t
   - The primary CTA "Quero testar com meus alunos" anchors to `#acesso-antecipado` (the final CTA section).
   - IRON-139 puts the lead form in that section. Until then, the section shows its heading and sub only.
   - Secondary CTA "Ver como funciona" anchors to `#como-funciona`.
+- **Testimonials (owner, 2026-12-14):**
+  - The section ships with invented personas for the owner's pitch. They are never real or famous people, and never use a real name or photo.
+  - Avatars are illustrated initials or abstract art, not photos of real faces. Each card has a role, a city, the number of students, one strong quote, and one usage stat.
+  - No "fictício" label on the cards.
+  - While the personas are live, the whole page carries `robots: noindex, nofollow` (meta and `X-Robots-Tag` in `serve.json`). Removing them before the public launch is tracked in IRON-141, which also removes the noindex.
+  - The personas are defined in `src/content/testimonials.ts`.
 - **Left out until the owner decides:**
-  - testimonials: the section is not rendered;
   - WhatsApp button;
   - footer legal links and the LGPD health line;
   - pricing line (1) about unlimited students;
@@ -85,5 +90,19 @@ Copy source: `docs/content.md` section 2. Write it with correct pt-BR accents (t
    - capture script and the first screenshots;
    - Playwright and axe harness;
    - Lighthouse at 1.0.
-2. **Middle sections:** How it works (trainer, 3 steps with one panel screenshot each, no tabs), App preview (student, scroll-snap strip with 3 app screenshots), Differentiators (6 cards plus the "No forno" strip) and the CSS reveal motion.
-3. **Closing sections:** Pricing teaser, FAQ (native details, from `src/content/faq.ts`), Final CTA `#acesso-antecipado` and the mobile sticky CTA. Final check: full e2e and Lighthouse at 1.0 on mobile and desktop.
+2. **Middle sections and the motion system:**
+   - How it works: trainer, 3 steps with one panel screenshot each, no tabs.
+   - App preview: student, a scroll-snap strip with 3 app screenshots.
+   - Differentiators: 6 cards plus the "No forno" strip.
+   - Motion: copy the Virtia motion set (owner, 2026-12-14: "animações como a Virtia, para a página se destacar"). The files are `/Users/emerson/Documents/workspace/virtia/virtia-lp/src/components/motion/` (`reveal`, `words-reveal`, `scroll-progress` and `spotlight-card`) plus their keyframes and utilities in virtia-lp `src/app/globals.css`.
+     - Use `words-reveal` on the hero h1 and the section h2s.
+     - Use `reveal` with stagger on cards, `spotlight-card` on the differentiator cards, and `scroll-progress` in the header.
+     - `spotlight-card` is the only client component allowed and must stay small.
+     - Never three.js or WebGL: Lighthouse 100 rules them out.
+     - Every animation sits behind `prefers-reduced-motion: no-preference`, uses only transform and opacity, and causes no CLS.
+3. **Closing sections:**
+   - Comparison "O que só o IronForge tem": the rows and the naming rule come from the product decision in `docs/decisions/2026-12-14-business.md`. Use a semantic table with caption and `th scope`; at 375 px it becomes stacked cards.
+   - Pricing: plan and price from the same decision.
+   - FAQ: native details, from `src/content/faq.ts`, with the "who pays" item from the decision.
+   - Final CTA `#acesso-antecipado` and the mobile sticky CTA.
+   - Final check: full e2e and Lighthouse at 1.0 on mobile and desktop.
