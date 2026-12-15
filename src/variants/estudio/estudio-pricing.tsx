@@ -23,7 +23,7 @@ const GUARANTEES = [
 const OUTLINE_PILL =
   "inline-flex min-h-12 w-full items-center justify-center rounded-full border border-forest/25 px-6 font-semibold text-forest transition-colors duration-150 hover:bg-brand-100";
 
-const planGroups = () => {
+export const planGroups = () => {
   const groups = new Map<
     string,
     { features: string[]; values: readonly string[] }
