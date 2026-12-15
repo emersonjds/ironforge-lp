@@ -26,6 +26,12 @@ for (const path of ["/", "/privacidade/", "/termos/"]) {
     expect(problems).toEqual([]);
   });
 
+  test(`has exactly one h1 on ${path}`, async ({ page }) => {
+    await page.goto(path);
+
+    await expect(page.locator("h1")).toHaveCount(1);
+  });
+
   for (const width of [320, 375, 1024, 1440]) {
     test(`does not scroll horizontally at ${width}px on ${path}`, async ({
       page,
@@ -60,3 +66,25 @@ test("sizes every image and loads the hero image eagerly", async ({ page }) => {
   await expect(heroImage).toHaveAttribute("fetchpriority", "high");
   await expect(heroImage).not.toHaveAttribute("loading", "lazy");
 });
+
+test("ships valid JSON-LD in the static HTML", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  const match = html.match(
+    /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
+  );
+
+  expect(match).not.toBeNull();
+  expect(JSON.parse(match?.[1] ?? "")["@graph"]).toHaveLength(4);
+});
+
+for (const path of [
+  "/robots.txt",
+  "/sitemap.xml",
+  "/llms.txt",
+  "/llms-full.txt",
+  "/og.png",
+]) {
+  test(`serves ${path}`, async ({ request }) => {
+    expect((await request.get(path)).status()).toBe(200);
+  });
+}
