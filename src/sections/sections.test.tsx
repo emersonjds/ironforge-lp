@@ -20,7 +20,7 @@ describe("site header", () => {
       "#perguntas",
     ]);
     expect(
-      screen.getByRole("link", { name: "Quero testar com meus alunos" }),
+      screen.getByRole("link", { name: "Acesso antecipado" }),
     ).toHaveAttribute("href", "#acesso-antecipado");
   });
 });
@@ -37,7 +37,7 @@ describe("hero", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/em um só lugar/)).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Quero testar com meus alunos" }),
+      screen.getByRole("link", { name: "Quero meu acesso antecipado" }),
     ).toHaveAttribute("href", "#acesso-antecipado");
     expect(
       screen.getByRole("link", { name: "Ver como funciona" }),
