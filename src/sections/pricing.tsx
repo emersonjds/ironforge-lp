@@ -1,15 +1,51 @@
+import { Badge } from "@/components/badge";
 import { CtaLink } from "@/components/cta-link";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/section-header";
 import { SectionWrapper } from "@/components/section-wrapper";
-import { PLANS } from "@/content/product";
-
-const RECOMMENDED = "Até 40 alunos ativos";
+import {
+  NETWORK_PLAN,
+  PLAN_COLUMNS,
+  PLAN_COMPARISON,
+  PLANS,
+} from "@/content/product";
 
 const BILLING = [
   { id: "cobranca-mensal", label: "Mensal" },
   { id: "cobranca-anual", label: "Anual (2 meses grátis)" },
 ];
+
+const Check = () => (
+  <span aria-hidden="true" className="text-lime">
+    ✓
+  </span>
+);
+
+const SoonItem = ({ children }: { children: string }) => (
+  <li className="flex flex-wrap items-center gap-2">
+    <Badge status="soon" onDark />
+    {children}
+  </li>
+);
+
+const ComparisonCell = ({ value }: { value: string }) => {
+  if (value === "soon") return <Badge status="soon" onDark />;
+  if (value === "yes")
+    return (
+      <>
+        <Check />
+        <span className="sr-only">Incluído</span>
+      </>
+    );
+  if (value === "no")
+    return (
+      <>
+        <span aria-hidden="true">-</span>
+        <span className="sr-only">Não incluído</span>
+      </>
+    );
+  return value;
+};
 
 export const Pricing = () => (
   <SectionWrapper
@@ -20,8 +56,8 @@ export const Pricing = () => (
   >
     <SectionHeader
       id="precos-titulo"
-      title="Preço simples. Tudo aberto em todos os planos."
-      lead="Você paga pela quantidade de alunos ativos. O aluno nunca paga."
+      title="Planos para o seu dia a dia. Mais recursos quando você crescer."
+      lead="Alunos ilimitados nos planos pagos. O aluno nunca paga."
     />
     <fieldset className="billing mb-10 flex w-fit gap-1 rounded-[14px] bg-ink p-1">
       <legend className="sr-only">Forma de cobrança</legend>
@@ -43,16 +79,16 @@ export const Pricing = () => (
         </span>
       ))}
     </fieldset>
-    <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid gap-6 lg:grid-cols-3">
       {PLANS.map((tier, index) => (
         <li key={tier.name}>
           <Reveal delay={index * 0.08} className="h-full">
             <article
-              className={`flex h-full flex-col gap-4 rounded-[14px] bg-ink p-6 ${tier.name === RECOMMENDED ? "border-[3px] border-lime lg:scale-[1.04]" : "border border-white/15"}`}
+              className={`flex h-full flex-col gap-4 rounded-[14px] bg-ink p-6 ${tier.recommended ? "border-[3px] border-lime lg:scale-[1.04]" : "border border-white/15"}`}
             >
-              {tier.name === RECOMMENDED ? (
+              {tier.recommended ? (
                 <p className="w-fit rounded-full bg-lime px-3 py-1 font-semibold text-ink text-sm">
-                  Mais escolhido
+                  Recomendado
                 </p>
               ) : null}
               <h3 className="font-display text-h3 uppercase">{tier.name}</h3>
@@ -60,19 +96,37 @@ export const Pricing = () => (
                 <span className="font-display text-5xl text-lime">
                   {tier.monthly}
                 </span>
-                <span className="text-white">/mês</span>
+                <span className="text-white">
+                  {tier.monthly === "R$ 0" ? " para sempre" : "/mês"}
+                </span>
               </p>
               <p className="price-annual">
                 <span className="font-display text-5xl text-lime">
                   {tier.annual}
                 </span>
-                <span className="text-white">/ano</span>
+                <span className="text-white">
+                  {tier.annual === "R$ 0" ? " para sempre" : "/ano"}
+                </span>
               </p>
-              <p className="text-sm text-white">Todos os recursos abertos.</p>
+              <p className="font-semibold text-white">{tier.students}</p>
+              {tier.intro ? (
+                <p className="text-sm text-white">{tier.intro}</p>
+              ) : null}
+              <ul className="grid gap-2 text-sm text-white">
+                {tier.features.map((feature) => (
+                  <li key={feature} className="flex gap-2">
+                    <Check />
+                    {feature}
+                  </li>
+                ))}
+                {tier.soon.map((item) => (
+                  <SoonItem key={item}>{item}</SoonItem>
+                ))}
+              </ul>
               <div className="mt-auto">
                 <CtaLink
                   href="#acesso-antecipado"
-                  variant={tier.name === RECOMMENDED ? "compact" : "outline"}
+                  variant={tier.recommended ? "compact" : "outline"}
                 >
                   Quero meu acesso antecipado
                 </CtaLink>
@@ -82,8 +136,37 @@ export const Pricing = () => (
         </li>
       ))}
     </ul>
+    <article className="mt-10 flex flex-col gap-4 rounded-[14px] border border-white/15 bg-ink p-6">
+      <p className="w-fit rounded-full border border-lime border-dashed px-3 py-1 font-semibold text-lime text-sm">
+        Em breve · piloto com as primeiras academias
+      </p>
+      <h3 className="font-display text-h3 uppercase">
+        Plano {NETWORK_PLAN.name} para academias e redes
+      </h3>
+      <p className="text-white">
+        a partir de{" "}
+        <span className="font-display text-4xl text-lime">
+          {NETWORK_PLAN.monthly}
+        </span>{" "}
+        por personal/mês
+      </p>
+      <p className="text-sm text-white">{NETWORK_PLAN.minimum}</p>
+      <ul className="grid gap-2 text-sm text-white">
+        {NETWORK_PLAN.soon.map((item) => (
+          <SoonItem key={item}>{item}</SoonItem>
+        ))}
+      </ul>
+      <div>
+        <CtaLink href="?plano=rede#acesso-antecipado" variant="outline">
+          Falar sobre o plano Rede
+        </CtaLink>
+      </div>
+    </article>
     <ul className="mt-10 grid max-w-[70ch] gap-2 text-white">
-      <li>30 dias grátis, sem cartão.</li>
+      <li>
+        30 dias grátis do Pro, sem cartão. Depois, escolha um plano ou siga no
+        Grátis.
+      </li>
       <li>
         Preço fundador: trave este valor enquanto mantiver a assinatura
         (primeiros 100 personais).
@@ -93,9 +176,47 @@ export const Pricing = () => (
       </li>
     </ul>
     <p className="mt-6 max-w-[70ch] text-sm text-white">
-      Aluno ativo é quem tem treino atribuído. Passou do limite? O treino dos
-      alunos não para, você só escolhe o próximo plano. Mais de 250? Fale com a
-      gente.
+      Trocou de plano? Nada se perde: o que era do plano anterior fica
+      disponível para consulta, e o treino dos seus alunos não para.
     </p>
+    <table className="compare mt-10 w-full border-collapse text-left">
+      <caption className="mb-4 text-left font-display text-h3 uppercase">
+        Compare os planos
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" className="p-4">
+            <span className="sr-only">Recurso</span>
+          </th>
+          {PLAN_COLUMNS.map((column) => (
+            <th
+              key={column}
+              scope="col"
+              className={`p-4 font-display uppercase ${column === "Pro" ? "border-lime border-t-4 text-lime" : ""}`}
+            >
+              {column}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {PLAN_COMPARISON.map(([feature, ...values]) => (
+          <tr key={feature} className="border-white/15 border-b">
+            <th scope="row" className="p-4 font-semibold">
+              {feature}
+            </th>
+            {values.map((value, index) => (
+              <td
+                key={PLAN_COLUMNS[index]}
+                data-label={PLAN_COLUMNS[index]}
+                className="p-4"
+              >
+                <ComparisonCell value={value} />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   </SectionWrapper>
 );
