@@ -7,7 +7,7 @@ describe("stripNextRuntime", () => {
       '<head><link rel="preload" as="script" fetchPriority="low" href="/_next/a.js"/>' +
       '<link rel="stylesheet" href="/_next/a.css"/>' +
       '<script src="/_next/b.js" async=""></script></head>' +
-      "<body><h1>Oi</h1><script>self.__next_f.push([1,\"x\"])</script></body>";
+      '<body><h1>Oi</h1><script>self.__next_f.push([1,"x"])</script></body>';
 
     const stripped = stripNextRuntime(html);
 
@@ -18,8 +18,11 @@ describe("stripNextRuntime", () => {
   });
 
   it("keeps the scripts the page marks with data-keep", () => {
-    const html = '<script src="/spotlight.js" defer data-keep=""></script><script src="/_next/b.js"></script>';
+    const html =
+      '<script src="/spotlight.js" defer data-keep=""></script><script src="/_next/b.js"></script>';
 
-    expect(stripNextRuntime(html)).toBe('<script src="/spotlight.js" defer data-keep=""></script>');
+    expect(stripNextRuntime(html)).toBe(
+      '<script src="/spotlight.js" defer data-keep=""></script>',
+    );
   });
 });
