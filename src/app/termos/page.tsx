@@ -95,9 +95,11 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           Quem paga é o personal; o aluno usa o app sem pagar. Os planos variam
-          pela quantidade de alunos ativos (aluno com plano atribuído) e todos
-          os recursos ficam abertos em qualquer plano. Os preços em vigor ficam
-          na página de planos e qualquer reajuste é avisado com antecedência.
+          pelos recursos liberados em cada um; o plano Grátis tem limite de
+          alunos ativos (aluno com plano atribuído). Ao trocar para um plano
+          menor, nenhum dado é apagado: os recursos do plano anterior ficam
+          disponíveis só para consulta. Os preços em vigor ficam na página de
+          planos e qualquer reajuste é avisado com antecedência.
         </p>
         <p>
           <strong>Teste:</strong> 30 dias grátis, sem cartão. No fim do teste, a

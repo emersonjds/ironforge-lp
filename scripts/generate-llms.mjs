@@ -2,7 +2,12 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FAQ } from "../src/content/faq.ts";
-import { PLANS, PRODUCT, SITE_URL } from "../src/content/product.ts";
+import {
+  NETWORK_PLAN,
+  PLANS,
+  PRODUCT,
+  SITE_URL,
+} from "../src/content/product.ts";
 
 const list = (items) => items.map((item) => `- ${item}`).join("\n");
 
@@ -36,9 +41,16 @@ ${list(PRODUCT.comingSoon)}
 
 ## Preços
 
-Quem paga é o personal; o aluno não paga. Todos os recursos em todos os planos. Plano anual: 2 meses grátis. 30 dias grátis, sem cartão.
+Quem paga é o personal; o aluno não paga. Cada plano libera recursos. Plano anual: 2 meses grátis. 30 dias grátis do Pro, sem cartão.
 
-${list(PLANS.map((plan) => `${plan.name}: ${plan.monthly}/mês ou ${plan.annual}/ano`))}
+${list([
+  ...PLANS.map((plan) =>
+    plan.monthly === "R$ 0"
+      ? `${plan.name}: ${plan.students.toLowerCase()}`
+      : `${plan.name}: ${plan.students.toLowerCase()}, ${plan.monthly}/mês ou ${plan.annual}/ano`,
+  ),
+  `${NETWORK_PLAN.name} (em breve): a partir de ${NETWORK_PLAN.monthly} por personal/mês, mínimo 3`,
+])}
 
 ## Perguntas frequentes
 

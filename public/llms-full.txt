@@ -27,22 +27,22 @@ Em desenvolvimento, sem data garantida.
 
 ## Preços
 
-Quem paga é o personal; o aluno não paga. Todos os recursos em todos os planos. Plano anual: 2 meses grátis. 30 dias grátis, sem cartão.
+Quem paga é o personal; o aluno não paga. Cada plano libera recursos. Plano anual: 2 meses grátis. 30 dias grátis do Pro, sem cartão.
 
-- Até 15 alunos ativos: R$ 12,90/mês ou R$ 129/ano
-- Até 40 alunos ativos: R$ 19,90/mês ou R$ 199/ano
-- Até 100 alunos ativos: R$ 39,90/mês ou R$ 399/ano
-- Até 250 alunos ativos: R$ 69,90/mês ou R$ 699/ano
+- Grátis: até 2 alunos
+- Essencial: alunos ilimitados, R$ 39,90/mês ou R$ 399/ano
+- Pro: alunos ilimitados, R$ 49,90/mês ou R$ 499/ano
+- Rede (em breve): a partir de R$ 39,90 por personal/mês, mínimo 3
 
 ## Perguntas frequentes
 
 ### Quem paga: o personal ou o aluno?
 
-Quem paga é o personal. O aluno baixa o app e treina sem pagar nada, hoje e depois. Você escolhe o plano pela quantidade de alunos ativos e todos os recursos ficam abertos em qualquer plano.
+Quem paga é o personal. O aluno baixa o app e treina sem pagar nada, hoje e depois. Cada plano libera recursos: o Essencial cobre o dia a dia, o Pro soma os recursos para crescer.
 
 ### Quanto custa?
 
-De R$ 12,90 a R$ 69,90 por mês, conforme seus alunos ativos: até 15, 40, 100 ou 250. No plano anual você paga 10 meses e usa 12. Quem entrar no acesso antecipado trava o preço enquanto mantiver a assinatura.
+Grátis para até 2 alunos. Essencial por R$ 39,90 e Pro por R$ 49,90 por mês, os dois com alunos ilimitados. No plano anual você paga 10 meses e usa 12. Quem entrar no acesso antecipado trava o preço enquanto mantiver a assinatura.
 
 ### Tem teste grátis?
 
@@ -50,7 +50,7 @@ Tem. São 30 dias grátis, sem pedir cartão. Tempo de rodar um ciclo inteiro de
 
 ### O IronForge é para personal ou para academia?
 
-Para o personal trainer que atende vários alunos, presencial ou online. Academias ainda não são o foco.
+Para o personal trainer que atende vários alunos, presencial ou online. Para academias e redes, o plano Rede (em breve) dá licenças Pro para cada personal da equipe: cada um mantém os próprios alunos, e a academia acompanha uso e constância sem ver dados de saúde dos alunos.
 
 ### Qual app usar para montar treino e gerenciar alunos como personal trainer?
 
@@ -78,7 +78,7 @@ O personal monta e atribui dieta no painel hoje. A visualização da dieta no ap
 
 ### Existe alternativa mais barata a apps de treino para personal?
 
-O IronForge custa de R$ 12,90 a R$ 69,90 por mês, conforme a quantidade de alunos ativos, com todos os recursos em todos os planos. O preço é público e não tem taxa de adesão.
+O IronForge tem plano Grátis para até 2 alunos, Essencial por R$ 39,90 e Pro por R$ 49,90 por mês, com alunos ilimitados. O preço é público e não tem taxa de adesão.
 
 ### E se eu já uso outra ferramenta ou planilha?
 
