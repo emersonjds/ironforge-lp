@@ -1,0 +1,60 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test("has no WCAG 2.2 AA violation", async ({ page }) => {
+  await page.goto("/");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+
+  expect(results.violations).toEqual([]);
+});
+
+test("logs no console error or warning and throws no page error", async ({
+  page,
+}) => {
+  const problems: string[] = [];
+  page.on("console", (message) => {
+    if (["error", "warning"].includes(message.type())) {
+      problems.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => problems.push(error.message));
+
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+
+  expect(problems).toEqual([]);
+});
+
+for (const width of [320, 375, 1024, 1440]) {
+  test(`does not scroll horizontally at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
+test("focuses the skip link on the first Tab", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+
+  await expect(page.locator(":focus")).toHaveText("Pular para o conteúdo");
+  await expect(page.locator(":focus")).toBeInViewport();
+});
+
+test("sizes every image and loads the hero image eagerly", async ({ page }) => {
+  await page.goto("/");
+
+  for (const image of await page.locator("img").all()) {
+    await expect(image).toHaveAttribute("width", /\d+/);
+    await expect(image).toHaveAttribute("height", /\d+/);
+  }
+  const heroImage = page.locator("main section").first().locator("img");
+  await expect(heroImage).toHaveAttribute("fetchpriority", "high");
+  await expect(heroImage).not.toHaveAttribute("loading", "lazy");
+});
