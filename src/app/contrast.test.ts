@@ -95,9 +95,7 @@ const IRON_202 = readFileSync("docs/specs/IRON-202-six-templates.md", "utf8");
 
 describe.each([
   { name: "modelo-1", column: 1, accentPair: ["--accent", "--bg"] },
-  { name: "modelo-2", column: 2, accentPair: ["--text", "--accent"] },
   { name: "modelo-4", column: 4, accentPair: ["--text", "--accent"] },
-  { name: "modelo-5", column: 5, accentPair: ["--accent", "--bg"] },
 ] as const)("$name contrast (IRON-202)", ({ name, column, accentPair }) => {
   const tokens = Object.fromEntries(
     IRON_202.split("\n")
@@ -139,21 +137,18 @@ describe("skip link (IRON-204)", () => {
     expect(SKIP_LINK).toContain("text-on-primary");
   });
 
-  it.each([
-    "placar",
-    "modelo-1",
-    "modelo-2",
-    "modelo-4",
-    "modelo-5",
-    "modelo-6",
-  ])("clears 4.5:1 for --on-primary on --primary in %s", (name) => {
-    const block =
-      CSS.match(new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`))?.[1] ??
-      "";
-    const token = (key: string) =>
-      block.match(new RegExp(`${key}: (#[0-9a-f]{6});`))?.[1] ?? "";
-    expect(
-      ratio(token("--on-primary"), token("--primary")),
-    ).toBeGreaterThanOrEqual(4.5);
-  });
+  it.each(["placar", "modelo-1", "modelo-4", "modelo-6"])(
+    "clears 4.5:1 for --on-primary on --primary in %s",
+    (name) => {
+      const block =
+        CSS.match(
+          new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`),
+        )?.[1] ?? "";
+      const token = (key: string) =>
+        block.match(new RegExp(`${key}: (#[0-9a-f]{6});`))?.[1] ?? "";
+      expect(
+        ratio(token("--on-primary"), token("--primary")),
+      ).toBeGreaterThanOrEqual(4.5);
+    },
+  );
 });

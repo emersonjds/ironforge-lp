@@ -1,14 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const route of [
-  "/",
-  "/modelo-2/",
-  "/modelo-6/",
-  "/modelo-1/",
-  "/modelo-4/",
-  "/modelo-5/",
-]) {
+for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
   test.describe(route, () => {
     const VIEWPORTS = [
       { width: 1440, height: 900 },
@@ -247,35 +240,6 @@ for (const route of [
   });
 }
 
-test("loads Instrument Serif and Instrument Sans only on modelo-2", async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
-  const fontsOf = async (route: string) => {
-    const fonts: string[] = [];
-    page.on("request", (request) => {
-      if (request.resourceType() === "font") fonts.push(request.url());
-    });
-    await page.goto(route);
-    await page.evaluate(() => document.fonts.ready);
-    const preloads = await page
-      .locator("link[rel=preload][as=font]")
-      .evaluateAll((links) =>
-        links.map((link) => (link as HTMLLinkElement).href),
-      );
-    page.removeAllListeners("request");
-    return new Set([...fonts, ...preloads]);
-  };
-  const home = await fontsOf("/");
-  const model2 = await fontsOf("/modelo-2/");
-  const isNuvemFont = (url: string) => /instrument/.test(url);
-  expect([...home].filter(isNuvemFont)).toEqual([]);
-  const nuvemFonts = [...model2].filter(isNuvemFont);
-  expect(nuvemFonts.filter((url) => url.includes("serif"))).toHaveLength(1);
-  expect(nuvemFonts.filter((url) => url.includes("sans"))).toHaveLength(1);
-  expect([...model2].filter((url) => /fraunces|dm_sans/.test(url))).toEqual([]);
-});
-
 test("loads Space Grotesk and Manrope only on version C", async ({
   page,
 }, testInfo) => {
@@ -297,7 +261,6 @@ test("loads Space Grotesk and Manrope only on version C", async ({
   };
   const isBentoFont = (url: string) => /space_grotesk|manrope/.test(url);
   expect((await fontsOf("/")).filter(isBentoFont)).toEqual([]);
-  expect((await fontsOf("/modelo-2/")).filter(isBentoFont)).toEqual([]);
   const bentoFonts = (await fontsOf("/modelo-6/")).filter(isBentoFont);
   expect(
     bentoFonts.filter((url) => url.includes("space_grotesk")),
@@ -325,28 +288,7 @@ test("loads Bricolage Grotesque and Figtree only on modelo-4", async ({
   };
   const isVitrineFont = (url: string) => /bricolage|figtree/.test(url);
   expect((await fontsOf("/")).filter(isVitrineFont)).toEqual([]);
-  expect((await fontsOf("/modelo-2/")).filter(isVitrineFont)).toEqual([]);
   expect((await fontsOf("/modelo-4/")).filter(isVitrineFont)).toHaveLength(2);
-});
-
-test("loads Syne and IBM Plex Mono only on modelo-5", async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
-  const fontsOf = async (route: string) => {
-    const fonts: string[] = [];
-    page.on("request", (request) => {
-      if (request.resourceType() === "font") fonts.push(request.url());
-    });
-    await page.goto(route);
-    await page.evaluate(() => document.fonts.ready);
-    page.removeAllListeners("request");
-    return [...new Set(fonts)];
-  };
-  const isRevistaFont = (url: string) => /syne|plex/.test(url);
-  expect((await fontsOf("/")).filter(isRevistaFont)).toEqual([]);
-  expect((await fontsOf("/modelo-4/")).filter(isRevistaFont)).toEqual([]);
-  expect((await fontsOf("/modelo-5/")).filter(isRevistaFont)).toHaveLength(2);
 });
 
 test("loads Inter and Anton only on the Placar routes", async ({
@@ -374,13 +316,7 @@ test("loads Inter and Anton only on the Placar routes", async ({
     expect(placarFonts.filter((url) => url.includes("inter"))).toHaveLength(1);
     expect(placarFonts.filter((url) => url.includes("anton"))).toHaveLength(1);
   }
-  for (const route of [
-    "/modelo-1/",
-    "/modelo-2/",
-    "/modelo-4/",
-    "/modelo-5/",
-    "/modelo-6/",
-  ]) {
+  for (const route of ["/modelo-1/", "/modelo-4/", "/modelo-6/"]) {
     expect((await fontsOf(route)).filter(isPlacarFont), route).toEqual([]);
   }
 });

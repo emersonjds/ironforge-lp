@@ -130,11 +130,11 @@ test("has no axe violation and no console error with the form", async ({
   expect(problems).toEqual([]);
 });
 
-test("walks modelo-2 with the keyboard and blocks step 1 until it is valid", async ({
+test("walks modelo-4 with the keyboard and blocks step 1 until it is valid", async ({
   page,
 }) => {
   await mockApi(page, 202, { status: "received" });
-  await page.goto("/modelo-2/");
+  await page.goto("/modelo-4/");
   const stepTwo = page.getByText("Passo 2 de 2");
   const next = page.getByRole("button", { name: "Continuar" });
 
@@ -183,14 +183,7 @@ test("submits version C", async ({ page }) => {
   ).toBeFocused();
 });
 
-for (const route of [
-  "/",
-  "/modelo-2/",
-  "/modelo-6/",
-  "/modelo-1/",
-  "/modelo-4/",
-  "/modelo-5/",
-]) {
+for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
   test(`has no axe violation and no console error on ${route}`, async ({
     page,
   }) => {
