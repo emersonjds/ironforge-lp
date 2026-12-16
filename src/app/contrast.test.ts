@@ -57,10 +57,7 @@ describe("palette contrast (WCAG 2.x)", () => {
     "$name text pairs clear 4.5:1 and the ring clears 3:1",
     ({ index }) => {
       const tokens = specTokens(index);
-      const pairs = [
-        ...TEXT_PAIRS,
-        index === 0 ? ["--accent", "--bg"] : ["--text", "--accent"],
-      ];
+      const pairs = [...TEXT_PAIRS, ["--text", "--accent"]];
 
       for (const [foreground, background] of pairs) {
         expect(

@@ -2277,7 +2277,9 @@
     & .placar-moves {
       grid-template-columns: repeat(3, 1fr);
       gap: 40px;
-      background: linear-gradient(var(--text), var(--text)) 32px 31px / calc(100% - 64px) 2px no-repeat;
+      background:
+        linear-gradient(var(--text), var(--text)) 32px 31px / calc(100% - 64px)
+        2px no-repeat;
     }
 
     & .placar-move {
