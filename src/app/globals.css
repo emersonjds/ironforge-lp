@@ -1673,6 +1673,7 @@
   }
 
   & .vitrine-pair-panel {
+    width: 100%;
     max-width: 480px;
 
     & .vitrine-browser-screen {
@@ -1748,6 +1749,7 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     & span {
@@ -1844,8 +1846,14 @@
   @media (min-width: 768px) {
     & .vitrine-pair {
       grid-template-columns: minmax(0, 480px) auto 220px;
+      justify-content: space-between;
       align-items: center;
       gap: 32px;
+      max-width: 900px;
+    }
+
+    & .vitrine-pair:nth-child(even) {
+      margin-left: auto;
     }
 
     &
