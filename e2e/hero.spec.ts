@@ -250,3 +250,32 @@ test("loads DM Sans and the italic Fraunces only on version B", async ({
   ]);
   expect(estudioFonts.filter((url) => url.includes("dm_sans"))).toHaveLength(1);
 });
+
+test("loads Space Grotesk and Manrope only on version C", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
+  const fontsOf = async (route: string) => {
+    const fonts: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "font") fonts.push(request.url());
+    });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const preloads = await page
+      .locator("link[rel=preload][as=font]")
+      .evaluateAll((links) =>
+        links.map((link) => (link as HTMLLinkElement).href),
+      );
+    page.removeAllListeners("request");
+    return [...new Set([...fonts, ...preloads])];
+  };
+  const isBentoFont = (url: string) => /space_grotesk|manrope/.test(url);
+  expect((await fontsOf("/")).filter(isBentoFont)).toEqual([]);
+  expect((await fontsOf("/versao-b/")).filter(isBentoFont)).toEqual([]);
+  const bentoFonts = (await fontsOf("/versao-c/")).filter(isBentoFont);
+  expect(
+    bentoFonts.filter((url) => url.includes("space_grotesk")),
+  ).toHaveLength(1);
+  expect(bentoFonts.filter((url) => url.includes("manrope"))).toHaveLength(1);
+});
