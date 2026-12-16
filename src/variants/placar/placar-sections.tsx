@@ -4,7 +4,6 @@ import { IphoneFrame } from "@/components/iphone-frame";
 import { AppHomeMockup } from "@/components/mockups/app-mockups";
 import { PlanBuilderMockup } from "@/components/mockups/panel-mockups";
 import { PillLink } from "@/components/pill";
-import { AvatarStack } from "@/components/showcase/avatar-stack";
 import { PhoneFan } from "@/components/showcase/phone-fan";
 import { Sticker } from "@/components/showcase/sticker";
 import { StoreBadges } from "@/components/showcase/store-badges";
@@ -111,9 +110,6 @@ export const PlacarHero = () => (
           Ver como funciona
         </PillLink>
       </div>
-      <div className="mt-5 hidden lg:block">
-        <AvatarStack />
-      </div>
     </div>
     <div className="placar-fan-band mt-6 lg:mt-10">
       <div className="hero-crop">
@@ -144,9 +140,6 @@ export const PlacarHero = () => (
     </div>
     <div className="placar-container mt-6 lg:hidden">
       <p className="text-(--muted)">{HERO_SUB}</p>
-      <div className="mt-5">
-        <AvatarStack />
-      </div>
     </div>
   </section>
 );

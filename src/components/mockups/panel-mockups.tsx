@@ -129,7 +129,7 @@ export const PlanBuilderMockup = () => (
           key={day}
           className="flex flex-col gap-[0.5em] rounded-[0.7em] bg-(--mock-surface) p-[0.8em] shadow-sm"
         >
-          <span className="font-bold text-(--mock-primary)">{day}</span>
+          <span className="font-bold text-(--mock-text)">{day}</span>
           {exercises.map((exercise) => (
             <span
               key={exercise}

@@ -20,12 +20,12 @@ export const LegalDocument = ({
   title: string;
   sections: LegalSection[];
 }) => (
-  <div className={placarFonts}>
+  <div data-theme="placar" className={placarFonts}>
     <SkipLink />
     <SiteHeader />
     <main id="conteudo">
       <SectionWrapper theme="light">
-        <article className="max-w-[70ch] text-base leading-relaxed">
+        <article className="max-w-[70ch] text-base text-fg leading-relaxed">
           <h1 className="text-balance font-display text-(--heading) text-h2 uppercase tracking-[0.01em]">
             {title}
           </h1>

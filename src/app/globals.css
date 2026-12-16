@@ -2011,7 +2011,7 @@
 
   & .placar-h1 {
     font-size: clamp(2.25rem, 1.7rem + 2.6vw, 4.25rem);
-    line-height: 1.04;
+    line-height: 1.1;
     font-weight: 800;
     letter-spacing: -0.03em;
   }
@@ -2138,16 +2138,8 @@
   }
 
   & .placar-testis {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-
-  & .placar-testi {
-    flex: none;
-    width: 85%;
-    scroll-snap-align: start;
+    display: grid;
+    gap: 32px;
   }
 
   & .placar-price-board {
@@ -2194,6 +2186,12 @@
     font-size: 28px;
     font-weight: 800;
     text-align: right;
+    white-space: nowrap;
+  }
+
+  & .placar-price small {
+    display: block;
+    color: var(--muted);
   }
 
   & .placar-annual,
@@ -2211,6 +2209,14 @@
 
   & [data-slot="lead-form"] :is(button, label) {
     border-radius: 999px;
+  }
+
+  & [data-slot="lead-form"] button {
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 17px;
+    font-weight: 700;
   }
 
   & [data-slot="lead-form"] input:not([type="radio"], [type="checkbox"]) {
@@ -2287,7 +2293,8 @@
     }
 
     & .placar-testis {
-      overflow: visible;
+      display: flex;
+      gap: 16px;
     }
 
     & .placar-testi {

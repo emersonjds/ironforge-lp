@@ -154,4 +154,26 @@ describe("Placar home page", () => {
       within(form).getByRole("button", { name: "Continuar" }),
     ).toBeInTheDocument();
   });
+
+  const placarScope = () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    return css.slice(css.indexOf('[data-theme="placar"] {\n  background'));
+  };
+
+  it("keeps every price on one line", () => {
+    expect(placarScope()).toMatch(/\.placar-price \{[^}]*white-space: nowrap/);
+  });
+
+  it("styles the lead form buttons through the placar theme hook", () => {
+    expect(placarScope()).toMatch(
+      /\[data-slot="lead-form"\] button \{[^}]*font-weight: 700/,
+    );
+  });
+
+  it("keeps photos out of the hero", () => {
+    render(<HomePage />);
+    expect(document.querySelector("main section")?.querySelector("img")).toBe(
+      null,
+    );
+  });
 });
