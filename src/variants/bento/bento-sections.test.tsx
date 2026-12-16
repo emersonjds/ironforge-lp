@@ -1,6 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BentoPage } from "./bento-page";
+
+vi.mock("next/font/local", () => ({
+  default: () => ({ variable: "font-bento" }),
+}));
 
 const sectionById = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -17,13 +21,12 @@ describe("BentoPage closing sections", () => {
     ).toBeNull();
   });
 
-  it("shows the three app screens in glass phone frames", () => {
+  it("shows the three app screens and the panel", () => {
     const section = sectionById("app-do-aluno");
     expect(
       within(section).getByRole("heading", { level: 2 }),
     ).toHaveTextContent("Seu aluno abre o app e sabe o que fazer");
-    expect(within(section).getAllByRole("img")).toHaveLength(3);
-    expect(section.querySelectorAll(".bento-glass")).toHaveLength(3);
+    expect(within(section).getAllByRole("img")).toHaveLength(4);
     expect(section).toHaveTextContent("Treino encerrado pela metade conta.");
   });
 
@@ -97,7 +100,7 @@ describe("BentoPage closing sections", () => {
     expect(section.querySelector("[data-slot=lead-form] form")).not.toBeNull();
   });
 
-  it("closes with a dark footer and a mint sticky call to action", () => {
+  it("closes with a footer and a floating sticky call to action", () => {
     const footer = screen.getByRole("contentinfo");
     expect(
       within(footer).getByRole("link", { name: "Política de Privacidade" }),
