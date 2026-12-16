@@ -70,7 +70,6 @@ describe("final CTA variant pages", () => {
     const homeHtml = home.container.innerHTML;
     home.unmount();
     expect(render(<Model3 />).container.innerHTML).toBe(homeHtml);
-    expect(document.body.textContent).not.toMatch(/200\+?\s*alunos/);
   });
 
   it("renders modelo-1 in the monochrome theme", () => {

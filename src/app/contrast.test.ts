@@ -3,10 +3,7 @@ import { describe, expect, it } from "vitest";
 
 const SPEC = readFileSync("docs/specs/IRON-201-distinct-versions.md", "utf8");
 const CSS = readFileSync("src/app/globals.css", "utf8");
-const VERSIONS = [
-  { name: "placar", index: 0 },
-  { name: "modelo-6", index: 2 },
-] as const;
+const VERSIONS = [{ name: "modelo-6", index: 2 }] as const;
 
 const channel = (value: number) => {
   const scaled = value / 255;
@@ -155,6 +152,41 @@ describe("modelo-4 Vitrine contrast (IRON-205)", () => {
 
   it("ships the brief tokens in its theme scope", () => {
     const block = CSS.match(/\[data-theme="modelo-4"\] \{([^}]*)\}/)?.[1] ?? "";
+    for (const [token, hex] of Object.entries(TOKENS)) {
+      expect(block, token).toContain(`${token}: ${hex};`);
+    }
+  });
+});
+
+describe("placar light contrast (IRON-205)", () => {
+  const TOKENS: Record<string, string> = {
+    "--bg": "#ffffff",
+    "--surface": "#fff4ee",
+    "--text": "#0f0f0f",
+    "--muted": "#574f4a",
+    "--primary": "#ff5b14",
+    "--on-primary": "#0f0f0f",
+    "--accent": "#c2410c",
+    "--border": "#eee4de",
+  };
+
+  it.each([
+    ["--text", "--bg"],
+    ["--muted", "--bg"],
+    ["--text", "--surface"],
+    ["--muted", "--surface"],
+    ["--accent", "--bg"],
+    ["--accent", "--surface"],
+    ["--on-primary", "--primary"],
+    ["--primary", "--text"],
+  ])("clears 4.5:1 for %s on %s", (foreground, background) => {
+    expect(
+      ratio(TOKENS[foreground], TOKENS[background]),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("ships the brief tokens in its theme scope", () => {
+    const block = CSS.match(/\[data-theme="placar"\] \{([^}]*)\}/)?.[1] ?? "";
     for (const [token, hex] of Object.entries(TOKENS)) {
       expect(block, token).toContain(`${token}: ${hex};`);
     }

@@ -289,7 +289,7 @@ test("loads Figtree only on modelo-4", async ({ page }, testInfo) => {
   expect((await fontsOf("/modelo-4/")).filter(isVitrineFont)).toHaveLength(1);
 });
 
-test("loads Inter and Anton only on the Placar routes", async ({
+test("loads Inter only on the Placar and legal routes", async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
@@ -309,10 +309,10 @@ test("loads Inter and Anton only on the Placar routes", async ({
     return [...new Set([...fonts, ...preloads])];
   };
   const isPlacarFont = (url: string) => /inter|anton/.test(url);
-  for (const route of ["/", "/modelo-3/"]) {
+  for (const route of ["/", "/modelo-3/", "/privacidade/", "/termos/"]) {
     const placarFonts = (await fontsOf(route)).filter(isPlacarFont);
-    expect(placarFonts.filter((url) => url.includes("inter"))).toHaveLength(1);
-    expect(placarFonts.filter((url) => url.includes("anton"))).toHaveLength(1);
+    expect(placarFonts, route).toHaveLength(1);
+    expect(placarFonts[0], route).toContain("inter");
   }
   for (const route of ["/modelo-1/", "/modelo-4/", "/modelo-6/"]) {
     expect((await fontsOf(route)).filter(isPlacarFont), route).toEqual([]);
