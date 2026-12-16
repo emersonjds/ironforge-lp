@@ -35,7 +35,7 @@ export const BentoHero = () => (
           </a>
         </div>
       </div>
-      <div className="bento-tile flex items-end justify-center overflow-hidden pb-0 lg:row-span-2">
+      <div className="bento-tile order-first flex items-end justify-center overflow-hidden pb-0 lg:order-none lg:row-span-2">
         <div className="hero-crop w-[min(62vw,240px)]">
           <div className="hero-phone bento-rise">
             <IphoneFrame>

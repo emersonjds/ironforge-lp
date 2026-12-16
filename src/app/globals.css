@@ -1045,6 +1045,12 @@
     animation: none;
   }
 
+  @media (max-width: 1023px) {
+    & .hero-crop {
+      height: 260px;
+    }
+  }
+
   & .bento-tabs {
     display: flex;
     gap: 0.125rem;
