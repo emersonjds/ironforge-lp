@@ -1,17 +1,9 @@
-import { ArrowRight, Smartphone } from "@/components/icons/lucide";
+import { ArrowRight } from "@/components/icons/lucide";
 import { IphoneFrame } from "@/components/iphone-frame";
 import { AppHomeMockup } from "@/components/mockups/app-mockups";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SectionWrapper } from "@/components/section-wrapper";
-import {
-  COACH_CTA,
-  COACH_CTA_SUBLABEL,
-  COACH_HREF,
-  CTA_HELPER,
-  STUDENT_CTA,
-  STUDENT_CTA_SUBLABEL,
-  STUDENT_HREF,
-} from "@/content/cta";
+import { COACH_CTA, COACH_CTA_SUBLABEL, COACH_HREF } from "@/content/cta";
 
 const NAV_LINKS = [
   { href: "#como-funciona", label: "Como funciona" },
@@ -64,18 +56,11 @@ export const MonocromoCtas = ({ compact = false }: { compact?: boolean }) => (
         <p className="text-(--muted) text-sm">{COACH_CTA_SUBLABEL}</p>
       )}
     </div>
-    <div className="grid gap-2">
-      <a
-        href={STUDENT_HREF}
-        className={`mono-outline px-6 ${compact ? "min-h-12" : "min-h-14"}`}
-      >
-        <Smartphone />
-        {STUDENT_CTA}
+    {compact ? null : (
+      <a href="#como-funciona" className="mono-outline min-h-14 px-6">
+        Ver como funciona
       </a>
-      {compact ? null : (
-        <p className="text-(--muted) text-sm">{STUDENT_CTA_SUBLABEL}</p>
-      )}
-    </div>
+    )}
   </>
 );
 
@@ -99,7 +84,6 @@ export const MonocromoHero = () => (
         <div className="mt-8 grid gap-4 sm:max-w-xl sm:grid-cols-2">
           <MonocromoCtas />
         </div>
-        <p className="mt-4 font-semibold text-fg">{CTA_HELPER}</p>
       </div>
       <div className="mx-auto w-[min(62vw,240px)] lg:mr-[-4rem] lg:w-[260px]">
         <IphoneFrame>

@@ -74,7 +74,7 @@ export const BentoFinalCta = () => (
           </ul>
         </div>
         <div data-slot="lead-form">
-          <LeadForm audience="coach" />
+          <LeadForm />
         </div>
       </div>
     </div>
@@ -107,7 +107,7 @@ export const BentoFooter = () => (
 );
 
 export const BentoStickyCta = () => (
-  <div className="sticky-cta sticky bottom-0 z-40 grid grid-cols-2 gap-3 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
+  <div className="sticky-cta sticky bottom-0 z-40 grid px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
     <BentoPills compact />
   </div>
 );

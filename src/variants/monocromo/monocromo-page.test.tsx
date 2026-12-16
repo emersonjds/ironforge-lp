@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MonocromoPage } from "./monocromo-page";
 
@@ -100,37 +100,29 @@ describe("MonocromoPage", () => {
     ]);
   });
 
-  it("sends Sou personal and Sou aluno from the hero, the sticky bar and the final CTA", () => {
+  it("sends the trainer CTA from the hero and the sticky bar", () => {
     render(<MonocromoPage />);
-    for (const [name, href] of [
-      [/^Sou personal/, "#acesso-antecipado"],
-      [/^Sou aluno/, "#lista-aluno"],
-    ] as const) {
-      const links = screen.getAllByRole("link", { name });
-      expect(links.length).toBeGreaterThanOrEqual(2);
-      for (const link of links) expect(link).toHaveAttribute("href", href);
+    const links = screen.getAllByRole("link", {
+      name: /^Quero meu acesso antecipado/,
+    });
+    expect(links.length).toBeGreaterThanOrEqual(2);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", "#acesso-antecipado");
     }
+    const hero = screen
+      .getByRole("heading", { level: 1 })
+      .closest("section") as HTMLElement;
+    expect(within(hero).getByText("30 dias grátis, sem cartão")).toBeVisible();
     expect(
-      screen.getByRole("link", { name: /Quero o app no meu celular/ }),
-    ).toHaveAttribute("href", "#lista-aluno");
-    expect(
-      screen.getByText("Personal monta e acompanha. Aluno treina e evolui."),
-    ).toBeVisible();
-    expect(
-      screen.getByRole("heading", {
-        name: "Personal monta. Aluno treina. Os dois evoluem.",
-      }),
-    ).toBeVisible();
+      within(hero).getByRole("link", { name: /Ver como funciona/ }),
+    ).toHaveAttribute("href", "#como-funciona");
+    expect(screen.queryByRole("link", { name: /Sou aluno/ })).toBeNull();
   });
 
-  it("renders both forms and the shared sections", () => {
+  it("renders the trainer form and the shared sections", () => {
     render(<MonocromoPage />);
-    expect(
-      document.querySelector('#lista-aluno form[data-audience="athlete"]'),
-    ).not.toBeNull();
-    expect(
-      document.querySelector('#acesso-antecipado form[data-audience="coach"]'),
-    ).not.toBeNull();
+    expect(document.querySelectorAll("form[data-lead-form]")).toHaveLength(1);
+    expect(document.querySelector("#acesso-antecipado form")).not.toBeNull();
     for (const id of [
       "como-funciona",
       "app-do-aluno",

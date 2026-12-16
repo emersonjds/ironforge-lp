@@ -71,13 +71,7 @@ const OfferCard = () => (
   </div>
 );
 
-export const FinalCta = ({
-  variant = "a",
-  audience,
-}: {
-  variant?: CtaVariant;
-  audience?: "coach";
-}) =>
+export const FinalCta = ({ variant = "a" }: { variant?: CtaVariant }) =>
   variant === "c" ? (
     <SectionWrapper
       id="acesso-antecipado"
@@ -89,7 +83,7 @@ export const FinalCta = ({
         <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-[2fr_3fr]">
           <OfferCard />
           <div data-slot="lead-form">
-            <LeadForm audience={audience} />
+            <LeadForm />
           </div>
         </div>
       </div>
@@ -105,7 +99,7 @@ export const FinalCta = ({
         <Lead />
         <ProofChips />
         <div data-slot="lead-form" className="mt-10">
-          <LeadForm steps={variant === "b"} audience={audience} />
+          <LeadForm steps={variant === "b"} />
         </div>
       </div>
     </SectionWrapper>

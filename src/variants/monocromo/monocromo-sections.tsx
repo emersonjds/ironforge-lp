@@ -1,12 +1,10 @@
 import { DeviceFrame } from "@/components/device-frame";
 import {
-  ArrowRight,
   ChartLine,
   EyeOff,
   MessagesSquare,
   PencilRuler,
   Sheet,
-  Smartphone,
   Users,
 } from "@/components/icons/lucide";
 import {
@@ -15,7 +13,6 @@ import {
   StudentsMockup,
 } from "@/components/mockups/panel-mockups";
 import { SectionWrapper } from "@/components/section-wrapper";
-import { COACH_HREF, STUDENT_HREF } from "@/content/cta";
 import { OFFER_CHECKLIST } from "@/sections/final-cta";
 import { LeadForm } from "@/sections/lead-form";
 import { MonocromoCtas } from "./monocromo-hero";
@@ -56,21 +53,6 @@ const STEPS = [
     title: "Acompanhe a constância.",
     text: "Veja quem treinou, quem encerrou parcial e quem sumiu.",
     Mockup: DashboardMockup,
-  },
-];
-
-const FINAL_CARDS = [
-  {
-    title: "Você é personal?",
-    label: "Quero meu acesso antecipado",
-    href: COACH_HREF,
-    Icon: ArrowRight,
-  },
-  {
-    title: "Você treina com personal?",
-    label: "Quero o app no meu celular",
-    href: STUDENT_HREF,
-    Icon: Smartphone,
   },
 ];
 
@@ -129,25 +111,6 @@ export const MonocromoHowItWorks = () => (
   </SectionWrapper>
 );
 
-export const MonocromoFinalCta = () => (
-  <SectionWrapper aria-labelledby="final-titulo">
-    <h2 id="final-titulo" className="mono-h2">
-      Personal monta. Aluno treina. Os dois evoluem.
-    </h2>
-    <div className="mt-10 grid gap-4 md:grid-cols-2">
-      {FINAL_CARDS.map(({ title, label, href, Icon }) => (
-        <div key={href} className="mono-block p-6 md:p-10">
-          <h3 className="mono-display text-3xl">{title}</h3>
-          <a href={href} className="mono-invert mt-8 px-6">
-            {label}
-            <Icon />
-          </a>
-        </div>
-      ))}
-    </div>
-  </SectionWrapper>
-);
-
 export const MonocromoLeadForm = () => (
   <SectionWrapper
     theme="dark"
@@ -173,14 +136,14 @@ export const MonocromoLeadForm = () => (
         </ul>
       </div>
       <div data-slot="lead-form">
-        <LeadForm audience="coach" />
+        <LeadForm />
       </div>
     </div>
   </SectionWrapper>
 );
 
 export const MonocromoStickyCta = () => (
-  <div className="sticky-cta mono-sticky sticky bottom-0 z-40 grid grid-cols-2 gap-3 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
+  <div className="sticky-cta mono-sticky sticky bottom-0 z-40 grid px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
     <MonocromoCtas compact />
   </div>
 );

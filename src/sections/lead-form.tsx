@@ -207,18 +207,11 @@ const TwoStepFields = () => (
   </>
 );
 
-export const LeadForm = ({
-  steps = false,
-  audience,
-}: {
-  steps?: boolean;
-  audience?: "coach";
-}) => (
+export const LeadForm = ({ steps = false }: { steps?: boolean }) => (
   <div className="w-full text-left">
     <form
       data-lead-form
       data-steps={steps || undefined}
-      data-audience={audience}
       data-endpoint={ENDPOINT}
       className="grid gap-5"
     >

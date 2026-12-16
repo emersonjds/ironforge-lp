@@ -1,6 +1,5 @@
 import localFont from "next/font/local";
 import { structuredDataJson } from "@/content/structured-data";
-import { StudentWaitlist } from "@/sections/student-waitlist";
 import { EstudioFaq, EstudioFooter } from "../estudio/estudio-closing";
 import { EstudioPricing } from "../estudio/estudio-pricing";
 import {
@@ -11,7 +10,6 @@ import {
 } from "../estudio/estudio-showcase";
 import { MonocromoHeader, MonocromoHero } from "./monocromo-hero";
 import {
-  MonocromoFinalCta,
   MonocromoHowItWorks,
   MonocromoLeadForm,
   MonocromoProblem,
@@ -58,8 +56,6 @@ export const MonocromoPage = () => (
       <EstudioTestimonials />
       <EstudioPricing />
       <EstudioFaq />
-      <MonocromoFinalCta />
-      <StudentWaitlist />
       <MonocromoLeadForm />
       <MonocromoStickyCta />
     </main>

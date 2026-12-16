@@ -41,74 +41,60 @@ describe("final CTA variant pages", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
-  it("renders modelo-6 with the offer band, both pills and the student tile", () => {
+  it.each([
+    ["/", Home],
+    ["versao-b", VersionB],
+    ["modelo-1", Model1],
+    ["modelo-3", Model3],
+    ["modelo-6", Model6],
+  ])("sells %s to trainers only with one lead form", (_name, Page) => {
+    render(<Page />);
+    expect(document.querySelector("#lista-aluno")).toBeNull();
+    expect(document.querySelector("[data-audience]")).toBeNull();
+    expect(
+      screen.queryByRole("link", { name: /Sou aluno|Sou personal/ }),
+    ).toBeNull();
+    expect(document.querySelectorAll("form[data-lead-form]")).toHaveLength(1);
+    expect(document.querySelector("#acesso-antecipado form")).not.toBeNull();
+    const primaries = screen.getAllByRole("link", {
+      name: /^Quero meu acesso antecipado/,
+    });
+    for (const link of primaries) {
+      expect(link).toHaveAttribute("href", "#acesso-antecipado");
+    }
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  });
+
+  it("renders modelo-6 with the offer band and the trainer pill", () => {
     const { container } = render(<Model6 />);
     expect(container.firstElementChild).toHaveAttribute(
       "data-theme",
       "modelo-6",
     );
-    for (const [name, href] of [
-      [/^Sou personal/, "#acesso-antecipado"],
-      [/^Sou aluno/, "#lista-aluno"],
-    ] as const) {
-      const links = screen.getAllByRole("link", { name });
-      expect(links.length).toBeGreaterThan(1);
-      for (const link of links) expect(link).toHaveAttribute("href", href);
-    }
     expect(
-      document.querySelector('#lista-aluno form[data-audience="athlete"]'),
-    ).not.toBeNull();
-    expect(
-      document.querySelector("#lista-aluno + #acesso-antecipado"),
-    ).not.toBeNull();
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+      screen.getAllByRole("link", { name: /^Quero meu acesso antecipado/ })
+        .length,
+    ).toBeGreaterThan(1);
     expect(
       screen.getByRole("heading", { name: "Preço fundador" }),
     ).toBeVisible();
     expect(document.querySelectorAll("script")).toHaveLength(2);
   });
 
-  it("renders modelo-3 with both audience CTAs and the student waitlist", () => {
-    render(<Model3 />);
-    for (const [name, href] of [
-      [/^Sou personal/, "#acesso-antecipado"],
-      [/^Sou aluno/, "#lista-aluno"],
-    ] as const) {
-      for (const link of screen.getAllByRole("link", { name })) {
-        expect(link).toHaveAttribute("href", href);
-      }
-      expect(screen.getAllByRole("link", { name }).length).toBeGreaterThan(1);
-    }
-    expect(
-      screen.getByText("Personal monta e acompanha. Aluno treina e evolui."),
-    ).toBeVisible();
-    expect(document.querySelector("#acesso-antecipado")).not.toBeNull();
-    expect(
-      document.querySelector('#lista-aluno form[data-audience="athlete"]'),
-    ).not.toBeNull();
-    expect(
-      document.querySelector('#acesso-antecipado form[data-audience="coach"]'),
-    ).not.toBeNull();
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  it("renders modelo-3 with the same sections and CTAs as /", () => {
+    const home = render(<Home />);
+    const homeHtml = home.container.innerHTML;
+    home.unmount();
+    expect(render(<Model3 />).container.innerHTML).toBe(homeHtml);
     expect(document.body.textContent).not.toMatch(/200\+?\s*alunos/);
   });
 
-  it("renders modelo-1 in the monochrome theme with the student waitlist", () => {
+  it("renders modelo-1 in the monochrome theme", () => {
     const { container } = render(<Model1 />);
     expect(container.firstElementChild).toHaveAttribute(
       "data-theme",
       "modelo-1",
     );
-    expect(
-      document.querySelector('#lista-aluno form[data-audience="athlete"]'),
-    ).not.toBeNull();
-  });
-
-  it("keeps / without the student form or the audience field", () => {
-    render(<Home />);
-    expect(document.querySelector("#lista-aluno")).toBeNull();
-    expect(document.querySelector("[data-audience]")).toBeNull();
-    expect(screen.queryByRole("link", { name: /^Sou aluno/ })).toBeNull();
   });
 
   it("leaves the variants out of the sitemap", () => {

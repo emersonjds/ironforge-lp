@@ -1,16 +1,8 @@
-import { ArrowRightFill, DeviceMobileFill } from "@/components/icons/phosphor";
+import { ArrowRightFill } from "@/components/icons/phosphor";
 import { IphoneFrame } from "@/components/iphone-frame";
 import { AppHomeMockup } from "@/components/mockups/app-mockups";
 import { SectionWrapper } from "@/components/section-wrapper";
-import {
-  COACH_CTA,
-  COACH_CTA_SUBLABEL,
-  COACH_HREF,
-  CTA_HELPER,
-  STUDENT_CTA,
-  STUDENT_CTA_SUBLABEL,
-  STUDENT_HREF,
-} from "@/content/cta";
+import { COACH_CTA, COACH_CTA_SUBLABEL, COACH_HREF } from "@/content/cta";
 
 export const BentoPills = ({ compact = false }: { compact?: boolean }) => (
   <>
@@ -28,20 +20,11 @@ export const BentoPills = ({ compact = false }: { compact?: boolean }) => (
         </p>
       )}
     </div>
-    <div className="grid gap-2">
-      <a
-        href={STUDENT_HREF}
-        className={`bento-pill bento-pill-student ${compact ? "bento-pill-compact min-h-12" : "min-h-14"}`}
-      >
-        <DeviceMobileFill />
-        {STUDENT_CTA}
+    {compact ? null : (
+      <a href="#como-funciona" className="bento-ghost bento-pill min-h-14">
+        Ver como funciona
       </a>
-      {compact ? null : (
-        <p className="text-center text-(--muted) text-sm">
-          {STUDENT_CTA_SUBLABEL}
-        </p>
-      )}
-    </div>
+    )}
   </>
 );
 
@@ -69,7 +52,6 @@ export const BentoHero = () => (
         <div className="mt-8 grid w-full gap-3 sm:w-auto sm:grid-cols-2">
           <BentoPills />
         </div>
-        <p className="mt-4 text-(--muted) text-sm">{CTA_HELPER}</p>
       </div>
       <div className="bento-tile order-first flex items-end justify-center overflow-hidden pb-0 lg:order-none lg:row-span-2">
         <div className="hero-crop w-[min(62vw,240px)]">

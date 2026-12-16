@@ -1,13 +1,4 @@
 import type { ReactNode } from "react";
-import {
-  COACH_CTA,
-  COACH_CTA_SUBLABEL,
-  COACH_HREF,
-  STUDENT_CTA,
-  STUDENT_CTA_SUBLABEL,
-  STUDENT_HREF,
-} from "@/content/cta";
-import { DeviceMobileFilled } from "./icons/tabler";
 
 const VARIANT_CLASS = {
   primary:
@@ -44,35 +35,4 @@ export const CtaLink = ({
       </span>
     ) : null}
   </a>
-);
-
-const Choice = ({
-  sublabel,
-  children,
-}: {
-  sublabel?: string;
-  children: ReactNode;
-}) => (
-  <div className="grid gap-2">
-    {children}
-    {sublabel ? (
-      <p className="text-center text-sm text-subtle">{sublabel}</p>
-    ) : null}
-  </div>
-);
-
-export const DualCta = ({ compact = false }: { compact?: boolean }) => (
-  <>
-    <Choice sublabel={compact ? undefined : COACH_CTA_SUBLABEL}>
-      <CtaLink href={COACH_HREF} variant={compact ? "compact" : "primary"}>
-        {COACH_CTA}
-      </CtaLink>
-    </Choice>
-    <Choice sublabel={compact ? undefined : STUDENT_CTA_SUBLABEL}>
-      <CtaLink href={STUDENT_HREF} variant={compact ? "outline" : "ghost"}>
-        <DeviceMobileFilled />
-        {STUDENT_CTA}
-      </CtaLink>
-    </Choice>
-  </>
 );

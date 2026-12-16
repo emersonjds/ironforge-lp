@@ -1,6 +1,5 @@
 import localFont from "next/font/local";
 import { structuredDataJson } from "@/content/structured-data";
-import { StudentWaitlist } from "@/sections/student-waitlist";
 import {
   BentoFaq,
   BentoFinalCta,
@@ -55,7 +54,6 @@ export const BentoPage = () => (
       <BentoTestimonials />
       <BentoPricing />
       <BentoFaq />
-      <StudentWaitlist />
       <BentoFinalCta />
       <BentoStickyCta />
     </main>

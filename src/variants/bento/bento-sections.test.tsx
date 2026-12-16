@@ -107,11 +107,11 @@ describe("BentoPage closing sections", () => {
     ).toHaveAttribute("href", "/privacidade/");
     expect(footer).toHaveTextContent("IronForge");
     const sticky = document.querySelector(".sticky-cta") as HTMLElement;
+    expect(within(sticky).getAllByRole("link")).toHaveLength(1);
     expect(
-      within(sticky).getByRole("link", { name: /^Sou personal/ }),
+      within(sticky).getByRole("link", {
+        name: /^Quero meu acesso antecipado/,
+      }),
     ).toHaveAttribute("href", "#acesso-antecipado");
-    expect(
-      within(sticky).getByRole("link", { name: /^Sou aluno/ }),
-    ).toHaveAttribute("href", "#lista-aluno");
   });
 });

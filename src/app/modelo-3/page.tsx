@@ -6,6 +6,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const Model3 = () => <HomePage dual />;
+const Model3 = () => <HomePage />;
 
 export default Model3;

@@ -744,7 +744,7 @@
     scroll-padding-bottom: 88px;
   }
 
-  body:has(:is(#acesso-antecipado, #lista-aluno) :focus) .sticky-cta {
+  body:has(#acesso-antecipado :focus) .sticky-cta {
     visibility: hidden;
   }
 
@@ -1164,30 +1164,6 @@
     background: var(--primary);
     color: var(--on-primary);
     box-shadow: 0 8px 24px rgb(91 61 245 / 0.25);
-  }
-
-  & .bento-pill-student {
-    background: var(--accent);
-    color: var(--text);
-    box-shadow: 0 8px 24px rgb(255 92 138 / 0.25);
-  }
-
-  & #lista-aluno > div:first-child {
-    border: 0;
-    border-radius: 2rem;
-    background: var(--accent);
-    color: var(--text);
-    box-shadow: var(--bento-shadow);
-
-    & :is(h2, .text-subtle) {
-      color: var(--text);
-    }
-
-    & .bg-primary {
-      --primary: var(--surface);
-      --on-primary: var(--text);
-      border-radius: 1.5rem;
-    }
   }
 
   & .bento-hero {
