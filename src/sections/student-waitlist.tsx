@@ -21,10 +21,10 @@ import {
 
 export const StudentWaitlist = () => (
   <SectionWrapper id="lista-aluno" theme="dark" aria-labelledby="aluno-titulo">
-    <div className="mx-auto max-w-[560px] rounded-[2px] border-2 border-primary p-5 sm:p-8">
+    <div className="mx-auto max-w-[720px] rounded-[2px] border-2 border-primary p-5 sm:p-8">
       <h2
         id="aluno-titulo"
-        className="text-balance font-display text-h2 uppercase tracking-[0.01em]"
+        className="text-balance font-display text-h3 uppercase tracking-[0.01em]"
       >
         {STUDENT_TITLE}
       </h2>
