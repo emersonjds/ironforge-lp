@@ -7,6 +7,7 @@ for (const route of [
   "/modelo-6/",
   "/modelo-1/",
   "/modelo-4/",
+  "/modelo-5/",
 ]) {
   test.describe(route, () => {
     const VIEWPORTS = [
@@ -326,4 +327,24 @@ test("loads Bricolage Grotesque and Figtree only on modelo-4", async ({
   expect((await fontsOf("/")).filter(isVitrineFont)).toEqual([]);
   expect((await fontsOf("/modelo-2/")).filter(isVitrineFont)).toEqual([]);
   expect((await fontsOf("/modelo-4/")).filter(isVitrineFont)).toHaveLength(2);
+});
+
+test("loads Syne and IBM Plex Mono only on modelo-5", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
+  const fontsOf = async (route: string) => {
+    const fonts: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "font") fonts.push(request.url());
+    });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    page.removeAllListeners("request");
+    return [...new Set(fonts)];
+  };
+  const isRevistaFont = (url: string) => /syne|plex/.test(url);
+  expect((await fontsOf("/")).filter(isRevistaFont)).toEqual([]);
+  expect((await fontsOf("/modelo-4/")).filter(isRevistaFont)).toEqual([]);
+  expect((await fontsOf("/modelo-5/")).filter(isRevistaFont)).toHaveLength(2);
 });

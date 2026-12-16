@@ -189,6 +189,7 @@ for (const route of [
   "/modelo-6/",
   "/modelo-1/",
   "/modelo-4/",
+  "/modelo-5/",
 ]) {
   test(`has no axe violation and no console error on ${route}`, async ({
     page,
