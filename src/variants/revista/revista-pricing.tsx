@@ -85,7 +85,7 @@ export const RevistaPricing = () => (
     >
       Planos para o seu dia a dia. <em>Mais recursos quando você crescer.</em>
     </RevistaHeading>
-    <fieldset className="billing mx-auto mb-12 flex w-fit gap-1 rounded-full border border-line bg-white p-1">
+    <fieldset className="billing mx-auto mb-12 flex w-fit gap-1 rounded-full border border-line bg-(--surface) p-1">
       <legend className="sr-only">Forma de cobrança</legend>
       {BILLING.map((option, index) => (
         <span key={option.id}>
@@ -162,7 +162,7 @@ export const RevistaPricing = () => (
       ))}
     </ul>
     <article className="mt-8 flex flex-col gap-4 rounded-3xl bg-accent p-7 md:p-10">
-      <p className="w-fit rounded-full bg-white px-3 py-1 font-semibold text-fg text-sm">
+      <p className="w-fit rounded-full bg-(--surface) px-3 py-1 font-semibold text-fg text-sm">
         Em breve · piloto com as primeiras academias
       </p>
       <h3 className="font-serif text-3xl text-fg">
@@ -186,7 +186,7 @@ export const RevistaPricing = () => (
       <div>
         <a
           href="?plano=rede#acesso-antecipado"
-          className={`${OUTLINE_PILL} bg-white md:w-auto`}
+          className={`${OUTLINE_PILL} bg-(--surface) md:w-auto`}
         >
           Falar sobre o plano Rede
         </a>
@@ -206,7 +206,7 @@ export const RevistaPricing = () => (
     <h3 id="compare-planos" className="mt-12 mb-4 font-serif text-3xl text-fg">
       Compare os planos
     </h3>
-    <div className="md:rounded-3xl md:bg-white md:p-4 md:shadow-[0_12px_32px_rgb(43_29_22/0.06)]">
+    <div className="md:rounded-3xl md:bg-(--surface) md:p-4 md:shadow-[0_12px_32px_rgb(43_29_22/0.06)]">
       <table
         aria-labelledby="compare-planos"
         className="revista-plans w-full border-collapse text-left"

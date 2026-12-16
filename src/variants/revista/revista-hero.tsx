@@ -11,14 +11,14 @@ export const RevistaHero = () => (
   >
     <p className="revista-mono revista-rule flex flex-wrap justify-between gap-x-6 gap-y-1 pb-3 text-(--muted) text-xs">
       <span>Nº 01 / TREINO / PERSONAL / ALUNO</span>
-      <span>Para personal trainers</span>
+      <span className="hidden sm:inline">Para personal trainers</span>
     </p>
-    <h1 id="hero-titulo" className="revista-h1 mt-4 font-serif">
+    <h1 id="hero-titulo" className="revista-h1 mt-3 font-serif">
       <span className="revista-fill">Menos</span>{" "}
       <span className="revista-outline">planilha.</span>{" "}
       <em>Mais aluno treinando.</em>
     </h1>
-    <div className="mt-6 grid items-end gap-8 md:grid-cols-[1fr_auto] lg:mt-8">
+    <div className="mt-6 grid items-start gap-8 md:grid-cols-[1fr_auto] lg:mt-8">
       <div>
         <p className="max-w-[52ch] text-pretty text-(--muted) text-base">
           O IronForge monta, entrega e acompanha o treino de todos os seus

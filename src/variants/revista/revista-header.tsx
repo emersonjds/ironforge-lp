@@ -9,8 +9,8 @@ export const RevistaHeader = () => (
   <header className="sticky top-0 z-40 h-[70px] text-fg">
     <div className="site-header-pill">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
-        <p className="font-serif text-2xl uppercase">IronForge</p>
-        <nav aria-label="Principal" className="hidden md:block">
+        <p className="font-serif">IronForge</p>
+        <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>

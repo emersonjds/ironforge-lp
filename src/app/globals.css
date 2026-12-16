@@ -2137,6 +2137,10 @@
     font-style: normal;
   }
 
+  & [data-device] {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
   & .revista-mono {
     font-family: var(--font-plex-mono-local), ui-monospace, monospace;
     letter-spacing: 0.04em;
@@ -2147,7 +2151,7 @@
   }
 
   & .revista-h1 {
-    font-size: min(12vw, 11vh);
+    font-size: min(9.5vw, 8.5vh);
     line-height: 1.1;
     letter-spacing: -0.04em;
     text-transform: uppercase;
@@ -2189,6 +2193,7 @@
 
   & .revista-nav {
     color: var(--muted);
+    font-size: 0.75rem;
     transition: color 150ms;
   }
 
@@ -2196,9 +2201,29 @@
     color: var(--primary);
   }
 
+  & .bg-accent {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--primary);
+    color: var(--primary);
+  }
+
+  & header p.font-serif {
+    font-size: clamp(0.875rem, 5.5vw, 1.5rem);
+  }
+
+  & h2 {
+    overflow-wrap: break-word;
+  }
+
+  & main {
+    overflow-x: clip;
+  }
+
   & .revista-header-cta {
     min-height: 2.75rem;
-    padding-inline: 1rem;
+    padding-inline: 0.5rem;
+    font-size: clamp(0.625rem, 3.4vw, 0.875rem);
+    white-space: nowrap;
     background: var(--primary);
     color: var(--on-primary);
   }
@@ -2230,6 +2255,8 @@
   }
 
   & :is(.revista-card, .revista-story, .revista-panel, .revista-tile) {
+    min-width: 0;
+    overflow-wrap: anywhere;
     border: 1px solid var(--border);
     background: var(--surface);
   }
@@ -2259,6 +2286,15 @@
   & .revista-cobalt {
     background: var(--bg);
     border-top: 1px solid var(--primary);
+  }
+
+  & .revista-cobalt .revista-card {
+    --text: #000000;
+    --heading: #000000;
+    --muted: #000000;
+    border: 0;
+    background: var(--primary);
+    color: var(--on-primary);
   }
 
   & :is(.revista-cta, .revista-ghost) {
@@ -2309,6 +2345,12 @@
   }
 
   @media (max-width: 767px) {
+    & .revista-compare {
+      table-layout: fixed;
+      font-size: 0.8125rem;
+      overflow-wrap: anywhere;
+    }
+
     & .revista-compare tr {
       border-color: var(--border);
       background: var(--surface);
@@ -2357,7 +2399,7 @@
         position: sticky;
         top: 70px;
         height: calc(100vh - 70px);
-        overflow: clip;
+        overflow: hidden;
       }
 
       & .revista-track {

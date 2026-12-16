@@ -33,7 +33,7 @@ export const RevistaProof = () => (
 
 export const RevistaProblem = () => (
   <SectionWrapper aria-labelledby="problema-titulo">
-    <div className="grid gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20">
+    <div className="grid gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20 [&>*]:min-w-0">
       <Reveal className="lg:sticky lg:top-28 lg:self-start">
         <p className="text-(--muted) text-sm tracking-[0.04em]">Para quem é</p>
         <h2
@@ -51,12 +51,12 @@ export const RevistaProblem = () => (
         {PERSONAS.map(({ label, quote, answer }, index) => (
           <li
             key={label}
-            className="revista-rule grid grid-cols-[auto_1fr] items-center gap-5 py-6"
+            className="revista-rule grid gap-3 py-6 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-5"
           >
             <span aria-hidden="true" className="revista-numeral font-serif">
               0{index + 1}
             </span>
-            <div className="grid gap-2">
+            <div className="grid min-w-0 gap-2">
               <p className="revista-mono text-primary text-xs uppercase">
                 {label}
               </p>
