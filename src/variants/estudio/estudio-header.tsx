@@ -6,7 +6,7 @@ const NAV_LINKS = [
 ];
 
 export const EstudioHeader = () => (
-  <header className="sticky top-0 z-40 h-[70px] text-forest">
+  <header className="sticky top-0 z-40 h-[70px] text-fg">
     <div className="site-header-pill">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <p className="font-serif text-2xl">IronForge</p>
@@ -16,7 +16,7 @@ export const EstudioHeader = () => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="inline-flex min-h-11 items-center rounded-md px-3 text-(--muted) text-sm transition-colors duration-150 hover:text-forest"
+                  className="inline-flex min-h-11 items-center rounded-md px-3 text-(--muted) text-sm transition-colors duration-150 hover:text-fg"
                 >
                   {link.label}
                 </a>

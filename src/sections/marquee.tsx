@@ -6,11 +6,11 @@ const CLAIMS = [
 ];
 
 const CLAIM_CLASS =
-  "flex shrink-0 items-center gap-6 px-3 before:size-3 before:rotate-45 before:bg-lime";
+  "flex shrink-0 items-center gap-6 px-3 before:size-3 before:rotate-45 before:bg-on-primary";
 
 export const Marquee = () => (
-  <div className="overflow-hidden bg-ink py-12">
-    <div className="marquee -mx-[5%] -rotate-2 bg-forest py-5 text-white">
+  <div className="overflow-hidden bg-base py-12">
+    <div className="marquee -mx-[5%] -rotate-2 bg-primary py-5 text-on-primary">
       <div className="marquee-track flex flex-wrap justify-center gap-y-3 font-display text-h3 uppercase">
         <ul className="flex flex-wrap justify-center">
           {CLAIMS.map((claim) => (

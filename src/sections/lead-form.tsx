@@ -10,14 +10,14 @@ const STUDENT_RANGES = [
   ["250+", "Mais de 250"],
 ] as const;
 
-const LABEL_CLASS = "font-semibold text-ink";
+const LABEL_CLASS = "font-semibold text-on-primary";
 const FIELD_CLASS =
-  "mt-2 block min-h-12 w-full rounded-[10px] border-2 border-ink bg-white px-4 text-base text-ink aria-[invalid=true]:border-[3px] aria-[invalid=true]:border-dashed";
+  "mt-2 block min-h-12 w-full rounded-[10px] border-2 border-on-primary bg-white px-4 text-base text-on-primary aria-[invalid=true]:border-[3px] aria-[invalid=true]:border-dashed";
 const BUTTON_CLASS =
-  "inline-flex min-h-14 w-full items-center justify-center rounded-[14px] bg-ink px-7 text-center font-display text-lime text-xl uppercase tracking-[0.03em] transition-transform duration-150 ease-snap hover:-translate-y-0.5 active:translate-y-px disabled:cursor-wait disabled:opacity-80";
+  "inline-flex min-h-14 w-full items-center justify-center rounded-[14px] bg-on-primary px-7 text-center font-display text-primary text-xl uppercase tracking-[0.03em] transition-transform duration-150 ease-snap hover:-translate-y-0.5 active:translate-y-px disabled:cursor-wait disabled:opacity-80";
 const STEP_CLASS = "grid min-w-0 gap-5";
 const STEP_LEGEND_CLASS =
-  "mb-5 font-semibold text-ink text-sm uppercase tracking-[0.12em]";
+  "mb-5 font-semibold text-on-primary text-sm uppercase tracking-[0.12em]";
 
 const NameField = () => (
   <label className={LABEL_CLASS}>
@@ -89,7 +89,7 @@ const RangeChips = () => (
       {STUDENT_RANGES.map(([value, label]) => (
         <label
           key={value}
-          className="relative flex min-h-12 items-center justify-center rounded-[10px] border-2 border-ink bg-white px-3 font-semibold text-ink has-checked:bg-ink has-checked:text-lime"
+          className="relative flex min-h-12 items-center justify-center rounded-[10px] border-2 border-on-primary bg-white px-3 font-semibold text-on-primary has-checked:bg-on-primary has-checked:text-primary"
         >
           <input
             name="studentRange"
@@ -115,7 +115,7 @@ const Honeypot = () => (
 );
 
 const Consent = () => (
-  <label className="flex min-h-11 items-start gap-3 text-ink">
+  <label className="flex min-h-11 items-start gap-3 text-on-primary">
     <input
       name="consent"
       type="checkbox"
@@ -136,7 +136,7 @@ const Consent = () => (
 );
 
 const SubmitWithTrust = ({ label }: { label: string }) => (
-  <div className="text-center text-ink text-sm">
+  <div className="text-center text-on-primary text-sm">
     <p className="mb-3 font-semibold">
       30 dias grátis, sem cartão. Cancele quando quiser.
     </p>
@@ -150,9 +150,13 @@ const SubmitWithTrust = ({ label }: { label: string }) => (
 
 const FormStatus = () => (
   <>
-    <p data-lead-status aria-live="polite" className="font-semibold text-ink" />
+    <p
+      data-lead-status
+      aria-live="polite"
+      className="font-semibold text-on-primary"
+    />
     <noscript>
-      <p className="text-ink">
+      <p className="text-on-primary">
         Ative o JavaScript do navegador para enviar o formulário.
       </p>
     </noscript>
@@ -195,7 +199,7 @@ const TwoStepFields = () => (
       <button
         type="button"
         data-back
-        className="mx-auto min-h-11 px-3 font-semibold text-ink underline decoration-2 underline-offset-4"
+        className="mx-auto min-h-11 px-3 font-semibold text-on-primary underline decoration-2 underline-offset-4"
       >
         Voltar
       </button>
@@ -218,7 +222,7 @@ export const LeadForm = ({ steps = false }: { steps?: boolean }) => (
       data-lead-success
       hidden
       tabIndex={-1}
-      className="text-center font-display text-h3 text-ink uppercase"
+      className="text-center font-display text-h3 text-on-primary uppercase"
     >
       Pronto! Sua vaga está reservada. Avisamos por e-mail quando abrir.
     </p>

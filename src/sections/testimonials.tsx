@@ -23,22 +23,22 @@ export const Testimonials = () => (
             className={`w-[84vw] shrink-0 snap-center md:w-auto ${index === 1 ? "md:translate-y-8" : ""}`}
           >
             <Reveal delay={index * 0.08} className="h-full">
-              <figure className="flex h-full flex-col gap-6 rounded-[14px] border-2 border-brand-100 bg-white p-6">
-                <span className="w-fit rounded-full bg-forest px-3 py-1 font-semibold text-lime text-sm">
+              <figure className="flex h-full flex-col gap-6 rounded-[2px] border-2 border-line bg-card p-6">
+                <span className="w-fit rounded-[2px] bg-primary px-3 py-1 font-semibold text-on-primary uppercase text-sm">
                   {persona.stat}
                 </span>
-                <blockquote className="font-semibold text-gray-900 text-xl leading-snug">
+                <blockquote className="font-semibold text-fg text-xl leading-snug">
                   <p>“{persona.quote}”</p>
                 </blockquote>
                 <figcaption className="mt-auto flex items-center gap-4">
                   <span
                     aria-hidden="true"
-                    className="grid size-12 shrink-0 place-items-center rounded-full bg-forest font-display text-lg text-white"
+                    className="grid size-12 shrink-0 place-items-center rounded-full bg-primary font-display text-lg text-on-primary"
                   >
                     {persona.initials}
                   </span>
-                  <span className="text-gray-700 text-sm">
-                    <strong className="block text-base text-forest">
+                  <span className="text-subtle text-sm">
+                    <strong className="block text-base text-fg">
                       {persona.name}
                     </strong>
                     {persona.role}, {persona.city} · {persona.students} alunos

@@ -57,9 +57,9 @@ describe("final CTA version B", () => {
 });
 
 describe("final CTA version C", () => {
-  it("leads with the founder offer on the mint band", () => {
+  it("leads with the founder offer on the accent band", () => {
     const { container } = render(<FinalCta variant="c" />);
-    expect(container.querySelector("section")).toHaveClass("bg-mint");
+    expect(container.querySelector("section")).toHaveClass("bg-accent");
     expect(
       screen.getByRole("heading", { level: 3, name: "Preço fundador" }),
     ).toBeInTheDocument();

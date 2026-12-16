@@ -76,39 +76,49 @@ export const BentoPricing = () => (
           />
           <label
             htmlFor={option.id}
-            className="flex min-h-11 cursor-pointer items-center rounded-full px-4 font-semibold text-white transition-colors duration-150 peer-checked:bg-(--bento-mint) peer-checked:text-ink"
+            className="flex min-h-11 cursor-pointer items-center rounded-full px-4 font-semibold text-fg transition-colors duration-150 peer-checked:bg-primary peer-checked:text-on-primary"
           >
             {option.label}
           </label>
         </span>
       ))}
     </fieldset>
-    <ul className="grid gap-5 lg:grid-cols-3">
+    <ul className="grid gap-5">
       {PLANS.map((tier, index) => (
         <li key={tier.name}>
           <Reveal delay={index * 0.08} className="h-full">
             <article
-              className={`flex h-full flex-col gap-4 p-7 ${tier.recommended ? "bento-recommended" : "bento-tile"}`}
+              className={`grid h-full gap-5 p-5 md:grid-cols-[2fr_3fr] md:p-7 ${tier.recommended ? "bento-recommended" : "bento-tile"}`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="bento-display text-2xl">{tier.name}</h3>
-                {tier.recommended ? (
-                  <p className="rounded-full bg-(--bento-mint) px-3 py-1 font-semibold text-ink text-sm">
-                    Recomendado
-                  </p>
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="bento-display text-2xl">{tier.name}</h3>
+                  {tier.recommended ? (
+                    <p className="bento-chip font-semibold text-sm">
+                      Recomendado
+                    </p>
+                  ) : null}
+                </div>
+                <p className="price-monthly">
+                  <Price value={tier.monthly} period="/mês" />
+                </p>
+                <p className="price-annual">
+                  <Price value={tier.annual} period="/ano" />
+                </p>
+                <p className="font-semibold text-fg">{tier.students}</p>
+                {tier.intro ? (
+                  <p className="text-(--muted) text-sm">{tier.intro}</p>
                 ) : null}
+                <div className="mt-auto pt-2">
+                  <a
+                    href="#acesso-antecipado"
+                    className={`${tier.recommended ? "bento-cta" : "bento-ghost"} min-h-12 w-full px-6`}
+                  >
+                    Quero meu acesso antecipado
+                  </a>
+                </div>
               </div>
-              <p className="price-monthly">
-                <Price value={tier.monthly} period="/mês" />
-              </p>
-              <p className="price-annual">
-                <Price value={tier.annual} period="/ano" />
-              </p>
-              <p className="font-semibold text-white">{tier.students}</p>
-              {tier.intro ? (
-                <p className="text-(--muted) text-sm">{tier.intro}</p>
-              ) : null}
-              <ul className="grid gap-2 text-(--muted) text-sm">
+              <ul className="bento-glass grid content-start gap-2 p-5 text-(--muted) text-sm">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex gap-2">
                     <BentoCheck />
@@ -122,14 +132,6 @@ export const BentoPricing = () => (
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto pt-2">
-                <a
-                  href="#acesso-antecipado"
-                  className={`${tier.recommended ? "bento-cta" : "bento-ghost"} min-h-12 w-full px-6`}
-                >
-                  Quero meu acesso antecipado
-                </a>
-              </div>
             </article>
           </Reveal>
         </li>
@@ -144,7 +146,7 @@ export const BentoPricing = () => (
       </h3>
       <p className="text-(--muted)">
         a partir de{" "}
-        <span className="bento-display text-4xl text-(--bento-mint)">
+        <span className="bento-display text-4xl text-primary">
           {NETWORK_PLAN.monthly}
         </span>{" "}
         por personal/mês
@@ -196,7 +198,7 @@ export const BentoPricing = () => (
               <th
                 key={column}
                 scope="col"
-                className={`p-4 font-semibold ${column === "Pro" ? "text-(--bento-mint)" : "text-(--muted)"}`}
+                className={`p-4 font-semibold ${column === "Pro" ? "text-primary" : "text-(--muted)"}`}
               >
                 {column}
               </th>
@@ -205,8 +207,8 @@ export const BentoPricing = () => (
         </thead>
         <tbody>
           {planGroups().map(({ features, values }) => (
-            <tr key={features[0]} className="border-(--bento-line) border-t">
-              <th scope="row" className="p-4 font-semibold text-white">
+            <tr key={features[0]} className="border-line border-t">
+              <th scope="row" className="p-4 font-semibold text-fg">
                 {features.join(" · ")}
               </th>
               {values.map((value, index) => (

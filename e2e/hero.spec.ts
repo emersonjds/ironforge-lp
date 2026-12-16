@@ -187,6 +187,7 @@ for (const route of ["/", "/versao-b/", "/versao-c/"]) {
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
+      test.skip(route === "/versao-c/", "version C starts as a pill");
       await page.goto(route);
       const pill = page.locator("header .site-header-pill");
       const measure = () =>
@@ -208,6 +209,24 @@ for (const route of ["/", "/versao-b/", "/versao-c/"]) {
       expect((await measure()).width).toBeLessThanOrEqual(960);
     });
 
+    test("shows the header as a centered pill from the start on version C", async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
+      test.skip(route !== "/versao-c/", "only version C starts as a pill");
+      await page.goto(route);
+      const pill = await page
+        .locator("header .site-header-pill")
+        .evaluate((element) => ({
+          width: element.getBoundingClientRect().width,
+          radius: Number.parseFloat(
+            getComputedStyle(element).borderTopLeftRadius,
+          ),
+        }));
+      expect(pill.radius).toBeGreaterThanOrEqual(100);
+      expect(pill.width).toBeLessThanOrEqual(960);
+    });
+
     test("keeps the hero free of WCAG 2.2 AA violations", async ({ page }) => {
       await page.goto(route);
       const results = await new AxeBuilder({ page })
@@ -221,7 +240,7 @@ for (const route of ["/", "/versao-b/", "/versao-c/"]) {
   });
 }
 
-test("loads the Fraunces display font only on version B", async ({
+test("loads DM Sans and the italic Fraunces only on version B", async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
@@ -242,7 +261,40 @@ test("loads the Fraunces display font only on version B", async ({
   };
   const home = await fontsOf("/");
   const versionB = await fontsOf("/versao-b/");
-  const isFraunces = (url: string) => url.includes("fraunces");
-  expect([...home].filter(isFraunces)).toEqual([]);
-  expect([...versionB].filter(isFraunces)).toHaveLength(2);
+  const isEstudioFont = (url: string) => /fraunces|dm_sans/.test(url);
+  expect([...home].filter(isEstudioFont)).toEqual([]);
+  const estudioFonts = [...versionB].filter(isEstudioFont);
+  expect(estudioFonts.filter((url) => url.includes("fraunces"))).toEqual([
+    expect.stringContaining("italic"),
+  ]);
+  expect(estudioFonts.filter((url) => url.includes("dm_sans"))).toHaveLength(1);
+});
+
+test("loads Space Grotesk and Manrope only on version C", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
+  const fontsOf = async (route: string) => {
+    const fonts: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "font") fonts.push(request.url());
+    });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const preloads = await page
+      .locator("link[rel=preload][as=font]")
+      .evaluateAll((links) =>
+        links.map((link) => (link as HTMLLinkElement).href),
+      );
+    page.removeAllListeners("request");
+    return [...new Set([...fonts, ...preloads])];
+  };
+  const isBentoFont = (url: string) => /space_grotesk|manrope/.test(url);
+  expect((await fontsOf("/")).filter(isBentoFont)).toEqual([]);
+  expect((await fontsOf("/versao-b/")).filter(isBentoFont)).toEqual([]);
+  const bentoFonts = (await fontsOf("/versao-c/")).filter(isBentoFont);
+  expect(
+    bentoFonts.filter((url) => url.includes("space_grotesk")),
+  ).toHaveLength(1);
+  expect(bentoFonts.filter((url) => url.includes("manrope"))).toHaveLength(1);
 });

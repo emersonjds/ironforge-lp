@@ -1,0 +1,89 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+const SPEC = readFileSync("docs/specs/IRON-201-distinct-versions.md", "utf8");
+const CSS = readFileSync("src/app/globals.css", "utf8");
+const VERSIONS = ["placar", "estudio", "bento"] as const;
+
+const channel = (value: number) => {
+  const scaled = value / 255;
+  return scaled <= 0.04045 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
+};
+
+const luminance = (hex: string) => {
+  const [red, green, blue] = [1, 3, 5].map((index) =>
+    channel(Number.parseInt(hex.slice(index, index + 2), 16)),
+  );
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+
+const ratio = (foreground: string, background: string) => {
+  const [light, dark] = [luminance(foreground), luminance(background)].sort(
+    (first, second) => second - first,
+  );
+  return (light + 0.05) / (dark + 0.05);
+};
+
+const specTokens = (version: number) =>
+  Object.fromEntries(
+    SPEC.split("\n")
+      .filter((line) => line.startsWith("| `--"))
+      .map((line) => {
+        const cells = line.split("|").slice(1, -1);
+        const name = cells[0].match(/--[a-z0-9-]+/)?.[0] ?? "";
+        const hex = cells[version + 1].match(/#[0-9a-f]{6}/)?.[0] ?? "";
+        return [name, hex];
+      }),
+  );
+
+const TEXT_PAIRS = [
+  ["--text", "--bg"],
+  ["--text", "--surface"],
+  ["--muted", "--bg"],
+  ["--muted", "--surface"],
+  ["--primary", "--bg"],
+  ["--primary", "--surface"],
+  ["--on-primary", "--primary"],
+  ["--mock-text", "--mock-card"],
+  ["--mock-text", "--mock-bg"],
+  ["--mock-muted", "--mock-card"],
+  ["--mock-muted", "--mock-surface"],
+  ["--mock-on-primary", "--mock-primary"],
+  ["--mock-on-chrome", "--mock-chrome"],
+] as const;
+
+describe("palette contrast (WCAG 2.x)", () => {
+  it.each(VERSIONS.map((name, index) => ({ name, index })))(
+    "$name text pairs clear 4.5:1 and the ring clears 3:1",
+    ({ index }) => {
+      const tokens = specTokens(index);
+      const pairs = [
+        ...TEXT_PAIRS,
+        index === 0 ? ["--accent", "--bg"] : ["--text", "--accent"],
+      ];
+
+      for (const [foreground, background] of pairs) {
+        expect(
+          ratio(tokens[foreground], tokens[background]),
+          `${foreground} on ${background}`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(ratio(tokens["--ring"], tokens["--bg"])).toBeGreaterThanOrEqual(3);
+    },
+  );
+
+  it.each(VERSIONS.map((name, index) => ({ name, index })))(
+    "ships the $name spec tokens in globals.css",
+    ({ name, index }) => {
+      const tokens = specTokens(index);
+      const block =
+        CSS.match(
+          new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`),
+        )?.[1] ?? "";
+
+      for (const [token, hex] of Object.entries(tokens)) {
+        expect(block, token).toContain(`${token}: ${hex};`);
+      }
+    },
+  );
+});

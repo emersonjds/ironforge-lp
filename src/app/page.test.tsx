@@ -8,6 +8,12 @@ vi.mock("next/font/local", () => ({
 }));
 
 describe("landing page", () => {
+  it("roots version A in the placar theme", () => {
+    const { container } = render(<Home />);
+
+    expect(container.firstElementChild).toHaveAttribute("data-theme", "placar");
+  });
+
   it("has exactly one h1 inside the main landmark", () => {
     render(<Home />);
 
