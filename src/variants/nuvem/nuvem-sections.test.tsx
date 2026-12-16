@@ -100,7 +100,7 @@ describe("NuvemPage closing sections", () => {
     ).toBeInTheDocument();
   });
 
-  it("closes with a light footer and a forest sticky call to action", () => {
+  it("closes with a light footer and a teal sticky trainer call to action", () => {
     const footer = screen.getByRole("contentinfo");
     expect(
       within(footer).getByRole("link", { name: "Política de Privacidade" }),
@@ -108,7 +108,7 @@ describe("NuvemPage closing sections", () => {
     expect(footer).toHaveTextContent("IronForge");
     const sticky = document.querySelector(".sticky-cta") as HTMLElement;
     expect(
-      within(sticky).getByRole("link", { name: "Garantir acesso antecipado" }),
+      within(sticky).getByRole("link", { name: "Quero meu acesso antecipado" }),
     ).toHaveClass("nuvem-cta");
   });
 });

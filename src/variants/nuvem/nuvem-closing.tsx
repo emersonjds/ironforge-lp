@@ -1,4 +1,5 @@
 import { SectionWrapper } from "@/components/section-wrapper";
+import { COACH_CTA } from "@/content/cta";
 import { FAQ } from "@/content/faq";
 import { PROOF_CHIPS } from "@/sections/final-cta";
 import { LeadForm } from "@/sections/lead-form";
@@ -96,9 +97,9 @@ export const NuvemFooter = () => (
 );
 
 export const NuvemStickyCta = () => (
-  <div className="sticky-cta sticky bottom-0 z-40 flex flex-col border-line border-t bg-white/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+  <div className="sticky-cta sticky bottom-0 z-40 flex flex-col border-line border-t bg-base/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
     <a href="#acesso-antecipado" className="nuvem-cta min-h-12 px-6">
-      Garantir acesso antecipado
+      {COACH_CTA}
     </a>
   </div>
 );
