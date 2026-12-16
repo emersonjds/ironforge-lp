@@ -24,17 +24,17 @@ export const PhoneFan = ({
   right?: Screen;
 }) => (
   <div className="relative mx-auto flex w-full justify-center lg:w-[640px]">
+    <div data-fan="centre" className="relative z-[3]">
+      <Phone label={centre.label} className="w-[216px] lg:w-[300px]">
+        {centre.screen}
+      </Phone>
+    </div>
     <div
       data-fan="left"
       className={`${SIDE} [transform:translateX(-50%)_translateX(-56%)_rotate(-9deg)_scale(.86)]`}
     >
       <Phone label={left.label} className="w-full">
         {left.screen}
-      </Phone>
-    </div>
-    <div data-fan="centre" className="relative z-[3]">
-      <Phone label={centre.label} className="w-[216px] lg:w-[300px]">
-        {centre.screen}
       </Phone>
     </div>
     <div

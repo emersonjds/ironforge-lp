@@ -2240,11 +2240,20 @@
     }
 
     & .placar-hero {
-      padding-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-top: 24px;
+    }
+
+    & .placar-fan-band {
+      background: none;
     }
 
     & .hero-crop {
-      height: 420px;
+      height: auto;
     }
 
     & .placar-board-phone {

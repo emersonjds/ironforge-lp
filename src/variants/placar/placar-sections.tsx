@@ -90,7 +90,7 @@ export const PlacarHero = () => (
     aria-labelledby="hero-titulo"
     className="placar-hero overflow-x-clip"
   >
-    <div className="placar-container flex flex-col items-start lg:items-center lg:text-center">
+    <div className="placar-container flex flex-col items-start">
       <p className="rounded-full bg-primary px-3 py-1 font-bold text-[13px] text-on-primary">
         30 dias grátis · sem cartão
       </p>
@@ -106,12 +106,14 @@ export const PlacarHero = () => (
       </p>
       <div className="mt-4 flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-start lg:mt-6">
         <PrimaryCta slot="hero" />
-        <PillLink href="#como-funciona" variant="secondary">
-          Ver como funciona
-        </PillLink>
+        <div className="hidden md:block">
+          <PillLink href="#como-funciona" variant="secondary">
+            Ver como funciona
+          </PillLink>
+        </div>
       </div>
     </div>
-    <div className="placar-fan-band mt-6 lg:mt-10">
+    <div className="placar-fan-band mt-4 lg:mt-0">
       <div className="hero-crop">
         <div className="hero-phone relative">
           <PhoneFan />
