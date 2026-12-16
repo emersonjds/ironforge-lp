@@ -96,6 +96,7 @@ const IRON_202 = readFileSync("docs/specs/IRON-202-six-templates.md", "utf8");
 describe.each([
   { name: "modelo-1", column: 1, accentPair: ["--accent", "--bg"] },
   { name: "modelo-2", column: 2, accentPair: ["--text", "--accent"] },
+  { name: "modelo-4", column: 4, accentPair: ["--text", "--accent"] },
 ] as const)("$name contrast (IRON-202)", ({ name, column, accentPair }) => {
   const tokens = Object.fromEntries(
     IRON_202.split("\n")

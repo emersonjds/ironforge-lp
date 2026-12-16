@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import Model1, { metadata as model1Metadata } from "./modelo-1/page";
 import Model2, { metadata as model2Metadata } from "./modelo-2/page";
 import Model3, { metadata as model3Metadata } from "./modelo-3/page";
+import Model4, { metadata as model4Metadata } from "./modelo-4/page";
 import Model6, { metadata as model6Metadata } from "./modelo-6/page";
 import Home from "./page";
 import sitemap from "./sitemap";
@@ -15,6 +16,7 @@ describe("final CTA variant pages", () => {
   it.each([
     ["modelo-2", model2Metadata],
     ["modelo-1", model1Metadata],
+    ["modelo-4", model4Metadata],
     ["modelo-3", model3Metadata],
     ["modelo-6", model6Metadata],
   ])(
@@ -45,6 +47,7 @@ describe("final CTA variant pages", () => {
     ["/", Home],
     ["modelo-2", Model2],
     ["modelo-1", Model1],
+    ["modelo-4", Model4],
     ["modelo-3", Model3],
     ["modelo-6", Model6],
   ])("sells %s to trainers only with one lead form", (_name, Page) => {
@@ -102,6 +105,14 @@ describe("final CTA variant pages", () => {
     expect(container.firstElementChild).toHaveAttribute(
       "data-theme",
       "modelo-1",
+    );
+  });
+
+  it("renders modelo-4 in the cobalt vitrine theme", () => {
+    const { container } = render(<Model4 />);
+    expect(container.firstElementChild).toHaveAttribute(
+      "data-theme",
+      "modelo-4",
     );
   });
 

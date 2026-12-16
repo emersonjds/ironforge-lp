@@ -183,7 +183,13 @@ test("submits version C", async ({ page }) => {
   ).toBeFocused();
 });
 
-for (const route of ["/", "/modelo-2/", "/modelo-6/", "/modelo-1/"]) {
+for (const route of [
+  "/",
+  "/modelo-2/",
+  "/modelo-6/",
+  "/modelo-1/",
+  "/modelo-4/",
+]) {
   test(`has no axe violation and no console error on ${route}`, async ({
     page,
   }) => {

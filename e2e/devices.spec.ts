@@ -38,6 +38,7 @@ const DEVICES = [
 const HOME_ROUTES = [
   "/",
   "/modelo-2/",
+  "/modelo-4/",
   "/modelo-6/",
   "/modelo-3/",
   "/modelo-1/",
