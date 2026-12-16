@@ -27,7 +27,14 @@ test("display headings leave room for accented capitals", async ({ page }) => {
   expect(tightHeadings).toEqual([]);
 });
 
-for (const route of ["/", "/versao-b/", "/versao-c/"])
+for (const route of [
+  "/",
+  "/modelo-2/",
+  "/modelo-6/",
+  "/modelo-1/",
+  "/modelo-4/",
+  "/modelo-5/",
+])
   for (const width of WIDTHS) {
     test(`lays out every section of ${route} without overlap or overflow at ${width}px`, async ({
       page,
@@ -45,3 +52,19 @@ for (const route of ["/", "/versao-b/", "/versao-c/"])
       ).toBeLessThanOrEqual(0);
     });
   }
+
+test("keeps the modelo-5 sticky track inside the page at 280px", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile-375", "sets its own width");
+  await page.setViewportSize({ width: 280, height: 800 });
+  await page.goto("/modelo-5/");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator("#como-funciona .revista-track li")).toHaveCount(3);
+  await page.locator("#como-funciona").scrollIntoViewIfNeeded();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBeLessThanOrEqual(0);
+});

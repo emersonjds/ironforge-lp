@@ -22,14 +22,20 @@ const mockApi = async (page: Page, status: number, body: unknown = {}) => {
 };
 
 const fillForm = async (page: Page) => {
-  await page.getByLabel("Nome").fill("Ana Souza");
-  await page.getByLabel("E-mail").fill("ana@example.com");
-  await page.getByLabel("Quantos alunos você atende?").selectOption("16-40");
-  await page.getByRole("checkbox").check();
+  const coachForm = page.locator("#acesso-antecipado");
+  await coachForm.getByLabel("Nome").fill("Ana Souza");
+  await coachForm.getByLabel("E-mail").fill("ana@example.com");
+  await coachForm
+    .getByLabel("Quantos alunos você atende?")
+    .selectOption("16-40");
+  await coachForm.getByRole("checkbox").check();
 };
 
 const submit = (page: Page) =>
-  page.getByRole("button", { name: "Quero meu acesso antecipado" }).click();
+  page
+    .locator("#acesso-antecipado")
+    .getByRole("button", { name: "Quero meu acesso antecipado" })
+    .click();
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -124,11 +130,11 @@ test("has no axe violation and no console error with the form", async ({
   expect(problems).toEqual([]);
 });
 
-test("walks version B with the keyboard and blocks step 1 until it is valid", async ({
+test("walks modelo-2 with the keyboard and blocks step 1 until it is valid", async ({
   page,
 }) => {
   await mockApi(page, 202, { status: "received" });
-  await page.goto("/versao-b/");
+  await page.goto("/modelo-2/");
   const stepTwo = page.getByText("Passo 2 de 2");
   const next = page.getByRole("button", { name: "Continuar" });
 
@@ -168,14 +174,23 @@ test("walks version B with the keyboard and blocks step 1 until it is valid", as
 
 test("submits version C", async ({ page }) => {
   await mockApi(page, 202, { status: "received" });
-  await page.goto("/versao-c/");
+  await page.goto("/modelo-6/");
   await fillForm(page);
   await submit(page);
 
-  await expect(page.getByText(/Pronto!/)).toBeFocused();
+  await expect(
+    page.locator("#acesso-antecipado").getByText(/Pronto!/),
+  ).toBeFocused();
 });
 
-for (const route of ["/", "/versao-b/", "/versao-c/"]) {
+for (const route of [
+  "/",
+  "/modelo-2/",
+  "/modelo-6/",
+  "/modelo-1/",
+  "/modelo-4/",
+  "/modelo-5/",
+]) {
   test(`has no axe violation and no console error on ${route}`, async ({
     page,
   }) => {

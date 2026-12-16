@@ -1,14 +1,42 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const path of ["/", "/versao-b/", "/versao-c/", "/llms-full.txt"]) {
+for (const path of [
+  "/",
+  "/modelo-2/",
+  "/modelo-4/",
+  "/modelo-5/",
+  "/modelo-6/",
+  "/modelo-3/",
+  "/modelo-1/",
+  "/llms-full.txt",
+]) {
   test(`carries no per-student price on ${path}`, async ({ request }) => {
     const body = await (await request.get(path)).text();
     expect(body).not.toMatch(/12,90|19,90|69,90/);
   });
 }
 
-for (const path of ["/", "/privacidade/", "/termos/"]) {
+for (const path of [
+  "/",
+  "/modelo-2/",
+  "/modelo-4/",
+  "/modelo-5/",
+  "/modelo-6/",
+  "/modelo-3/",
+  "/modelo-1/",
+]) {
+  test(`offers no student path on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator("#lista-aluno")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Sou aluno/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Sou aluno/ })).toHaveCount(
+      0,
+    );
+  });
+}
+
+for (const path of ["/", "/modelo-3/", "/privacidade/", "/termos/"]) {
   test(`has no WCAG 2.2 AA violation on ${path}`, async ({ page }) => {
     await page.goto(path);
     const results = await new AxeBuilder({ page })

@@ -39,7 +39,7 @@ const manrope = localFont({
 
 export const BentoPage = () => (
   <div
-    data-theme="bento"
+    data-theme="modelo-6"
     className={`${spaceGrotesk.variable} ${manrope.variable} bg-base text-fg`}
   >
     <BentoHeader />

@@ -35,7 +35,15 @@ const DEVICES = [
   { name: "iPad mini", ...preset("iPad Mini"), width: 768, height: 1024 },
 ];
 
-const HOME_ROUTES = ["/", "/versao-b/", "/versao-c/"];
+const HOME_ROUTES = [
+  "/",
+  "/modelo-2/",
+  "/modelo-4/",
+  "/modelo-5/",
+  "/modelo-6/",
+  "/modelo-3/",
+  "/modelo-1/",
+];
 const ROUTES = [...HOME_ROUTES, "/privacidade/", "/termos/"];
 const ENDPOINT = "https://api-production-2a7c791b.up.railway.app/leads";
 const SUCCESS =
@@ -186,10 +194,9 @@ for (const { name, width, height, ...options } of DEVICES) {
         await expect.poll(() => stickyBarCovers(page), at).toBe(false);
         await form
           .getByRole("button", {
-            name:
-              route === "/versao-b/"
-                ? "Continuar"
-                : "Quero meu acesso antecipado",
+            name: ["/modelo-2/", "/modelo-4/", "/modelo-5/"].includes(route)
+              ? "Continuar"
+              : "Quero meu acesso antecipado",
           })
           .focus();
         await expect.poll(() => stickyBarCovers(page), at).toBe(false);
@@ -209,24 +216,24 @@ for (const { name, width, height, ...options } of DEVICES) {
         );
         await mockApi(page);
         await page.goto(route);
-        if (route === "/versao-b/") {
-          await page.getByRole("radio", { name: "16 a 40" }).tap();
-          await page.getByLabel("E-mail").fill("ana@example.com");
-          await page.getByRole("button", { name: "Continuar" }).tap();
+        const coach = page.locator("#acesso-antecipado");
+        if (["/modelo-2/", "/modelo-4/", "/modelo-5/"].includes(route)) {
+          await coach.getByRole("radio", { name: "16 a 40" }).tap();
+          await coach.getByLabel("E-mail").fill("ana@example.com");
+          await coach.getByRole("button", { name: "Continuar" }).tap();
         } else {
-          await page.getByLabel("E-mail").fill("ana@example.com");
-          await page
+          await coach.getByLabel("E-mail").fill("ana@example.com");
+          await coach
             .getByLabel("Quantos alunos você atende?")
             .selectOption("16-40");
         }
-        await page.getByLabel("Nome").fill("Ana Souza");
-        await page.getByRole("checkbox").tap();
-        await page
+        await coach.getByLabel("Nome").fill("Ana Souza");
+        await coach.getByRole("checkbox").tap();
+        await coach
           .getByRole("button", {
-            name:
-              route === "/versao-b/"
-                ? "Garantir minha vaga"
-                : "Quero meu acesso antecipado",
+            name: ["/modelo-2/", "/modelo-4/", "/modelo-5/"].includes(route)
+              ? "Garantir minha vaga"
+              : "Quero meu acesso antecipado",
           })
           .tap();
 

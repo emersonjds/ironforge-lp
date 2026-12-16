@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 
 const SPEC = readFileSync("docs/specs/IRON-201-distinct-versions.md", "utf8");
 const CSS = readFileSync("src/app/globals.css", "utf8");
-const VERSIONS = ["placar", "estudio", "bento"] as const;
+const VERSIONS = [
+  { name: "placar", index: 0 },
+  { name: "modelo-6", index: 2 },
+] as const;
 
 const channel = (value: number) => {
   const scaled = value / 255;
@@ -53,7 +56,7 @@ const TEXT_PAIRS = [
 ] as const;
 
 describe("palette contrast (WCAG 2.x)", () => {
-  it.each(VERSIONS.map((name, index) => ({ name, index })))(
+  it.each(VERSIONS)(
     "$name text pairs clear 4.5:1 and the ring clears 3:1",
     ({ index }) => {
       const tokens = specTokens(index);
@@ -72,7 +75,7 @@ describe("palette contrast (WCAG 2.x)", () => {
     },
   );
 
-  it.each(VERSIONS.map((name, index) => ({ name, index })))(
+  it.each(VERSIONS)(
     "ships the $name spec tokens in globals.css",
     ({ name, index }) => {
       const tokens = specTokens(index);
@@ -86,4 +89,44 @@ describe("palette contrast (WCAG 2.x)", () => {
       }
     },
   );
+});
+
+const IRON_202 = readFileSync("docs/specs/IRON-202-six-templates.md", "utf8");
+
+describe.each([
+  { name: "modelo-1", column: 1, accentPair: ["--accent", "--bg"] },
+  { name: "modelo-2", column: 2, accentPair: ["--text", "--accent"] },
+  { name: "modelo-4", column: 4, accentPair: ["--text", "--accent"] },
+  { name: "modelo-5", column: 5, accentPair: ["--accent", "--bg"] },
+] as const)("$name contrast (IRON-202)", ({ name, column, accentPair }) => {
+  const tokens = Object.fromEntries(
+    IRON_202.split("\n")
+      .filter((line) => line.startsWith("| `--"))
+      .map((line) => {
+        const cells = line.split("|").slice(1, -1);
+        return [
+          cells[0].match(/--[a-z0-9-]+/)?.[0] ?? "",
+          cells[column].match(/#[0-9a-f]{6}/i)?.[0].toLowerCase() ?? "",
+        ];
+      }),
+  );
+
+  it("clears 4.5:1 on every text pair and 3:1 on the ring", () => {
+    for (const [foreground, background] of [...TEXT_PAIRS, accentPair]) {
+      expect(
+        ratio(tokens[foreground], tokens[background]),
+        `${foreground} on ${background}`,
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(ratio(tokens["--ring"], tokens["--bg"])).toBeGreaterThanOrEqual(3);
+  });
+
+  it("ships the spec tokens in its theme scope", () => {
+    const block =
+      CSS.match(new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`))?.[1] ??
+      "";
+    for (const [token, hex] of Object.entries(tokens)) {
+      expect(block, token).toContain(`${token}: ${hex};`);
+    }
+  });
 });
