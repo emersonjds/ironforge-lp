@@ -1108,8 +1108,15 @@
   }
 
   & .bento-pill {
+    min-width: 0;
     padding-inline: 1.75rem;
     font-size: 1.125rem;
+  }
+
+  & .bento-pill-compact {
+    gap: 0.5rem;
+    padding-inline: 0.875rem;
+    font-size: 1rem;
   }
 
   & .bento-pill-coach {

@@ -17,7 +17,7 @@ export const BentoPills = ({ compact = false }: { compact?: boolean }) => (
     <div className="grid gap-2">
       <a
         href={COACH_HREF}
-        className={`bento-pill bento-pill-coach ${compact ? "min-h-12" : "min-h-14"}`}
+        className={`bento-pill bento-pill-coach ${compact ? "bento-pill-compact min-h-12" : "min-h-14"}`}
       >
         {COACH_CTA}
         <ArrowRightFill />
@@ -31,7 +31,7 @@ export const BentoPills = ({ compact = false }: { compact?: boolean }) => (
     <div className="grid gap-2">
       <a
         href={STUDENT_HREF}
-        className={`bento-pill bento-pill-student ${compact ? "min-h-12" : "min-h-14"}`}
+        className={`bento-pill bento-pill-student ${compact ? "bento-pill-compact min-h-12" : "min-h-14"}`}
       >
         <DeviceMobileFill />
         {STUDENT_CTA}
