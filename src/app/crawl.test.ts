@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { metadata as model3Metadata } from "./modelo-3/page";
 import robots from "./robots";
 import sitemap from "./sitemap";
 
@@ -33,5 +34,13 @@ describe("sitemap", () => {
       `${SITE}/termos/`,
     ]);
     for (const entry of entries) expect(entry.lastModified).toBeTruthy();
+  });
+});
+
+describe("template routes", () => {
+  it("keeps /modelo-3/ noindex with the canonical on / and out of the sitemap", () => {
+    expect(model3Metadata.robots).toEqual({ index: false, follow: false });
+    expect(model3Metadata.alternates).toEqual({ canonical: "/" });
+    expect(sitemap().some((entry) => entry.url.includes("modelo"))).toBe(false);
   });
 });

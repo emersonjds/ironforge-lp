@@ -1,7 +1,8 @@
-import { CtaLink } from "@/components/cta-link";
+import { CtaLink, DualCta } from "@/components/cta-link";
 import { IphoneFrame } from "@/components/iphone-frame";
 import { AppHomeMockup } from "@/components/mockups/app-mockups";
 import { SectionWrapper } from "@/components/section-wrapper";
+import { CTA_HELPER } from "@/content/cta";
 
 const CHIPS = [
   "Treino parcial conta",
@@ -9,7 +10,7 @@ const CHIPS = [
   "30 dias grátis",
 ];
 
-export const Hero = () => (
+export const Hero = ({ dual = false }: { dual?: boolean }) => (
   <SectionWrapper
     theme="dark"
     aria-labelledby="hero-titulo"
@@ -32,18 +33,27 @@ export const Hero = () => (
           alunos em um só lugar. Você escala sem escalar a rotina
           administrativa.
         </p>
-        <div className="order-2 mt-5 flex flex-col lg:order-none gap-3 sm:flex-row sm:gap-4 lg:mt-8 sm:items-center">
-          <CtaLink href="#acesso-antecipado">
-            Quero meu acesso antecipado
-          </CtaLink>
-          <CtaLink
-            href="#como-funciona"
-            variant="secondary"
-            className="text-fg decoration-primary"
-          >
-            Ver como funciona
-          </CtaLink>
-        </div>
+        {dual ? (
+          <div className="order-2 mt-5 lg:order-none lg:mt-8">
+            <div className="grid max-w-[560px] gap-4 sm:grid-cols-2">
+              <DualCta />
+            </div>
+            <p className="mt-4 font-semibold text-fg">{CTA_HELPER}</p>
+          </div>
+        ) : (
+          <div className="order-2 mt-5 flex flex-col lg:order-none gap-3 sm:flex-row sm:gap-4 lg:mt-8 sm:items-center">
+            <CtaLink href="#acesso-antecipado">
+              Quero meu acesso antecipado
+            </CtaLink>
+            <CtaLink
+              href="#como-funciona"
+              variant="secondary"
+              className="text-fg decoration-primary"
+            >
+              Ver como funciona
+            </CtaLink>
+          </div>
+        )}
         <p className="order-last mt-6 border-primary border-y-2 py-3 font-display text-fg text-lg uppercase tracking-[0.04em]">
           30 dias grátis, sem cartão. Preço fundador travado para os 100
           primeiros.

@@ -12,13 +12,20 @@ import { Problem } from "@/sections/problem";
 import { SiteFooter } from "@/sections/site-footer";
 import { SiteHeader } from "@/sections/site-header";
 import { StickyCta } from "@/sections/sticky-cta";
+import { StudentWaitlist } from "@/sections/student-waitlist";
 import { Testimonials } from "@/sections/testimonials";
 
-export const HomePage = ({ ctaVariant = "a" }: { ctaVariant?: CtaVariant }) => (
+export const HomePage = ({
+  ctaVariant = "a",
+  dual = false,
+}: {
+  ctaVariant?: CtaVariant;
+  dual?: boolean;
+}) => (
   <div data-theme="placar">
     <SiteHeader />
     <main id="conteudo">
-      <Hero />
+      <Hero dual={dual} />
       <Marquee />
       <Problem />
       <HowItWorks />
@@ -28,8 +35,9 @@ export const HomePage = ({ ctaVariant = "a" }: { ctaVariant?: CtaVariant }) => (
       <Testimonials />
       <Pricing />
       <Faq />
-      <FinalCta variant={ctaVariant} />
-      <StickyCta />
+      {dual ? <StudentWaitlist /> : null}
+      <FinalCta variant={ctaVariant} audience={dual ? "coach" : undefined} />
+      <StickyCta dual={dual} />
     </main>
     <script
       type="application/ld+json"

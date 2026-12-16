@@ -703,7 +703,7 @@
     scroll-padding-bottom: 88px;
   }
 
-  body:has(#acesso-antecipado :focus) .sticky-cta {
+  body:has(:is(#acesso-antecipado, #lista-aluno) :focus) .sticky-cta {
     visibility: hidden;
   }
 
