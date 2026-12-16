@@ -193,10 +193,9 @@ for (const { name, width, height, ...options } of DEVICES) {
         await expect.poll(() => stickyBarCovers(page), at).toBe(false);
         await form
           .getByRole("button", {
-            name:
-              route === "/modelo-2/"
-                ? "Continuar"
-                : "Quero meu acesso antecipado",
+            name: ["/modelo-2/", "/modelo-4/"].includes(route)
+              ? "Continuar"
+              : "Quero meu acesso antecipado",
           })
           .focus();
         await expect.poll(() => stickyBarCovers(page), at).toBe(false);
@@ -217,7 +216,7 @@ for (const { name, width, height, ...options } of DEVICES) {
         await mockApi(page);
         await page.goto(route);
         const coach = page.locator("#acesso-antecipado");
-        if (route === "/modelo-2/") {
+        if (["/modelo-2/", "/modelo-4/"].includes(route)) {
           await coach.getByRole("radio", { name: "16 a 40" }).tap();
           await coach.getByLabel("E-mail").fill("ana@example.com");
           await coach.getByRole("button", { name: "Continuar" }).tap();
@@ -231,10 +230,9 @@ for (const { name, width, height, ...options } of DEVICES) {
         await coach.getByRole("checkbox").tap();
         await coach
           .getByRole("button", {
-            name:
-              route === "/modelo-2/"
-                ? "Garantir minha vaga"
-                : "Quero meu acesso antecipado",
+            name: ["/modelo-2/", "/modelo-4/"].includes(route)
+              ? "Garantir minha vaga"
+              : "Quero meu acesso antecipado",
           })
           .tap();
 

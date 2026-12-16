@@ -70,7 +70,12 @@ export const VitrineDifferentiators = () => (
     >
       Leve de usar. <em>Completo onde importa.</em>
     </VitrineHeading>
-    <ul className="vitrine-snap -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 py-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0">
+    <ul
+      aria-label="Diferenciais"
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be reachable by keyboard
+      tabIndex={0}
+      className="vitrine-snap -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 py-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0"
+    >
       {CARDS.map((card, index) => (
         <li key={card.title}>
           <Reveal>
@@ -178,7 +183,12 @@ export const VitrineTestimonials = () => (
     >
       Quem treina e ensina <em>com o IronForge</em>
     </VitrineHeading>
-    <ul className="vitrine-snap vitrine-stories -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 py-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+    <ul
+      aria-label="Depoimentos"
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be reachable by keyboard
+      tabIndex={0}
+      className="vitrine-snap vitrine-stories -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 py-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0"
+    >
       {TESTIMONIALS.map((persona, index) => (
         <li key={persona.name}>
           <Reveal delay={index * 0.08} className="h-full">
