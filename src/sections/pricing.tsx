@@ -16,7 +16,7 @@ const BILLING = [
 ];
 
 const Check = () => (
-  <span aria-hidden="true" className="text-lime">
+  <span aria-hidden="true" className="text-primary">
     ✓
   </span>
 );
@@ -50,7 +50,7 @@ const ComparisonCell = ({ value }: { value: string }) => {
 export const Pricing = () => (
   <SectionWrapper
     id="precos"
-    theme="forest"
+    theme="dark"
     aria-labelledby="precos-titulo"
     className="pricing"
   >
@@ -59,7 +59,7 @@ export const Pricing = () => (
       title="Planos para o seu dia a dia. Mais recursos quando você crescer."
       lead="Alunos ilimitados nos planos pagos. O aluno nunca paga."
     />
-    <fieldset className="billing mb-10 flex w-fit gap-1 rounded-[14px] bg-ink p-1">
+    <fieldset className="billing mb-10 flex w-fit gap-1 rounded-[2px] bg-surface p-1">
       <legend className="sr-only">Forma de cobrança</legend>
       {BILLING.map((option, index) => (
         <span key={option.id}>
@@ -72,7 +72,7 @@ export const Pricing = () => (
           />
           <label
             htmlFor={option.id}
-            className="flex min-h-11 cursor-pointer items-center rounded-[10px] px-4 font-semibold text-white peer-checked:bg-lime peer-checked:text-ink"
+            className="flex min-h-11 cursor-pointer items-center rounded-[2px] px-4 font-semibold text-fg peer-checked:bg-primary peer-checked:text-on-primary"
           >
             {option.label}
           </label>
@@ -84,35 +84,35 @@ export const Pricing = () => (
         <li key={tier.name}>
           <Reveal delay={index * 0.08} className="h-full">
             <article
-              className={`flex h-full flex-col gap-4 rounded-[14px] bg-ink p-6 ${tier.recommended ? "border-[3px] border-lime lg:scale-[1.04]" : "border border-white/15"}`}
+              className={`flex h-full flex-col gap-4 rounded-[2px] bg-surface p-6 ${tier.recommended ? "border-[3px] border-primary lg:scale-[1.04]" : "border border-line"}`}
             >
               {tier.recommended ? (
-                <p className="w-fit rounded-full bg-lime px-3 py-1 font-semibold text-ink text-sm">
+                <p className="w-fit rounded-[2px] bg-primary px-3 py-1 font-semibold text-on-primary uppercase text-sm">
                   Recomendado
                 </p>
               ) : null}
               <h3 className="font-display text-h3 uppercase">{tier.name}</h3>
               <p className="price-monthly">
-                <span className="font-display text-5xl text-lime">
+                <span className="font-display text-5xl text-primary">
                   {tier.monthly}
                 </span>
-                <span className="text-white">
+                <span className="text-fg">
                   {tier.monthly === "R$ 0" ? " para sempre" : "/mês"}
                 </span>
               </p>
               <p className="price-annual">
-                <span className="font-display text-5xl text-lime">
+                <span className="font-display text-5xl text-primary">
                   {tier.annual}
                 </span>
-                <span className="text-white">
+                <span className="text-fg">
                   {tier.annual === "R$ 0" ? " para sempre" : "/ano"}
                 </span>
               </p>
-              <p className="font-semibold text-white">{tier.students}</p>
+              <p className="font-semibold text-fg">{tier.students}</p>
               {tier.intro ? (
-                <p className="text-sm text-white">{tier.intro}</p>
+                <p className="text-sm text-fg">{tier.intro}</p>
               ) : null}
-              <ul className="grid gap-2 text-sm text-white">
+              <ul className="grid gap-2 text-sm text-fg">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex gap-2">
                     <Check />
@@ -136,22 +136,22 @@ export const Pricing = () => (
         </li>
       ))}
     </ul>
-    <article className="mt-10 flex flex-col gap-4 rounded-[14px] border border-white/15 bg-ink p-6">
-      <p className="w-fit rounded-full border border-lime border-dashed px-3 py-1 font-semibold text-lime text-sm">
+    <article className="mt-10 flex flex-col gap-4 rounded-[2px] border border-line bg-surface p-6">
+      <p className="w-fit rounded-[2px] border border-primary border-dashed px-3 py-1 font-semibold text-primary text-sm">
         Em breve · piloto com as primeiras academias
       </p>
       <h3 className="font-display text-h3 uppercase">
         Plano {NETWORK_PLAN.name} para academias e redes
       </h3>
-      <p className="text-white">
+      <p className="text-fg">
         a partir de{" "}
-        <span className="font-display text-4xl text-lime">
+        <span className="font-display text-4xl text-primary">
           {NETWORK_PLAN.monthly}
         </span>{" "}
         por personal/mês
       </p>
-      <p className="text-sm text-white">{NETWORK_PLAN.minimum}</p>
-      <ul className="grid gap-2 text-sm text-white">
+      <p className="text-sm text-fg">{NETWORK_PLAN.minimum}</p>
+      <ul className="grid gap-2 text-sm text-fg">
         {NETWORK_PLAN.soon.map((item) => (
           <SoonItem key={item}>{item}</SoonItem>
         ))}
@@ -162,7 +162,7 @@ export const Pricing = () => (
         </CtaLink>
       </div>
     </article>
-    <ul className="mt-10 grid max-w-[70ch] gap-2 text-white">
+    <ul className="mt-10 grid max-w-[70ch] gap-2 text-fg">
       <li>
         30 dias grátis do Pro, sem cartão. Depois, escolha um plano ou siga no
         Grátis.
@@ -175,7 +175,7 @@ export const Pricing = () => (
         Não gostou? Devolvemos 100% em até 30 dias depois da primeira cobrança.
       </li>
     </ul>
-    <p className="mt-6 max-w-[70ch] text-sm text-white">
+    <p className="mt-6 max-w-[70ch] text-sm text-fg">
       Trocou de plano? Nada se perde: o que era do plano anterior fica
       disponível para consulta, e o treino dos seus alunos não para.
     </p>
@@ -198,7 +198,7 @@ export const Pricing = () => (
             <th
               key={column}
               scope="col"
-              className={`p-4 font-display uppercase ${column === "Pro" ? "border-lime border-t-4 text-lime" : ""}`}
+              className={`p-4 font-display uppercase ${column === "Pro" ? "border-primary border-t-4 text-primary" : ""}`}
             >
               {column}
             </th>
@@ -207,7 +207,7 @@ export const Pricing = () => (
       </thead>
       <tbody>
         {PLAN_COMPARISON.map(([feature, ...values]) => (
-          <tr key={feature} className="border-white/15 border-b">
+          <tr key={feature} className="border-line border-b">
             <th scope="row" className="p-4 font-semibold">
               {feature}
             </th>

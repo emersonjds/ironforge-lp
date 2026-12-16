@@ -40,14 +40,14 @@ export const BentoHowItWorks = () => (
     >
       Do zero ao aluno treinando em três passos
     </BentoHeading>
-    <ol className="bento-rail grid gap-10 lg:grid-cols-3 lg:gap-8">
+    <ol className="grid gap-4 lg:grid-cols-3">
       {STEPS.map(({ title, text, Mockup }, index) => (
-        <li key={title} className="relative">
+        <li key={title} className="bento-tile">
           <Reveal delay={index * 0.1} className="flex h-full flex-col">
             <p aria-hidden="true" className="bento-step">
               {String(index + 1).padStart(2, "0")}
             </p>
-            <h3 className="bento-display mt-5 text-balance text-xl">{title}</h3>
+            <h3 className="bento-display mt-4 text-balance text-xl">{title}</h3>
             <p className="mt-2 mb-6 text-(--muted)">{text}</p>
             <div className="bento-glass mt-auto p-2">
               <DeviceFrame kind="laptop">

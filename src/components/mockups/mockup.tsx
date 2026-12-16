@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
 const HEAT_COLORS = [
-  "bg-[#e3ece7]",
-  "bg-[#86af99]",
-  "bg-[#3f7a5c]",
-  "bg-[#1b4332]",
+  "bg-(--mock-card)",
+  "bg-(--mock-chart-4)",
+  "bg-(--mock-chart-2)",
+  "bg-(--mock-primary)",
 ];
 
 export const Mockup = ({
@@ -19,7 +19,7 @@ export const Mockup = ({
   <div role="img" aria-label={label} className="mockup h-full">
     <div
       aria-hidden="true"
-      className={`mockup-${kind} bg-[#f4f7f5] text-[#01160e] leading-tight`}
+      className={`mockup-${kind} ${kind === "app" ? "bg-(--mock-bg)" : "bg-(--mock-bg)"} text-(--mock-text) leading-tight`}
     >
       {children}
     </div>

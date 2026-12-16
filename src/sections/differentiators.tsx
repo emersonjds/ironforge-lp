@@ -49,32 +49,32 @@ export const Differentiators = () => (
         <li key={card.title}>
           <Reveal delay={(index % 3) * 0.08} className="h-full">
             <article
-              className={`spot flex h-full flex-col gap-4 rounded-[14px] bg-white p-6 transition-transform duration-200 ease-out hover:-translate-y-1 ${
+              className={`spot flex h-full flex-col gap-4 rounded-[2px] border-t-4 border-t-primary bg-card p-6 transition-transform duration-200 ease-out hover:-translate-y-1 ${
                 card.status === "soon"
-                  ? "border-2 border-forest/40 border-dashed"
-                  : "border-2 border-brand-100"
+                  ? "border-2 border-primary/60 border-dashed"
+                  : "border-2 border-line"
               }`}
             >
               <div className="flex items-center justify-between">
                 <span
                   aria-hidden="true"
-                  className="grid size-14 place-items-center rounded-[10px] bg-forest font-display text-2xl text-lime"
+                  className="grid size-14 place-items-center rounded-[2px] bg-primary font-display text-2xl text-on-primary"
                 >
                   0{index + 1}
                 </span>
                 <Badge status={card.status} />
               </div>
-              <h3 className="font-display text-forest text-h3 uppercase">
+              <h3 className="font-display text-fg text-h3 uppercase">
                 {card.title}
               </h3>
-              <p className="text-gray-700 leading-relaxed">{card.text}</p>
+              <p className="text-subtle leading-relaxed">{card.text}</p>
             </article>
           </Reveal>
         </li>
       ))}
     </ul>
-    <p className="mt-8 rounded-[14px] border border-brand-100 bg-white px-5 py-4 text-gray-700 text-sm">
-      <strong className="text-forest">No forno:</strong> RPE e dor por série,
+    <p className="mt-8 rounded-[2px] border border-line bg-card px-5 py-4 text-subtle text-sm">
+      <strong className="text-primary">No forno:</strong> RPE e dor por série,
       troca de máquina ocupada, check-in semanal e rascunho de ficha com IA que
       você revisa.
     </p>

@@ -1,7 +1,7 @@
-import { DeviceFrame } from "@/components/device-frame";
+import { IphoneFrame } from "@/components/iphone-frame";
 import {
+  AppHomeMockup,
   ProgressMockup,
-  TodayMockup,
   WorkoutMockup,
 } from "@/components/mockups/app-mockups";
 import { Reveal } from "@/components/motion/reveal";
@@ -11,10 +11,10 @@ import { COLUMNS, ROWS } from "@/sections/comparison";
 import { CARDS } from "@/sections/differentiators";
 import { EstudioHeading } from "./estudio-heading";
 
-const SCREENS = [TodayMockup, WorkoutMockup, ProgressMockup];
+const SCREENS = [AppHomeMockup, WorkoutMockup, ProgressMockup];
 
 export const SoonBadge = () => (
-  <span className="inline-flex w-fit shrink-0 items-center rounded-full bg-brand-100 px-3 py-1 font-semibold text-forest text-xs">
+  <span className="inline-flex w-fit shrink-0 items-center rounded-full bg-accent px-3 py-1 font-semibold text-fg text-xs">
     Em breve
   </span>
 );
@@ -39,16 +39,19 @@ export const EstudioApp = () => (
             key={Screen.name}
             className="w-[72vw] max-w-[280px] shrink-0 snap-center"
           >
-            <Reveal delay={index * 0.08} className="estudio-card p-3">
-              <DeviceFrame kind="phone">
+            <Reveal
+              delay={index * 0.08}
+              className="estudio-panel px-6 pt-8 pb-6"
+            >
+              <IphoneFrame>
                 <Screen />
-              </DeviceFrame>
+              </IphoneFrame>
             </Reveal>
           </li>
         ))}
       </ul>
     </section>
-    <p className="mt-8 max-w-[62ch] font-serif text-2xl text-ink">
+    <p className="mt-8 max-w-[62ch] font-serif text-2xl text-fg">
       Terminou antes? Tudo bem. Treino encerrado pela metade conta. O que
       importa é a constância.
     </p>
@@ -67,33 +70,33 @@ export const EstudioDifferentiators = () => (
     >
       Leve de usar. <em>Completo onde importa.</em>
     </EstudioHeading>
-    <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-12 md:gap-20">
       {CARDS.map((card, index) => (
         <li key={card.title}>
-          <Reveal delay={(index % 3) * 0.08} className="h-full">
-            <article className="estudio-card flex h-full flex-col gap-4 p-7">
-              <div className="flex items-center justify-between gap-3">
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 place-items-center rounded-full bg-brand-100"
-                >
-                  <span className="size-2.5 rounded-full bg-forest" />
-                </span>
+          <Reveal>
+            <article className="grid items-center gap-6 md:grid-cols-2 md:gap-16">
+              <span
+                aria-hidden="true"
+                className={`estudio-panel grid aspect-[16/9] place-items-center font-serif text-7xl text-primary md:aspect-[4/3] md:text-8xl ${index % 2 ? "md:order-last" : ""}`}
+              >
+                0{index + 1}
+              </span>
+              <div className="flex flex-col gap-4">
                 {card.status === "soon" ? <SoonBadge /> : null}
+                <h3 className="text-balance font-serif text-3xl text-fg">
+                  {card.title}
+                </h3>
+                <p className="text-(--muted) text-lg">{card.text}</p>
               </div>
-              <h3 className="text-balance font-serif text-2xl text-ink">
-                {card.title}
-              </h3>
-              <p className="text-(--muted)">{card.text}</p>
             </article>
           </Reveal>
         </li>
       ))}
     </ul>
-    <p className="mt-8 rounded-3xl bg-brand-100 px-6 py-5 text-ink text-sm">
-      <strong className="text-forest">No forno:</strong> RPE e dor por série,
-      troca de máquina ocupada, check-in semanal e rascunho de ficha com IA que
-      você revisa.
+    <p className="mt-16 border-fg/15 border-y py-6 text-fg">
+      <strong className="text-fg">No forno:</strong> RPE e dor por série, troca
+      de máquina ocupada, check-in semanal e rascunho de ficha com IA que você
+      revisa.
     </p>
     <div className="mt-10">
       <a href="#acesso-antecipado" className="estudio-cta min-h-14 px-7">
@@ -105,7 +108,7 @@ export const EstudioDifferentiators = () => (
 
 const ComparisonValue = ({ value }: { value: string }) =>
   value === "Sim" ? (
-    <span className="inline-flex items-center gap-2 font-semibold text-forest">
+    <span className="inline-flex items-center gap-2 font-semibold text-fg">
       <span aria-hidden="true">✓</span>
       Sim
     </span>
@@ -118,7 +121,7 @@ export const EstudioComparison = () => (
     <EstudioHeading id="comparacao-titulo">
       O que só o IronForge <em>junta num lugar</em>
     </EstudioHeading>
-    <div className="md:rounded-3xl md:bg-white md:p-4 md:shadow-[0_12px_32px_rgb(1_22_14/0.06)]">
+    <div className="md:rounded-3xl md:bg-white md:p-4 md:shadow-[0_12px_32px_rgb(43_29_22/0.06)]">
       <table className="estudio-compare w-full border-collapse text-left">
         <caption className="sr-only">
           Comparação entre planilha com WhatsApp, sistema comum e IronForge
@@ -132,7 +135,7 @@ export const EstudioComparison = () => (
               <th
                 key={column}
                 scope="col"
-                className={`p-4 font-semibold ${column === "IronForge" ? "rounded-t-2xl bg-brand-100 text-forest" : "text-(--muted)"}`}
+                className={`p-4 font-semibold ${column === "IronForge" ? "rounded-t-2xl bg-accent/50 text-primary" : "text-(--muted)"}`}
               >
                 {column}
               </th>
@@ -141,15 +144,15 @@ export const EstudioComparison = () => (
         </thead>
         <tbody>
           {ROWS.map(([feature, ...values]) => (
-            <tr key={feature} className="border-forest/10 border-t">
-              <th scope="row" className="p-4 font-semibold text-ink">
+            <tr key={feature} className="border-line border-t">
+              <th scope="row" className="p-4 font-semibold text-fg">
                 {feature}
               </th>
               {values.map((value, index) => (
                 <td
                   key={COLUMNS[index]}
                   data-label={COLUMNS[index]}
-                  className={`p-4 ${index === 2 ? "bg-brand-100/60" : "text-(--muted)"}`}
+                  className={`p-4 ${index === 2 ? "bg-accent/30 text-primary" : "text-(--muted)"}`}
                 >
                   <ComparisonValue value={value} />
                 </td>
@@ -180,22 +183,22 @@ export const EstudioTestimonials = () => (
             <figure className="estudio-card flex h-full flex-col gap-5 p-7">
               <span
                 aria-hidden="true"
-                className="font-serif text-6xl text-brand-400 leading-none"
+                className="font-serif text-6xl text-primary leading-none"
               >
                 “
               </span>
-              <blockquote className="-mt-4 text-pretty font-serif text-2xl text-ink leading-snug">
+              <blockquote className="-mt-4 text-pretty font-serif text-2xl text-fg leading-snug">
                 <p>{persona.quote}</p>
               </blockquote>
               <figcaption className="mt-auto flex items-center gap-4">
                 <span
                   aria-hidden="true"
-                  className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-100 font-semibold text-forest"
+                  className="grid size-12 shrink-0 place-items-center rounded-full bg-accent font-semibold text-fg"
                 >
                   {persona.initials}
                 </span>
                 <span className="text-(--muted) text-sm">
-                  <strong className="block text-base text-ink">
+                  <strong className="block text-base text-fg">
                     {persona.name}
                   </strong>
                   {persona.role}, {persona.city} · {persona.students} alunos

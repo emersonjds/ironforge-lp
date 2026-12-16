@@ -18,14 +18,14 @@ export const OFFER_CHECKLIST = [
 const Heading = () => (
   <h2
     id="acesso-titulo"
-    className="text-balance text-center font-display text-h2 text-ink uppercase tracking-[0.01em]"
+    className="text-balance text-center font-display text-h2 text-on-primary uppercase tracking-[0.01em]"
   >
     Seu próximo aluno já pode entrar sem mais uma planilha.
   </h2>
 );
 
 const Lead = () => (
-  <p className="mt-5 text-ink text-lead">
+  <p className="mt-5 text-on-primary text-lead">
     Entre na lista de acesso antecipado e teste com seus alunos.
   </p>
 );
@@ -35,7 +35,7 @@ const ProofChips = () => (
     {PROOF_CHIPS.map((chip) => (
       <li
         key={chip}
-        className="rounded-full border-2 border-ink px-3 py-1 font-semibold text-ink text-sm"
+        className="rounded-[2px] border-2 border-on-primary px-3 py-1 font-semibold text-on-primary text-sm"
       >
         {chip}
       </li>
@@ -44,7 +44,7 @@ const ProofChips = () => (
 );
 
 const OfferCard = () => (
-  <div className="rounded-[14px] border-2 border-ink p-6 text-ink">
+  <div className="rounded-[2px] border-2 border-on-primary p-6 text-on-primary">
     <h3 className="font-display text-h3 uppercase">Preço fundador</h3>
     <p className="mt-3">
       Trave seu preço enquanto mantiver a assinatura (primeiros 100 personais).

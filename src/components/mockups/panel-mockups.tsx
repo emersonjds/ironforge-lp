@@ -16,12 +16,14 @@ const PanelShell = ({
 }) => (
   <Mockup label={label} kind="panel">
     <div className="flex aspect-[16/10]">
-      <div className="flex w-[19%] flex-col gap-[0.5em] bg-[#01160e] p-[1em]">
-        <span className="mb-[0.6em] font-bold text-white">IronForge</span>
+      <div className="flex w-[19%] flex-col gap-[0.5em] bg-(--mock-chrome) p-[1em]">
+        <span className="mb-[0.6em] font-bold text-(--mock-on-chrome)">
+          IronForge
+        </span>
         {NAV.map((item) => (
           <span
             key={item}
-            className={`rounded-[0.4em] px-[0.6em] py-[0.35em] ${item === active ? "bg-[#1b4332] text-white" : "text-[#b5cfc1]"}`}
+            className={`rounded-[0.4em] px-[0.6em] py-[0.35em] ${item === active ? "bg-(--mock-primary) text-(--mock-on-primary)" : "text-(--mock-on-chrome)/70"}`}
           >
             {item}
           </span>
@@ -50,15 +52,15 @@ export const StudentsMockup = () => (
     title="Alunos"
   >
     <div className="flex items-center justify-between gap-[0.8em]">
-      <span className="flex-1 rounded-[0.5em] bg-white px-[0.8em] py-[0.45em] text-[#3d5247] shadow-sm">
+      <span className="flex-1 rounded-[0.5em] bg-(--mock-surface) px-[0.8em] py-[0.45em] text-(--mock-muted) shadow-sm">
         Buscar aluno
       </span>
-      <span className="rounded-[0.5em] bg-[#1b4332] px-[0.9em] py-[0.45em] font-semibold text-white">
+      <span className="rounded-[0.5em] bg-(--mock-primary) px-[0.9em] py-[0.45em] font-semibold text-(--mock-on-primary)">
         Atribuir treino a 3
       </span>
     </div>
-    <div className="overflow-hidden rounded-[0.7em] bg-white shadow-sm">
-      <div className="grid grid-cols-[1.3fr_1fr_1.2fr] bg-[#e3ece7] px-[1em] py-[0.55em] font-semibold text-[#3d5247]">
+    <div className="overflow-hidden rounded-[0.7em] bg-(--mock-surface) shadow-sm">
+      <div className="grid grid-cols-[1.3fr_1fr_1.2fr] bg-(--mock-card) px-[1em] py-[0.55em] font-semibold text-(--mock-muted)">
         <span>Aluno</span>
         <span>Objetivo</span>
         <span>Status</span>
@@ -66,15 +68,17 @@ export const StudentsMockup = () => (
       {STUDENTS.map(([name, goal, status]) => (
         <div
           key={name}
-          className="grid grid-cols-[1.3fr_1fr_1.2fr] items-center border-[#e3ece7] border-t px-[1em] py-[0.6em]"
+          className="grid grid-cols-[1.3fr_1fr_1.2fr] items-center border-(--mock-card) border-t px-[1em] py-[0.6em]"
         >
           <span className="font-semibold">{name}</span>
           <span>
-            <span className="rounded-full bg-[#e3ece7] px-[0.6em] py-[0.15em] text-[#1b4332]">
+            <span className="rounded-full bg-(--mock-card) px-[0.6em] py-[0.15em] text-(--mock-primary)">
               {goal}
             </span>
           </span>
-          <span className={status.startsWith("Sem") ? "text-[#9a3412]" : ""}>
+          <span
+            className={status.startsWith("Sem") ? "text-(--mock-primary)" : ""}
+          >
             {status}
           </span>
         </div>
@@ -123,13 +127,13 @@ export const PlanBuilderMockup = () => (
       {DAYS.map(([day, exercises]) => (
         <div
           key={day}
-          className="flex flex-col gap-[0.5em] rounded-[0.7em] bg-white p-[0.8em] shadow-sm"
+          className="flex flex-col gap-[0.5em] rounded-[0.7em] bg-(--mock-surface) p-[0.8em] shadow-sm"
         >
-          <span className="font-bold text-[#1b4332]">{day}</span>
+          <span className="font-bold text-(--mock-primary)">{day}</span>
           {exercises.map((exercise) => (
             <span
               key={exercise}
-              className="rounded-[0.4em] bg-[#f4f7f5] px-[0.5em] py-[0.45em]"
+              className="rounded-[0.4em] bg-(--mock-bg) px-[0.5em] py-[0.45em]"
             >
               {exercise}
             </span>
@@ -156,19 +160,21 @@ export const DashboardMockup = () => (
       {KPIS.map(([name, value]) => (
         <div
           key={name}
-          className="rounded-[0.7em] bg-white p-[0.8em] shadow-sm"
+          className="rounded-[0.7em] bg-(--mock-surface) p-[0.8em] shadow-sm"
         >
-          <span className="block text-[#3d5247]">{name}</span>
-          <span className="font-bold text-[#1b4332] text-[1.8em]">{value}</span>
+          <span className="block text-(--mock-muted)">{name}</span>
+          <span className="font-bold text-(--mock-primary) text-[1.8em]">
+            {value}
+          </span>
         </div>
       ))}
     </div>
     <div className="grid flex-1 grid-cols-[1fr_1fr] gap-[0.8em]">
-      <div className="rounded-[0.7em] bg-white p-[0.8em] shadow-sm">
+      <div className="rounded-[0.7em] bg-(--mock-surface) p-[0.8em] shadow-sm">
         <span className="mb-[0.5em] block font-semibold">Constância</span>
         <Heatmap levels="3213021320312231230113203130" />
       </div>
-      <div className="flex flex-col gap-[0.5em] rounded-[0.7em] bg-white p-[0.8em] shadow-sm">
+      <div className="flex flex-col gap-[0.5em] rounded-[0.7em] bg-(--mock-surface) p-[0.8em] shadow-sm">
         <span className="font-semibold">Precisam de atenção</span>
         <span>Diego Rocha: 6 dias sem treinar</span>
         <span>Carla Mendes: encerrou parcial</span>

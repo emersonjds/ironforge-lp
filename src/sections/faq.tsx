@@ -14,13 +14,13 @@ export const Faq = () => (
           key={item.question}
           name="faq"
           open={index === 0}
-          className="faq-item border-brand-100 border-b"
+          className="faq-item border-line border-b"
         >
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-forest text-xl">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-fg text-xl uppercase">
             {item.question}
             <span aria-hidden="true" className="faq-plus" />
           </summary>
-          <p className="pb-6 text-gray-700 leading-relaxed">{item.answer}</p>
+          <p className="pb-6 text-subtle leading-relaxed">{item.answer}</p>
         </details>
       ))}
     </div>

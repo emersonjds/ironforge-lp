@@ -1,19 +1,21 @@
 import { DeviceFrame } from "@/components/device-frame";
+import { IphoneFrame } from "@/components/iphone-frame";
 import {
+  AppHomeMockup,
   ProgressMockup,
-  TodayMockup,
   WorkoutMockup,
 } from "@/components/mockups/app-mockups";
+import { DashboardMockup } from "@/components/mockups/panel-mockups";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { TESTIMONIALS } from "@/content/testimonials";
 import { COLUMNS, ROWS } from "@/sections/comparison";
 import { BentoHeading } from "./bento-heading";
 
-const SCREENS = [TodayMockup, WorkoutMockup, ProgressMockup];
+const SCREENS = [AppHomeMockup, WorkoutMockup, ProgressMockup];
 
 export const BentoCheck = () => (
-  <span aria-hidden="true" className="font-semibold text-(--bento-mint)">
+  <span aria-hidden="true" className="font-semibold">
     ✓
   </span>
 );
@@ -33,32 +35,41 @@ export const BentoApp = () => (
       Seu aluno abre o app{" "}
       <span className="bento-gradient">e sabe o que fazer</span>
     </BentoHeading>
-    <section
-      aria-label="Telas do app do aluno"
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be reachable by keyboard
-      tabIndex={0}
-      className="-mx-5 snap-x snap-mandatory overflow-x-auto px-5 py-6 md:mx-0 md:px-0"
-    >
-      <ul className="flex gap-6 md:justify-center">
-        {SCREENS.map((Screen, index) => (
-          <li
-            key={Screen.name}
-            className="w-[72vw] max-w-[280px] shrink-0 snap-center"
-          >
-            <Reveal delay={index * 0.08} className="bento-glass bento-glow p-3">
-              <DeviceFrame kind="phone">
-                <Screen />
-              </DeviceFrame>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
-    </section>
-    <p className="bento-display mt-8 max-w-[62ch] text-2xl">
-      Terminou antes? Tudo bem. Treino encerrado pela metade conta. O que
-      importa é a constância.
-    </p>
-    <p className="mt-4 max-w-[62ch] text-(--muted) text-sm">
+    <div className="grid gap-4 lg:grid-cols-5">
+      <section
+        aria-label="Telas do app do aluno"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be reachable by keyboard
+        tabIndex={0}
+        className="bento-tile snap-x snap-mandatory overflow-x-auto lg:col-span-3"
+      >
+        <ul className="flex gap-4">
+          {SCREENS.map((Screen, index) => (
+            <li
+              key={Screen.name}
+              className="w-[62vw] max-w-[220px] shrink-0 snap-center"
+            >
+              <Reveal delay={index * 0.08}>
+                <IphoneFrame>
+                  <Screen />
+                </IphoneFrame>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <div className="bento-tile flex flex-col gap-6 lg:col-span-2">
+        <p className="bento-display text-2xl">
+          Terminou antes? Tudo bem. Treino encerrado pela metade conta. O que
+          importa é a constância.
+        </p>
+        <div className="bento-panel mt-auto">
+          <DeviceFrame kind="laptop">
+            <DashboardMockup />
+          </DeviceFrame>
+        </div>
+      </div>
+    </div>
+    <p className="mt-6 max-w-[62ch] text-(--muted) text-sm">
       Em breve: registro de série com progressão de carga, timer na tela de
       bloqueio, Apple Saúde e Health Connect.
     </p>
@@ -67,7 +78,7 @@ export const BentoApp = () => (
 
 const ComparisonValue = ({ value }: { value: string }) =>
   value === "Sim" ? (
-    <span className="inline-flex items-center gap-2 font-semibold text-(--bento-mint)">
+    <span className="inline-flex items-center gap-2 font-semibold text-primary">
       <BentoCheck />
       Sim
     </span>
@@ -100,24 +111,28 @@ export const BentoComparison = () => (
               <th
                 key={column}
                 scope="col"
-                className={`p-4 font-semibold ${column === "IronForge" ? "rounded-t-2xl bg-(--bento-surface-raised) text-(--bento-mint)" : "text-(--muted)"}`}
+                className={`p-4 font-semibold ${column === "IronForge" ? "rounded-t-2xl bg-(--bento-tint)" : "text-(--muted)"}`}
               >
-                {column}
+                {column === "IronForge" ? (
+                  <span className="bento-chip">{column}</span>
+                ) : (
+                  column
+                )}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {ROWS.map(([feature, ...values]) => (
-            <tr key={feature} className="border-(--bento-line) border-t">
-              <th scope="row" className="p-4 font-semibold text-white">
+            <tr key={feature} className="border-line border-t">
+              <th scope="row" className="p-4 font-semibold text-fg">
                 {feature}
               </th>
               {values.map((value, index) => (
                 <td
                   key={COLUMNS[index]}
                   data-label={COLUMNS[index]}
-                  className={`p-4 ${index === 2 ? "bg-(--bento-surface-raised) text-white" : "text-(--muted)"}`}
+                  className={`p-4 ${index === 2 ? "bg-(--bento-tint) text-fg" : "text-(--muted)"}`}
                 >
                   <ComparisonValue value={value} />
                 </td>
@@ -148,23 +163,23 @@ export const BentoTestimonials = () => (
       Quem treina e ensina{" "}
       <span className="bento-gradient">com o IronForge</span>
     </BentoHeading>
-    <ul className="grid gap-5 md:grid-cols-3">
+    <ul className="gap-5 md:columns-3">
       {TESTIMONIALS.map((persona, index) => (
-        <li key={persona.name}>
+        <li key={persona.name} className="mb-5 break-inside-avoid">
           <Reveal delay={index * 0.08} className="h-full">
             <figure className="bento-tile flex h-full flex-col gap-6 p-7">
-              <blockquote className="text-pretty text-lg text-white leading-relaxed">
+              <blockquote className="text-pretty text-fg text-lg leading-relaxed">
                 <p>“{persona.quote}”</p>
               </blockquote>
               <figcaption className="mt-auto flex items-center gap-4">
                 <span
                   aria-hidden="true"
-                  className="grid size-12 shrink-0 place-items-center rounded-full bg-(--bento-mint) font-semibold text-ink"
+                  className={`grid size-12 shrink-0 place-items-center rounded-full font-semibold ${index % 2 ? "bg-accent text-fg" : "bg-primary text-on-primary"}`}
                 >
                   {persona.initials}
                 </span>
                 <span className="text-(--muted) text-sm">
-                  <strong className="block text-base text-white">
+                  <strong className="block text-base text-fg">
                     {persona.name}
                   </strong>
                   {persona.role}, {persona.city} · {persona.students} alunos

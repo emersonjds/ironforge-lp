@@ -1,5 +1,7 @@
 # IRON-188, 189, 190: three complete page designs for the owner to choose
 
+> Superseded in palette and design by `IRON-201-distinct-versions.md` (2026-12-15). Its shared rules (copy, ids, lead form, quality bar, header pill) still hold.
+
 Owner, 2026-12-15: "if they are versions A, B and C, each version must have its own unique design so the PO decides which page is best." Each design is a whole page. Only one of them survives.
 
 ## Rules shared by all three
