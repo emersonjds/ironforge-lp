@@ -119,6 +119,24 @@ describe("lead form script", () => {
     });
   });
 
+  it("never sends an audience field, even from a tagged form", async () => {
+    const fetchMock = vi.fn((_url: string, _init: RequestInit) =>
+      reply(202, { status: "received" }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    render(<LeadForm />);
+    (document.querySelector("form") as HTMLFormElement).dataset.audience =
+      "coach";
+    loadScript();
+    fillValidForm();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Quero meu acesso antecipado" }),
+    );
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    const [, init] = fetchMock.mock.calls[0];
+    expect(JSON.parse(String(init.body))).not.toHaveProperty("audience");
+  });
+
   it("marks the fields named by a 422", async () => {
     await submitWith(
       reply(422, {

@@ -7,6 +7,8 @@ const VARIANT_CLASS = {
     "min-h-11 px-1 font-semibold text-base underline decoration-2 underline-offset-8",
   compact:
     "min-h-11 rounded-[2px] bg-primary px-4 font-display text-base text-on-primary uppercase tracking-[0.03em] hover:bg-primary-hover",
+  ghost:
+    "min-h-14 rounded-[2px] border-2 border-fg px-7 font-display text-fg text-xl uppercase tracking-[0.03em] transition-[background-color,transform] duration-150 ease-snap hover:-translate-y-0.5 hover:bg-fg/10 active:translate-y-px active:scale-[0.98]",
   outline:
     "min-h-11 rounded-[2px] border-2 border-primary px-4 font-display text-base text-fg uppercase tracking-[0.03em] hover:bg-primary hover:text-on-primary",
 } as const;

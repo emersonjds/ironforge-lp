@@ -21,9 +21,12 @@ const sectionOf = (labelId: string) =>
   document.querySelector(`[aria-labelledby=${labelId}]`) as HTMLElement;
 
 describe("BentoPage", () => {
-  it("wraps the page in the bento theme", () => {
+  it("wraps the page in the modelo-6 theme", () => {
     const { container } = render(<BentoPage />);
-    expect(container.firstElementChild).toHaveAttribute("data-theme", "bento");
+    expect(container.firstElementChild).toHaveAttribute(
+      "data-theme",
+      "modelo-6",
+    );
   });
 
   it("loads Space Grotesk 700 and Manrope 400 on the page root", () => {
@@ -44,13 +47,11 @@ describe("BentoPage", () => {
 
   it("keeps green out of the bento components and CSS scope", () => {
     const css = readFileSync("src/app/globals.css", "utf8");
-    const tokens = css.indexOf('[data-theme="bento"] {');
+    const tokens = css.indexOf('[data-theme="modelo-6"] {');
     const scope = css.indexOf("@keyframes bento-rise");
     expect(tokens).toBeGreaterThan(-1);
     expect(scope).toBeGreaterThan(-1);
-    expect(css.slice(tokens, css.indexOf("@layer base", tokens))).not.toMatch(
-      GREEN,
-    );
+    expect(css.slice(tokens, css.indexOf("}", tokens))).not.toMatch(GREEN);
     expect(css.slice(scope)).not.toMatch(GREEN);
     for (const file of readdirSync("src/variants/bento")) {
       if (file.includes(".test.")) continue;
@@ -76,12 +77,19 @@ describe("BentoPage", () => {
     ).toBeInTheDocument();
     expect(tiles[2]).toHaveTextContent("30 dias grátis");
     expect(tiles[3]).toHaveTextContent("aluno não paga");
-    expect(
-      within(hero).getByRole("link", { name: /Quero meu acesso antecipado/ }),
-    ).toHaveAttribute("href", "#acesso-antecipado");
+    const coach = within(hero).getByRole("link", {
+      name: /^Quero meu acesso antecipado/,
+    });
+    expect(coach).toHaveAttribute("href", "#acesso-antecipado");
+    expect(coach).toHaveClass("bento-pill", "min-h-14");
+    const icon = coach.querySelector("svg") as SVGElement;
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(icon).toHaveAttribute("viewBox", "0 0 256 256");
+    expect(within(hero).getByText("30 dias grátis, sem cartão")).toBeVisible();
     expect(
       within(hero).getByRole("link", { name: /Ver como funciona/ }),
     ).toHaveAttribute("href", "#como-funciona");
+    expect(within(hero).queryByRole("link", { name: /Sou aluno/ })).toBeNull();
   });
 
   it("renders a row of four stat tiles after the hero", () => {

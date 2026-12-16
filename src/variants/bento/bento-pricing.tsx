@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/motion/reveal";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { NETWORK_PLAN, PLAN_COLUMNS, PLANS } from "@/content/product";
-import { planGroups } from "@/variants/estudio/estudio-pricing";
+import { planGroups } from "@/variants/nuvem/nuvem-pricing";
 import { BentoHeading } from "./bento-heading";
 import { BentoCheck } from "./bento-showcase";
 

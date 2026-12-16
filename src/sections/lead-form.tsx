@@ -1,4 +1,4 @@
-const ENDPOINT =
+export const ENDPOINT =
   process.env.LEADS_API_URL ??
   "https://api-production-2a7c791b.up.railway.app/leads";
 
@@ -13,13 +13,13 @@ const STUDENT_RANGES = [
 const LABEL_CLASS = "font-semibold text-on-primary";
 const FIELD_CLASS =
   "mt-2 block min-h-12 w-full rounded-[10px] border-2 border-on-primary bg-white px-4 text-base text-on-primary aria-[invalid=true]:border-[3px] aria-[invalid=true]:border-dashed";
-const BUTTON_CLASS =
+export const BUTTON_CLASS =
   "inline-flex min-h-14 w-full items-center justify-center rounded-[14px] bg-on-primary px-7 text-center font-display text-primary text-xl uppercase tracking-[0.03em] transition-transform duration-150 ease-snap hover:-translate-y-0.5 active:translate-y-px disabled:cursor-wait disabled:opacity-80";
 const STEP_CLASS = "grid min-w-0 gap-5";
 const STEP_LEGEND_CLASS =
   "mb-5 font-semibold text-on-primary text-sm uppercase tracking-[0.12em]";
 
-const NameField = () => (
+export const NameField = () => (
   <label className={LABEL_CLASS}>
     Nome
     <input
@@ -34,7 +34,7 @@ const NameField = () => (
   </label>
 );
 
-const EmailField = () => (
+export const EmailField = () => (
   <label className={LABEL_CLASS}>
     E-mail
     <input
@@ -47,7 +47,7 @@ const EmailField = () => (
   </label>
 );
 
-const WhatsappField = () => (
+export const WhatsappField = () => (
   <label className={LABEL_CLASS}>
     WhatsApp (opcional)
     <input
@@ -105,7 +105,7 @@ const RangeChips = () => (
   </fieldset>
 );
 
-const Honeypot = () => (
+export const Honeypot = () => (
   <div aria-hidden="true" className="absolute -left-[9999px] size-px">
     <label>
       Site
@@ -114,7 +114,7 @@ const Honeypot = () => (
   </div>
 );
 
-const Consent = () => (
+export const Consent = ({ topic = "o acesso antecipado" }) => (
   <label className="flex min-h-11 items-start gap-3 text-on-primary">
     <input
       name="consent"
@@ -130,7 +130,7 @@ const Consent = () => (
       >
         Política de Privacidade
       </a>{" "}
-      e em receber contato sobre o acesso antecipado.
+      e em receber contato sobre {topic}.
     </span>
   </label>
 );
@@ -148,7 +148,7 @@ const SubmitWithTrust = ({ label }: { label: string }) => (
   </div>
 );
 
-const FormStatus = () => (
+export const FormStatus = () => (
   <>
     <p
       data-lead-status

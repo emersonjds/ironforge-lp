@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Hero } from "@/sections/hero";
 import { BentoHero } from "@/variants/bento/bento-hero";
-import { EstudioHero } from "@/variants/estudio/estudio-hero";
+import { NuvemHero } from "@/variants/nuvem/nuvem-hero";
 import { IphoneFrame } from "./iphone-frame";
 import { AppHomeMockup } from "./mockups/app-mockups";
 
@@ -53,7 +53,7 @@ describe("app home mockup", () => {
 describe("heroes", () => {
   it.each([
     ["A", Hero],
-    ["B", EstudioHero],
+    ["B", NuvemHero],
     ["C", BentoHero],
   ])(
     "version %s puts the app home inside the iPhone frame",

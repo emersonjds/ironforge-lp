@@ -1,6 +1,32 @@
+import { ArrowRightFill } from "@/components/icons/phosphor";
 import { IphoneFrame } from "@/components/iphone-frame";
 import { AppHomeMockup } from "@/components/mockups/app-mockups";
 import { SectionWrapper } from "@/components/section-wrapper";
+import { COACH_CTA, COACH_CTA_SUBLABEL, COACH_HREF } from "@/content/cta";
+
+export const BentoPills = ({ compact = false }: { compact?: boolean }) => (
+  <>
+    <div className="grid gap-2">
+      <a
+        href={COACH_HREF}
+        className={`bento-pill bento-pill-coach ${compact ? "bento-pill-compact min-h-12" : "min-h-14"}`}
+      >
+        {COACH_CTA}
+        <ArrowRightFill />
+      </a>
+      {compact ? null : (
+        <p className="text-center text-(--muted) text-sm">
+          {COACH_CTA_SUBLABEL}
+        </p>
+      )}
+    </div>
+    {compact ? null : (
+      <a href="#como-funciona" className="bento-ghost bento-pill min-h-14">
+        Ver como funciona
+      </a>
+    )}
+  </>
+);
 
 export const BentoHero = () => (
   <SectionWrapper
@@ -23,16 +49,8 @@ export const BentoHero = () => (
           alunos em um só lugar. Você escala sem escalar a rotina
           administrativa.
         </p>
-        <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-          <a href="#acesso-antecipado" className="bento-cta min-h-14 px-7">
-            Quero meu acesso antecipado
-            <span aria-hidden="true" className="cta-arrow">
-              →
-            </span>
-          </a>
-          <a href="#como-funciona" className="bento-ghost min-h-14 px-7">
-            Ver como funciona
-          </a>
+        <div className="mt-8 grid w-full gap-3 sm:w-auto sm:grid-cols-2">
+          <BentoPills />
         </div>
       </div>
       <div className="bento-tile order-first flex items-end justify-center overflow-hidden pb-0 lg:order-none lg:row-span-2">
