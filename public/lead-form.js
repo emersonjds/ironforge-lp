@@ -1,4 +1,6 @@
-for (const form of document.querySelectorAll("[data-lead-form]")) {
+(() => {
+  const form = document.querySelector("[data-lead-form]");
+  if (!form) return;
   const button = form.querySelector("[type=submit]");
   const status = form.querySelector("[data-lead-status]");
   const messages = {
@@ -35,11 +37,10 @@ for (const form of document.querySelectorAll("[data-lead-form]")) {
       name: text("name"),
       email: text("email"),
       ...(whatsapp && { whatsapp }),
-      ...(form.elements.studentRange && { studentRange: text("studentRange") }),
+      studentRange: text("studentRange"),
       consent: true,
       website: text("website"),
       source: "lp",
-      ...(form.dataset.audience && { audience: form.dataset.audience }),
     };
   };
 
@@ -81,4 +82,4 @@ for (const form of document.querySelectorAll("[data-lead-form]")) {
       "Não foi possível enviar agora. Tente de novo em instantes.";
     button.disabled = false;
   });
-}
+})();
