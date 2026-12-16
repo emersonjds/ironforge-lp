@@ -15,6 +15,23 @@ for (const path of [
   });
 }
 
+for (const path of [
+  "/",
+  "/versao-b/",
+  "/modelo-6/",
+  "/modelo-3/",
+  "/modelo-1/",
+]) {
+  test(`offers no student path on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator("#lista-aluno")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Sou aluno/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Sou aluno/ })).toHaveCount(
+      0,
+    );
+  });
+}
+
 for (const path of ["/", "/modelo-3/", "/privacidade/", "/termos/"]) {
   test(`has no WCAG 2.2 AA violation on ${path}`, async ({ page }) => {
     await page.goto(path);
