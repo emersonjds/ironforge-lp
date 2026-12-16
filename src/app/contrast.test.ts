@@ -72,7 +72,7 @@ describe("palette contrast (WCAG 2.x)", () => {
     },
   );
 
-  it.each(VERSIONS.slice(0, 2).map((name, index) => ({ name, index })))(
+  it.each(VERSIONS.map((name, index) => ({ name, index })))(
     "ships the $name spec tokens in globals.css",
     ({ name, index }) => {
       const tokens = specTokens(index);
