@@ -1469,7 +1469,7 @@
   }
 
   & .mono-hero {
-    font-size: clamp(3rem, 11vw, 10rem);
+    font-size: clamp(3rem, min(11vw, 13svh), 10rem);
     line-height: 0.9;
     letter-spacing: -0.045em;
   }
@@ -1565,6 +1565,10 @@
     --pill-shadow: none;
     border-width: 2px;
     border-radius: 0;
+  }
+
+  & .hero-phone {
+    transform: none;
   }
 
   & .scroll-progress {

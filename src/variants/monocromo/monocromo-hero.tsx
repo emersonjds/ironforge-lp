@@ -69,26 +69,30 @@ export const MonocromoHero = () => (
     aria-labelledby="hero-titulo"
     className="relative overflow-hidden pt-6 lg:pt-12"
   >
-    <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
-      <div>
+    <div className="grid items-end lg:grid-cols-[1fr_auto] lg:gap-10">
+      <div className="contents lg:block">
         <p className="mono-eyebrow">Para personal trainers</p>
         <h1 id="hero-titulo" className="mono-hero mt-4">
           Menos planilha. Mais aluno{" "}
           <span className="text-accent">treinando.</span>
         </h1>
-        <p className="mt-6 max-w-[52ch] text-pretty text-(--muted) text-lead">
+        <p className="order-2 mt-6 max-w-[52ch] text-pretty text-(--muted) text-lead">
           O IronForge monta, entrega e acompanha o treino de todos os seus
           alunos em um só lugar. Você escala sem escalar a rotina
           administrativa.
         </p>
-        <div className="mt-8 grid gap-4 sm:max-w-xl sm:grid-cols-2">
+        <div className="order-2 mt-8 grid gap-4 sm:max-w-xl sm:grid-cols-2">
           <MonocromoCtas />
         </div>
       </div>
-      <div className="mx-auto w-[min(62vw,240px)] lg:mr-[-4rem] lg:w-[260px]">
-        <IphoneFrame>
-          <AppHomeMockup />
-        </IphoneFrame>
+      <div className="order-1 mx-auto mt-6 w-[min(62vw,240px)] lg:order-none lg:mt-0 lg:mr-[-4rem] lg:w-[260px]">
+        <div className="hero-crop">
+          <div className="hero-phone">
+            <IphoneFrame>
+              <AppHomeMockup />
+            </IphoneFrame>
+          </div>
+        </div>
       </div>
     </div>
     <ul className="mono-proof mt-14 grid sm:grid-cols-3">
