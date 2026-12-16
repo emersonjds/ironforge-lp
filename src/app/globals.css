@@ -2173,6 +2173,11 @@
     -webkit-text-stroke: 1px var(--text);
   }
 
+  & h1 .revista-outline {
+    color: var(--primary);
+    -webkit-text-stroke: 0;
+  }
+
   & .revista-numeral {
     font-size: clamp(4rem, 18vw, 10rem);
     line-height: 1;
