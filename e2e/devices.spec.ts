@@ -35,7 +35,7 @@ const DEVICES = [
   { name: "iPad mini", ...preset("iPad Mini"), width: 768, height: 1024 },
 ];
 
-const HOME_ROUTES = ["/", "/versao-b/", "/versao-c/"];
+const HOME_ROUTES = ["/", "/versao-b/", "/versao-c/", "/modelo-3/"];
 const ROUTES = [...HOME_ROUTES, "/privacidade/", "/termos/"];
 const ENDPOINT = "https://api-production-2a7c791b.up.railway.app/leads";
 const SUCCESS =
@@ -209,19 +209,20 @@ for (const { name, width, height, ...options } of DEVICES) {
         );
         await mockApi(page);
         await page.goto(route);
+        const coach = page.locator("#acesso-antecipado");
         if (route === "/versao-b/") {
-          await page.getByRole("radio", { name: "16 a 40" }).tap();
-          await page.getByLabel("E-mail").fill("ana@example.com");
-          await page.getByRole("button", { name: "Continuar" }).tap();
+          await coach.getByRole("radio", { name: "16 a 40" }).tap();
+          await coach.getByLabel("E-mail").fill("ana@example.com");
+          await coach.getByRole("button", { name: "Continuar" }).tap();
         } else {
-          await page.getByLabel("E-mail").fill("ana@example.com");
-          await page
+          await coach.getByLabel("E-mail").fill("ana@example.com");
+          await coach
             .getByLabel("Quantos alunos você atende?")
             .selectOption("16-40");
         }
-        await page.getByLabel("Nome").fill("Ana Souza");
-        await page.getByRole("checkbox").tap();
-        await page
+        await coach.getByLabel("Nome").fill("Ana Souza");
+        await coach.getByRole("checkbox").tap();
+        await coach
           .getByRole("button", {
             name:
               route === "/versao-b/"
