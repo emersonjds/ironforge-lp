@@ -829,6 +829,14 @@
   color: var(--text);
   font-family: var(--font-dm-sans-local), ui-sans-serif, system-ui, sans-serif;
 
+  & [data-theme="light"] {
+    --heading: inherit;
+    --muted: inherit;
+    --ring: inherit;
+    background: var(--bg);
+    color: var(--text);
+  }
+
   & .font-serif {
     font-style: italic;
     font-weight: 500;
