@@ -4,6 +4,7 @@ import { metadata as model1Metadata } from "./modelo-1/page";
 import { metadata as model2Metadata } from "./modelo-2/page";
 import { metadata as model3Metadata } from "./modelo-3/page";
 import { metadata as model4Metadata } from "./modelo-4/page";
+import { metadata as model5Metadata } from "./modelo-5/page";
 import { metadata as model6Metadata } from "./modelo-6/page";
 import robots from "./robots";
 import sitemap from "./sitemap";
@@ -51,6 +52,7 @@ describe("template routes", () => {
     ["modelo-1", model1Metadata],
     ["modelo-2", model2Metadata],
     ["modelo-4", model4Metadata],
+    ["modelo-5", model5Metadata],
     ["modelo-3", model3Metadata],
     ["modelo-6", model6Metadata],
   ])(
