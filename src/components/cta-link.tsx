@@ -14,15 +14,17 @@ const VARIANT_CLASS = {
 export const CtaLink = ({
   href,
   variant = "primary",
+  className = "",
   children,
 }: {
   href: string;
   variant?: keyof typeof VARIANT_CLASS;
+  className?: string;
   children: ReactNode;
 }) => (
   <a
     href={href}
-    className={`inline-flex items-center justify-center gap-3 text-center ${VARIANT_CLASS[variant]}`}
+    className={`inline-flex items-center justify-center gap-3 text-center ${VARIANT_CLASS[variant]} ${className}`}
   >
     {children}
     {variant === "primary" ? (

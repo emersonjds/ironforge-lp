@@ -36,7 +36,11 @@ export const Hero = () => (
           <CtaLink href="#acesso-antecipado">
             Quero meu acesso antecipado
           </CtaLink>
-          <CtaLink href="#como-funciona" variant="secondary">
+          <CtaLink
+            href="#como-funciona"
+            variant="secondary"
+            className="text-fg decoration-primary"
+          >
             Ver como funciona
           </CtaLink>
         </div>
