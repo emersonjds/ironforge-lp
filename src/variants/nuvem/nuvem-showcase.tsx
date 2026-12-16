@@ -9,7 +9,7 @@ import { SectionWrapper } from "@/components/section-wrapper";
 import { TESTIMONIALS } from "@/content/testimonials";
 import { COLUMNS, ROWS } from "@/sections/comparison";
 import { CARDS } from "@/sections/differentiators";
-import { EstudioHeading } from "./estudio-heading";
+import { NuvemHeading } from "./nuvem-heading";
 
 const SCREENS = [AppHomeMockup, WorkoutMockup, ProgressMockup];
 
@@ -19,14 +19,14 @@ export const SoonBadge = () => (
   </span>
 );
 
-export const EstudioApp = () => (
+export const NuvemApp = () => (
   <SectionWrapper id="app-do-aluno" aria-labelledby="app-titulo">
-    <EstudioHeading
+    <NuvemHeading
       id="app-titulo"
       lead="Treino de hoje em 5 segundos e vídeo de cada exercício."
     >
       Seu aluno abre o app <em>e sabe o que fazer</em>
-    </EstudioHeading>
+    </NuvemHeading>
     <section
       aria-label="Telas do app do aluno"
       // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be reachable by keyboard
@@ -39,10 +39,7 @@ export const EstudioApp = () => (
             key={Screen.name}
             className="w-[72vw] max-w-[280px] shrink-0 snap-center"
           >
-            <Reveal
-              delay={index * 0.08}
-              className="estudio-panel px-6 pt-8 pb-6"
-            >
+            <Reveal delay={index * 0.08} className="nuvem-panel px-6 pt-8 pb-6">
               <IphoneFrame>
                 <Screen />
               </IphoneFrame>
@@ -62,14 +59,14 @@ export const EstudioApp = () => (
   </SectionWrapper>
 );
 
-export const EstudioDifferentiators = () => (
+export const NuvemDifferentiators = () => (
   <SectionWrapper id="diferenciais" aria-labelledby="diferenciais-titulo">
-    <EstudioHeading
+    <NuvemHeading
       id="diferenciais-titulo"
       lead="Página curta, poucos toques, nada escondido atrás de plano caro."
     >
       Leve de usar. <em>Completo onde importa.</em>
-    </EstudioHeading>
+    </NuvemHeading>
     <ul className="grid gap-12 md:gap-20">
       {CARDS.map((card, index) => (
         <li key={card.title}>
@@ -77,7 +74,7 @@ export const EstudioDifferentiators = () => (
             <article className="grid items-center gap-6 md:grid-cols-2 md:gap-16">
               <span
                 aria-hidden="true"
-                className={`estudio-panel grid aspect-[16/9] place-items-center font-serif text-7xl text-primary md:aspect-[4/3] md:text-8xl ${index % 2 ? "md:order-last" : ""}`}
+                className={`nuvem-panel grid aspect-[16/9] place-items-center font-serif text-7xl text-primary md:aspect-[4/3] md:text-8xl ${index % 2 ? "md:order-last" : ""}`}
               >
                 0{index + 1}
               </span>
@@ -99,7 +96,7 @@ export const EstudioDifferentiators = () => (
       revisa.
     </p>
     <div className="mt-10">
-      <a href="#acesso-antecipado" className="estudio-cta min-h-14 px-7">
+      <a href="#acesso-antecipado" className="nuvem-cta min-h-14 px-7">
         Quero meu acesso antecipado
       </a>
     </div>
@@ -116,13 +113,13 @@ const ComparisonValue = ({ value }: { value: string }) =>
     value
   );
 
-export const EstudioComparison = () => (
+export const NuvemComparison = () => (
   <SectionWrapper id="comparacao" aria-labelledby="comparacao-titulo">
-    <EstudioHeading id="comparacao-titulo">
+    <NuvemHeading id="comparacao-titulo">
       O que só o IronForge <em>junta num lugar</em>
-    </EstudioHeading>
+    </NuvemHeading>
     <div className="md:rounded-3xl md:bg-white md:p-4 md:shadow-[0_12px_32px_rgb(43_29_22/0.06)]">
-      <table className="estudio-compare w-full border-collapse text-left">
+      <table className="nuvem-compare w-full border-collapse text-left">
         <caption className="sr-only">
           Comparação entre planilha com WhatsApp, sistema comum e IronForge
         </caption>
@@ -168,19 +165,19 @@ export const EstudioComparison = () => (
   </SectionWrapper>
 );
 
-export const EstudioTestimonials = () => (
+export const NuvemTestimonials = () => (
   <SectionWrapper id="depoimentos" aria-labelledby="depoimentos-titulo">
-    <EstudioHeading
+    <NuvemHeading
       id="depoimentos-titulo"
       lead="Feito junto com um personal parceiro, em uso real desde o início."
     >
       Quem treina e ensina <em>com o IronForge</em>
-    </EstudioHeading>
+    </NuvemHeading>
     <ul className="grid gap-5 md:grid-cols-3">
       {TESTIMONIALS.map((persona, index) => (
         <li key={persona.name}>
           <Reveal delay={index * 0.08} className="h-full">
-            <figure className="estudio-card flex h-full flex-col gap-5 p-7">
+            <figure className="nuvem-card flex h-full flex-col gap-5 p-7">
               <span
                 aria-hidden="true"
                 className="font-serif text-6xl text-primary leading-none"

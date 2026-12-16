@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const route of ["/", "/versao-b/", "/modelo-6/", "/modelo-1/"]) {
+for (const route of ["/", "/modelo-2/", "/modelo-6/", "/modelo-1/"]) {
   test.describe(route, () => {
     const VIEWPORTS = [
       { width: 1440, height: 900 },
@@ -240,7 +240,7 @@ for (const route of ["/", "/versao-b/", "/modelo-6/", "/modelo-1/"]) {
   });
 }
 
-test("loads DM Sans and the italic Fraunces only on version B", async ({
+test("loads Instrument Serif and Instrument Sans only on modelo-2", async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
@@ -260,14 +260,13 @@ test("loads DM Sans and the italic Fraunces only on version B", async ({
     return new Set([...fonts, ...preloads]);
   };
   const home = await fontsOf("/");
-  const versionB = await fontsOf("/versao-b/");
-  const isEstudioFont = (url: string) => /fraunces|dm_sans/.test(url);
-  expect([...home].filter(isEstudioFont)).toEqual([]);
-  const estudioFonts = [...versionB].filter(isEstudioFont);
-  expect(estudioFonts.filter((url) => url.includes("fraunces"))).toEqual([
-    expect.stringContaining("italic"),
-  ]);
-  expect(estudioFonts.filter((url) => url.includes("dm_sans"))).toHaveLength(1);
+  const model2 = await fontsOf("/modelo-2/");
+  const isNuvemFont = (url: string) => /instrument/.test(url);
+  expect([...home].filter(isNuvemFont)).toEqual([]);
+  const nuvemFonts = [...model2].filter(isNuvemFont);
+  expect(nuvemFonts.filter((url) => url.includes("serif"))).toHaveLength(1);
+  expect(nuvemFonts.filter((url) => url.includes("sans"))).toHaveLength(1);
+  expect([...model2].filter((url) => /fraunces|dm_sans/.test(url))).toEqual([]);
 });
 
 test("loads Space Grotesk and Manrope only on version C", async ({
@@ -291,7 +290,7 @@ test("loads Space Grotesk and Manrope only on version C", async ({
   };
   const isBentoFont = (url: string) => /space_grotesk|manrope/.test(url);
   expect((await fontsOf("/")).filter(isBentoFont)).toEqual([]);
-  expect((await fontsOf("/versao-b/")).filter(isBentoFont)).toEqual([]);
+  expect((await fontsOf("/modelo-2/")).filter(isBentoFont)).toEqual([]);
   const bentoFonts = (await fontsOf("/modelo-6/")).filter(isBentoFont);
   expect(
     bentoFonts.filter((url) => url.includes("space_grotesk")),

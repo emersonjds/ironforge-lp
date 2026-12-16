@@ -5,7 +5,7 @@ const NAV_LINKS = [
   { href: "#perguntas", label: "Perguntas" },
 ];
 
-export const EstudioHeader = () => (
+export const NuvemHeader = () => (
   <header className="sticky top-0 z-40 h-[70px] text-fg">
     <div className="site-header-pill">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
@@ -24,7 +24,10 @@ export const EstudioHeader = () => (
             ))}
           </ul>
         </nav>
-        <a href="#acesso-antecipado" className="estudio-cta min-h-11 px-5">
+        <a
+          href="#acesso-antecipado"
+          className="nuvem-header-cta inline-flex min-h-11 items-center px-2 font-medium"
+        >
           Entrar na lista
         </a>
       </div>

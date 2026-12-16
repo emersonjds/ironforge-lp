@@ -6,8 +6,8 @@ import {
   PLAN_COMPARISON,
   PLANS,
 } from "@/content/product";
-import { EstudioHeading } from "./estudio-heading";
-import { SoonBadge } from "./estudio-showcase";
+import { NuvemHeading } from "./nuvem-heading";
+import { SoonBadge } from "./nuvem-showcase";
 
 const BILLING = [
   { id: "cobranca-mensal", label: "Mensal" },
@@ -73,18 +73,18 @@ const Price = ({ value, period }: { value: string; period: string }) => (
   </>
 );
 
-export const EstudioPricing = () => (
+export const NuvemPricing = () => (
   <SectionWrapper
     id="precos"
     aria-labelledby="precos-titulo"
     className="pricing"
   >
-    <EstudioHeading
+    <NuvemHeading
       id="precos-titulo"
       lead="Alunos ilimitados nos planos pagos. O aluno nunca paga."
     >
       Planos para o seu dia a dia. <em>Mais recursos quando você crescer.</em>
-    </EstudioHeading>
+    </NuvemHeading>
     <fieldset className="billing mx-auto mb-12 flex w-fit gap-1 rounded-full border border-line bg-white p-1">
       <legend className="sr-only">Forma de cobrança</legend>
       {BILLING.map((option, index) => (
@@ -110,7 +110,7 @@ export const EstudioPricing = () => (
         <li key={tier.name}>
           <Reveal delay={index * 0.08} className="h-full">
             <article
-              className={`estudio-card flex h-full flex-col gap-4 p-7 ${tier.recommended ? "ring-2 ring-primary" : ""}`}
+              className={`nuvem-card flex h-full flex-col gap-4 p-7 ${tier.recommended ? "ring-2 ring-primary" : ""}`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif text-3xl text-fg">{tier.name}</h3>
@@ -149,7 +149,7 @@ export const EstudioPricing = () => (
                   href="#acesso-antecipado"
                   className={
                     tier.recommended
-                      ? "estudio-cta min-h-12 w-full px-6"
+                      ? "nuvem-cta min-h-12 w-full px-6"
                       : OUTLINE_PILL
                   }
                 >
@@ -178,7 +178,7 @@ export const EstudioPricing = () => (
       <p className="text-fg text-sm">{NETWORK_PLAN.minimum}</p>
       <ul className="grid max-w-[70ch] gap-2 text-fg text-sm">
         {NETWORK_PLAN.soon.map((item) => (
-          <li key={item} className="estudio-dot flex items-baseline gap-2.5">
+          <li key={item} className="nuvem-dot flex items-baseline gap-2.5">
             {item}
           </li>
         ))}
@@ -194,7 +194,7 @@ export const EstudioPricing = () => (
     </article>
     <ul className="mt-10 grid max-w-[70ch] gap-2 text-fg">
       {GUARANTEES.map((line) => (
-        <li key={line} className="estudio-dot flex items-baseline gap-2.5">
+        <li key={line} className="nuvem-dot flex items-baseline gap-2.5">
           {line}
         </li>
       ))}
@@ -209,7 +209,7 @@ export const EstudioPricing = () => (
     <div className="md:rounded-3xl md:bg-white md:p-4 md:shadow-[0_12px_32px_rgb(43_29_22/0.06)]">
       <table
         aria-labelledby="compare-planos"
-        className="estudio-plans w-full border-collapse text-left"
+        className="nuvem-plans w-full border-collapse text-left"
       >
         <thead>
           <tr>

@@ -37,7 +37,7 @@ const DEVICES = [
 
 const HOME_ROUTES = [
   "/",
-  "/versao-b/",
+  "/modelo-2/",
   "/modelo-6/",
   "/modelo-3/",
   "/modelo-1/",
@@ -193,7 +193,7 @@ for (const { name, width, height, ...options } of DEVICES) {
         await form
           .getByRole("button", {
             name:
-              route === "/versao-b/"
+              route === "/modelo-2/"
                 ? "Continuar"
                 : "Quero meu acesso antecipado",
           })
@@ -216,7 +216,7 @@ for (const { name, width, height, ...options } of DEVICES) {
         await mockApi(page);
         await page.goto(route);
         const coach = page.locator("#acesso-antecipado");
-        if (route === "/versao-b/") {
+        if (route === "/modelo-2/") {
           await coach.getByRole("radio", { name: "16 a 40" }).tap();
           await coach.getByLabel("E-mail").fill("ana@example.com");
           await coach.getByRole("button", { name: "Continuar" }).tap();
@@ -231,7 +231,7 @@ for (const { name, width, height, ...options } of DEVICES) {
         await coach
           .getByRole("button", {
             name:
-              route === "/versao-b/"
+              route === "/modelo-2/"
                 ? "Garantir minha vaga"
                 : "Quero meu acesso antecipado",
           })

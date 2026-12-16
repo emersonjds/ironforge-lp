@@ -1,19 +1,19 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import Model1, { metadata as model1Metadata } from "./modelo-1/page";
+import Model2, { metadata as model2Metadata } from "./modelo-2/page";
 import Model3, { metadata as model3Metadata } from "./modelo-3/page";
 import Model6, { metadata as model6Metadata } from "./modelo-6/page";
 import Home from "./page";
 import sitemap from "./sitemap";
-import VersionB, { metadata as versionBMetadata } from "./versao-b/page";
 
 vi.mock("next/font/local", () => ({
-  default: () => ({ variable: "font-fraunces" }),
+  default: () => ({ variable: "font-local" }),
 }));
 
 describe("final CTA variant pages", () => {
   it.each([
-    ["B", versionBMetadata],
+    ["modelo-2", model2Metadata],
     ["modelo-1", model1Metadata],
     ["modelo-3", model3Metadata],
     ["modelo-6", model6Metadata],
@@ -35,7 +35,7 @@ describe("final CTA variant pages", () => {
     expect(document.querySelector("form[data-steps]")).toBeNull();
     unmount();
 
-    render(<VersionB />);
+    render(<Model2 />);
     expect(sectionIds()).toEqual(homeIds);
     expect(document.querySelector("form[data-steps]")).not.toBeNull();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
@@ -43,7 +43,7 @@ describe("final CTA variant pages", () => {
 
   it.each([
     ["/", Home],
-    ["versao-b", VersionB],
+    ["modelo-2", Model2],
     ["modelo-1", Model1],
     ["modelo-3", Model3],
     ["modelo-6", Model6],
@@ -87,6 +87,14 @@ describe("final CTA variant pages", () => {
     home.unmount();
     expect(render(<Model3 />).container.innerHTML).toBe(homeHtml);
     expect(document.body.textContent).not.toMatch(/200\+?\s*alunos/);
+  });
+
+  it("renders modelo-2 in the Cloud Dancer theme", () => {
+    const { container } = render(<Model2 />);
+    expect(container.firstElementChild).toHaveAttribute(
+      "data-theme",
+      "modelo-2",
+    );
   });
 
   it("renders modelo-1 in the monochrome theme", () => {

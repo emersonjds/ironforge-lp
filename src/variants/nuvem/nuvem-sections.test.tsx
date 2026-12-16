@@ -1,16 +1,16 @@
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { EstudioPage } from "./estudio-page";
+import { NuvemPage } from "./nuvem-page";
 
 vi.mock("next/font/local", () => ({
-  default: () => ({ variable: "font-fraunces" }),
+  default: () => ({ variable: "font-local" }),
 }));
 
 const sectionById = (id: string) => document.getElementById(id) as HTMLElement;
 
-describe("EstudioPage closing sections", () => {
+describe("NuvemPage closing sections", () => {
   beforeEach(() => {
-    render(<EstudioPage />);
+    render(<NuvemPage />);
   });
 
   it("no longer renders any section of version A", () => {
@@ -109,6 +109,6 @@ describe("EstudioPage closing sections", () => {
     const sticky = document.querySelector(".sticky-cta") as HTMLElement;
     expect(
       within(sticky).getByRole("link", { name: "Garantir acesso antecipado" }),
-    ).toHaveClass("estudio-cta");
+    ).toHaveClass("nuvem-cta");
   });
 });

@@ -6,7 +6,7 @@ module.exports = {
         "http://localhost/",
         "http://localhost/privacidade/",
         "http://localhost/termos/",
-        "http://localhost/versao-b/",
+        "http://localhost/modelo-2/",
         "http://localhost/modelo-6/",
         "http://localhost/modelo-1/",
       ],

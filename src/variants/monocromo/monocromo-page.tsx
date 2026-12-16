@@ -1,13 +1,13 @@
 import localFont from "next/font/local";
 import { structuredDataJson } from "@/content/structured-data";
-import { EstudioFaq, EstudioFooter } from "../estudio/estudio-closing";
-import { EstudioPricing } from "../estudio/estudio-pricing";
+import { NuvemFaq, NuvemFooter } from "../nuvem/nuvem-closing";
+import { NuvemPricing } from "../nuvem/nuvem-pricing";
 import {
-  EstudioApp,
-  EstudioComparison,
-  EstudioDifferentiators,
-  EstudioTestimonials,
-} from "../estudio/estudio-showcase";
+  NuvemApp,
+  NuvemComparison,
+  NuvemDifferentiators,
+  NuvemTestimonials,
+} from "../nuvem/nuvem-showcase";
 import { MonocromoHeader, MonocromoHero } from "./monocromo-hero";
 import {
   MonocromoHowItWorks,
@@ -50,12 +50,12 @@ export const MonocromoPage = () => (
       <MonocromoHero />
       <MonocromoProblem />
       <MonocromoHowItWorks />
-      <EstudioApp />
-      <EstudioDifferentiators />
-      <EstudioComparison />
-      <EstudioTestimonials />
-      <EstudioPricing />
-      <EstudioFaq />
+      <NuvemApp />
+      <NuvemDifferentiators />
+      <NuvemComparison />
+      <NuvemTestimonials />
+      <NuvemPricing />
+      <NuvemFaq />
       <MonocromoLeadForm />
       <MonocromoStickyCta />
     </main>
@@ -66,6 +66,6 @@ export const MonocromoPage = () => (
       dangerouslySetInnerHTML={{ __html: structuredDataJson }}
     />
     <script src="/lead-form.js" defer data-keep />
-    <EstudioFooter />
+    <NuvemFooter />
   </div>
 );

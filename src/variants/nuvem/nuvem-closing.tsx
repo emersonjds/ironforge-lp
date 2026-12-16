@@ -8,12 +8,12 @@ const LEGAL_LINKS = [
   { href: "/termos/", label: "Termos de Uso" },
 ];
 
-export const EstudioFaq = () => (
+export const NuvemFaq = () => (
   <SectionWrapper id="perguntas" aria-labelledby="perguntas-titulo">
     <div className="mx-auto max-w-[760px]">
       <h2
         id="perguntas-titulo"
-        className="mb-10 text-balance font-serif text-estudio-h2 text-fg md:mb-14"
+        className="mb-10 text-balance font-serif text-nuvem-h2 text-fg md:mb-14"
       >
         Perguntas de quem <em>treina e ensina</em>
       </h2>
@@ -37,13 +37,13 @@ export const EstudioFaq = () => (
   </SectionWrapper>
 );
 
-export const EstudioFinalCta = () => (
+export const NuvemFinalCta = () => (
   <SectionWrapper
     id="acesso-antecipado"
     aria-labelledby="acesso-titulo"
     className="bg-(--bg)"
   >
-    <div className="estudio-card mx-auto max-w-[600px] px-5 py-10 text-center md:px-10">
+    <div className="nuvem-card mx-auto max-w-[600px] px-5 py-10 text-center md:px-10">
       <h2
         id="acesso-titulo"
         className="text-balance font-serif text-4xl text-fg md:text-5xl"
@@ -70,7 +70,7 @@ export const EstudioFinalCta = () => (
   </SectionWrapper>
 );
 
-export const EstudioFooter = () => (
+export const NuvemFooter = () => (
   <footer className="bg-(--text) text-(--bg) [--ring:var(--bg)]">
     <div className="mx-auto w-full max-w-7xl px-5 py-12 text-center md:px-8">
       <p className="font-serif text-4xl">IronForge</p>
@@ -95,9 +95,9 @@ export const EstudioFooter = () => (
   </footer>
 );
 
-export const EstudioStickyCta = () => (
+export const NuvemStickyCta = () => (
   <div className="sticky-cta sticky bottom-0 z-40 flex flex-col border-line border-t bg-white/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-    <a href="#acesso-antecipado" className="estudio-cta min-h-12 px-6">
+    <a href="#acesso-antecipado" className="nuvem-cta min-h-12 px-6">
       Garantir acesso antecipado
     </a>
   </div>

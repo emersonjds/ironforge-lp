@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { EstudioPage } from "@/variants/estudio/estudio-page";
+import { NuvemPage } from "@/variants/nuvem/nuvem-page";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   robots: { index: false, follow: false },
 };
 
-const VersionB = () => <EstudioPage />;
+const Model2 = () => <NuvemPage />;
 
-export default VersionB;
+export default Model2;

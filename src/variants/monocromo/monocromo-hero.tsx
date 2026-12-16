@@ -33,7 +33,7 @@ export const MonocromoHeader = () => (
             ))}
           </ul>
         </nav>
-        <a href={COACH_HREF} className="estudio-cta min-h-11 px-5">
+        <a href={COACH_HREF} className="nuvem-cta min-h-11 px-5">
           Entrar na lista
         </a>
       </div>
@@ -47,7 +47,7 @@ export const MonocromoCtas = ({ compact = false }: { compact?: boolean }) => (
     <div className="grid gap-2">
       <a
         href={COACH_HREF}
-        className={`estudio-cta px-6 ${compact ? "min-h-12" : "min-h-14"}`}
+        className={`nuvem-cta px-6 ${compact ? "min-h-12" : "min-h-14"}`}
       >
         {COACH_CTA}
         <ArrowRight />

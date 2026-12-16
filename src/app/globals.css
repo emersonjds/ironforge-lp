@@ -40,10 +40,10 @@
   --text-h3--line-height: 1;
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
   --text-lead--line-height: 1.5;
-  --text-estudio-hero: clamp(2.75rem, 1.6rem + 4.4vw, 5.25rem);
-  --text-estudio-hero--line-height: 1.04;
-  --text-estudio-h2: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
-  --text-estudio-h2--line-height: 1.08;
+  --text-nuvem-hero: clamp(2.5rem, 7vw, 6rem);
+  --text-nuvem-hero--line-height: 1;
+  --text-nuvem-h2: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --text-nuvem-h2--line-height: 1.08;
   --text-bento-hero: clamp(2.5rem, 1.6rem + 3vw, 4rem);
   --text-bento-hero--line-height: 1.04;
   --text-bento-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
@@ -748,17 +748,16 @@
     visibility: hidden;
   }
 
-  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans),
-  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans)
+  :is(.compare, .nuvem-compare, .nuvem-plans, .bento-compare, .bento-plans),
+  :is(.compare, .nuvem-compare, .nuvem-plans, .bento-compare, .bento-plans)
     tbody,
-  :is(.compare, .estudio-compare, .bento-compare) tr,
-  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans)
-    th,
-  :is(.compare, .estudio-compare, .bento-compare) td {
+  :is(.compare, .nuvem-compare, .bento-compare) tr,
+  :is(.compare, .nuvem-compare, .nuvem-plans, .bento-compare, .bento-plans) th,
+  :is(.compare, .nuvem-compare, .bento-compare) td {
     display: block;
   }
 
-  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans)
+  :is(.compare, .nuvem-compare, .nuvem-plans, .bento-compare, .bento-plans)
     thead {
     position: absolute;
     width: 1px;
@@ -768,20 +767,20 @@
     white-space: nowrap;
   }
 
-  :is(.compare, .estudio-compare, .bento-compare) tr {
+  :is(.compare, .nuvem-compare, .bento-compare) tr {
     margin-bottom: 1rem;
     border: 1px solid rgb(255 255 255 / 0.15);
     border-radius: 14px;
     overflow: hidden;
   }
 
-  :is(.compare, .estudio-compare, .bento-compare) td {
+  :is(.compare, .nuvem-compare, .bento-compare) td {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  :is(.compare, .estudio-compare, .estudio-plans, .bento-compare, .bento-plans)
+  :is(.compare, .nuvem-compare, .nuvem-plans, .bento-compare, .bento-plans)
     td::before {
     content: attr(data-label) / "";
     font-weight: 400;
@@ -836,43 +835,44 @@
   }
 }
 
-[data-theme="estudio"] {
-  --bg: #f4eee6;
-  --surface: #fbf8f3;
+[data-theme="modelo-2"] {
+  --bg: #f0eee9;
+  --surface: #ffffff;
   --card: #ffffff;
-  --text: #2b1d16;
-  --heading: #2b1d16;
-  --muted: #6b5a4e;
-  --subtle: #6b5a4e;
-  --primary: #a3401c;
-  --primary-hover: #8a3616;
+  --text: #111111;
+  --heading: #111111;
+  --muted: #555555;
+  --subtle: #555555;
+  --primary: #0f5c5c;
+  --primary-hover: #0b4747;
   --on-primary: #ffffff;
-  --accent: #d8b48c;
-  --strong: #2b1d16;
-  --on-strong: #f4eee6;
-  --border: #e3d8ca;
-  --ring: #2b1d16;
-  --mock-bg: #fbf8f3;
-  --mock-surface: #f4eee6;
-  --mock-card: #ffffff;
-  --mock-primary: #a3401c;
+  --accent: #bfdcd8;
+  --strong: #111111;
+  --on-strong: #f0eee9;
+  --border: #dad6ce;
+  --ring: #0f5c5c;
+  --mock-bg: #f0eee9;
+  --mock-surface: #ffffff;
+  --mock-card: #e6e3dc;
+  --mock-primary: #0f5c5c;
   --mock-on-primary: #ffffff;
-  --mock-text: #2b1d16;
-  --mock-muted: #6b5a4e;
-  --mock-accent: #d8b48c;
-  --mock-chart-1: #a3401c;
-  --mock-chart-2: #d8b48c;
-  --mock-chart-3: #6b5a4e;
-  --mock-chart-4: #e9dccb;
-  --mock-chrome: #2b1d16;
-  --mock-on-chrome: #f4eee6;
-  --mock-bezel: #cfc3b3;
-  --font-serif: var(--font-fraunces-local), Georgia, serif;
-  --estudio-shadow:
-    0 1px 2px rgb(43 29 22 / 0.04), 0 16px 40px rgb(43 29 22 / 0.07);
+  --mock-text: #111111;
+  --mock-muted: #555555;
+  --mock-accent: #bfdcd8;
+  --mock-chart-1: #0f5c5c;
+  --mock-chart-2: #bfdcd8;
+  --mock-chart-3: #111111;
+  --mock-chart-4: #a8a39a;
+  --mock-chrome: #111111;
+  --mock-on-chrome: #f0eee9;
+  --mock-bezel: #d9d5cc;
+  --font-serif: var(--font-instrument-serif-local), Georgia, serif;
+  --nuvem-shadow:
+    0 1px 2px rgb(15 92 92 / 0.04), 0 24px 48px rgb(17 17 17 / 0.06);
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-dm-sans-local), ui-sans-serif, system-ui, sans-serif;
+  font-family:
+    var(--font-instrument-sans-local), ui-sans-serif, system-ui, sans-serif;
 
   & [data-theme="light"] {
     --heading: inherit;
@@ -883,20 +883,34 @@
   }
 
   & .font-serif {
-    font-style: italic;
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 
   & :is(h1, h2) em {
     color: var(--primary);
+    font-style: normal;
+  }
+
+  & .nuvem-header-cta {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 150ms;
+  }
+
+  & .nuvem-header-cta:hover {
+    text-decoration-color: var(--primary);
   }
 
   & .site-header-pill {
     --pill-bar-bg: var(--bg);
     --pill-bg: rgb(255 255 255 / 0.96);
     --pill-border: var(--border);
-    --pill-shadow: 0 10px 30px rgb(43 29 22 / 0.06);
+    --pill-shadow: 0 10px 30px rgb(17 17 17 / 0.05);
   }
 
   & .hero-glow::before {
@@ -908,10 +922,11 @@
   }
 
   & .hero-stage::before {
-    inset: -6% -20% -4%;
-    border-radius: 999px 999px 40px 40px;
-    background: var(--accent);
-    opacity: 0.55;
+    inset: -8% -18%;
+    border-radius: 32px;
+    background: var(--card);
+    box-shadow: 0 48px 48px -24px rgb(15 92 92 / 0.12);
+    opacity: 1;
   }
 
   & .hero-phone {
@@ -920,8 +935,8 @@
 
   & .hero-phone [data-device] {
     box-shadow:
-      0 2px 4px rgb(43 29 22 / 0.08),
-      0 24px 48px rgb(43 29 22 / 0.14);
+      0 2px 4px rgb(17 17 17 / 0.06),
+      0 24px 48px rgb(15 92 92 / 0.12);
   }
 
   & .hero-chip {
@@ -929,12 +944,12 @@
     border-radius: 999px;
     background: var(--card);
     backdrop-filter: none;
-    box-shadow: 0 8px 24px rgb(43 29 22 / 0.08);
+    box-shadow: 0 8px 24px rgb(17 17 17 / 0.06);
     color: var(--text);
   }
 
   & .hero-chip::before,
-  & .estudio-dot::before {
+  & .nuvem-dot::before {
     content: "";
     width: 0.5rem;
     height: 0.5rem;
@@ -943,19 +958,19 @@
     box-shadow: 0 0 0 3px var(--accent);
   }
 
-  & .estudio-card {
+  & .nuvem-card {
     border: 1px solid var(--border);
     border-radius: 24px;
     background: var(--card);
-    box-shadow: var(--estudio-shadow);
+    box-shadow: var(--nuvem-shadow);
   }
 
-  & .estudio-panel {
+  & .nuvem-panel {
     border-radius: 24px;
-    background: color-mix(in srgb, var(--accent) 45%, var(--surface));
+    background: color-mix(in srgb, var(--accent) 35%, var(--surface));
   }
 
-  & .estudio-cta {
+  & .nuvem-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -969,7 +984,7 @@
       transform 150ms var(--ease-snap);
   }
 
-  & .estudio-cta:hover {
+  & .nuvem-cta:hover {
     background: var(--primary-hover);
   }
 
@@ -978,12 +993,12 @@
   }
 
   @media (max-width: 767px) {
-    & .estudio-compare tr {
+    & .nuvem-compare tr {
       border-color: var(--border);
       background: var(--card);
     }
 
-    & .estudio-plans tr {
+    & .nuvem-plans tr {
       display: flex;
       flex-wrap: wrap;
       margin-bottom: 0.75rem;
@@ -992,12 +1007,12 @@
       background: var(--card);
     }
 
-    & .estudio-plans th {
+    & .nuvem-plans th {
       flex-basis: 100%;
       padding-bottom: 0.25rem;
     }
 
-    & .estudio-plans td {
+    & .nuvem-plans td {
       display: flex;
       flex: 1 1 0;
       min-width: 0;
@@ -1010,18 +1025,18 @@
       overflow-wrap: anywhere;
     }
 
-    & .estudio-plans td::before {
+    & .nuvem-plans td::before {
       color: var(--muted);
       font-size: 0.75rem;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    & .estudio-cta:hover {
+    & .nuvem-cta:hover {
       transform: translateY(-1px);
     }
 
-    & .estudio-cta:active {
+    & .nuvem-cta:active {
       transform: scale(0.98);
     }
   }
@@ -1474,7 +1489,7 @@
     letter-spacing: -0.045em;
   }
 
-  & :is(.mono-h2, .text-estudio-h2) {
+  & :is(.mono-h2, .text-nuvem-h2) {
     font-size: clamp(2.25rem, 1.5rem + 4vw, 5rem);
     line-height: 0.95;
     letter-spacing: -0.04em;
@@ -1491,7 +1506,7 @@
     text-transform: uppercase;
   }
 
-  & :is(.estudio-cta, .mono-outline, .mono-invert) {
+  & :is(.nuvem-cta, .mono-outline, .mono-invert) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1516,7 +1531,7 @@
     color: #0a0a0a;
   }
 
-  & :is(.estudio-cta, .mono-outline):hover {
+  & :is(.nuvem-cta, .mono-outline):hover {
     border-color: var(--primary-hover);
     background: var(--primary-hover);
     color: var(--on-primary);
@@ -1577,7 +1592,7 @@
     background: var(--primary);
   }
 
-  & :is(.estudio-card, .estudio-panel) {
+  & :is(.nuvem-card, .nuvem-panel) {
     border: 2px solid var(--primary);
     border-radius: 0;
     background: var(--card);
@@ -1592,14 +1607,14 @@
     border-radius: 0;
   }
 
-  & .estudio-dot::before {
+  & .nuvem-dot::before {
     content: "";
     width: 0.5rem;
     height: 0.5rem;
     background: var(--primary);
   }
 
-  & .estudio-compare thead :is(tr, th) {
+  & .nuvem-compare thead :is(tr, th) {
     background: var(--primary);
     color: var(--on-primary);
   }
@@ -1612,12 +1627,12 @@
   }
 
   @media (max-width: 767px) {
-    & .estudio-compare tr {
+    & .nuvem-compare tr {
       border-color: var(--primary);
       background: var(--card);
     }
 
-    & .estudio-plans tr {
+    & .nuvem-plans tr {
       display: flex;
       flex-wrap: wrap;
       margin-bottom: 0.75rem;
@@ -1625,12 +1640,12 @@
       background: var(--card);
     }
 
-    & .estudio-plans th {
+    & .nuvem-plans th {
       flex-basis: 100%;
       padding-bottom: 0.25rem;
     }
 
-    & .estudio-plans td {
+    & .nuvem-plans td {
       display: flex;
       flex: 1 1 0;
       min-width: 0;
@@ -1643,7 +1658,7 @@
       overflow-wrap: anywhere;
     }
 
-    & .estudio-plans td::before {
+    & .nuvem-plans td::before {
       color: var(--muted);
       font-size: 0.75rem;
     }
