@@ -8,7 +8,7 @@ Research: `docs/research/2026-12-15-landing-templates-research.md` (section numb
 |---|---|---|
 | A Placar (carbon `#0f0f0f`, orange `#ff5b14`, Anton and Inter) | **Kept, as T3** | After the research it is the dominant workout-app palette (black neutral with one hot accent, Strava `#FC4C02`, R§2), not just a brand scan. Its tokens and AA numbers in IRON-201 stand. |
 | B Estúdio (bone, terracotta, Fraunces and DM Sans) | **Replaced** | Bone `#f4eee6` sits next to Cloud Dancer `#F0EEE9`, but terracotta and the serif italic have no research behind them. T2 takes the light-neutral slot with a reason. |
-| C Bento (lavender, violet, Space Grotesk and Manrope) | **Kept, as T6** | Its bento tiles read like Instagram story cards, and the violet and pink palette is the friendliest of the set. It fills the student and Instagram slot with a dual CTA at equal weight. Tokens and AA numbers in IRON-201 stand. |
+| C Bento (lavender, violet, Space Grotesk and Manrope) | **Kept, as T6** | Its bento tiles read like Instagram story cards, and the violet and pink palette is the friendliest of the set. It fills the Instagram slot for trainers. Tokens and AA numbers in IRON-201 stand. |
 
 ## Overview
 
@@ -153,46 +153,35 @@ Icons are inline SVG copied into `src/components/icons/<set>.tsx`, holding only 
 
 - `/` stays the current default (`home-page.tsx`, A Placar) until the client picks. After the pick, the winner moves to `/` and the other templates are deleted (IRON-201 "losers get deleted").
 - `/modelo-1/` to `/modelo-6/` are `src/app/modelo-n/page.tsx`. Each one exports `metadata` with `robots: { index: false, follow: false }` and `alternates: { canonical: "/" }`, and is left out of `src/app/sitemap.ts`. Copy the pattern from `src/app/versao-b/page.tsx`. `src/app/crawl.test.ts` asserts noindex and the canonical for all six.
-- `/modelo-3/` renders the same `HomePage` as `/`, with the dual CTA. `/versao-b/` and `/versao-c/` are deleted in the slices that ship T2 and T6. They are noindex pages with no inbound links, so no redirect is added (add a 308 only if Railway logs show hits).
+- `/modelo-3/` renders the same `HomePage` as `/`; the route stays because the client deck numbers it. `/versao-b/` and `/versao-c/` are deleted in the slices that ship T2 and T6. They are noindex pages with no inbound links, so no redirect is added (add a 308 only if Railway logs show hits).
 
-## Dual-audience CTA and copy (pt-BR)
+## Trainer CTA and copy (pt-BR)
 
-The structure is shared by all six templates. Only the styling differs.
+Owner decision (2026-12-15): the landing page sells to personal trainers only. Students are the trainers' end clients and get the app because their trainer adopted it, so there is no student path, no "Sou aluno" button and no `audience` field (IRON-203 closed; the API rejects the key).
 
-- **Coach path.** Goes to the existing early-access form `#acesso-antecipado` (two-step form per the lead-capture decision), which sends `audience: "coach"` plus `studentRange`.
-- **Student path.** Goes to a new section `#lista-aluno` with a short form: name, email, consent and the honeypot. It sends `audience: "athlete"`, `source: "lp"` and **no `studentRange`**. There is no WhatsApp field for students. Same `lead-form.js`, which branches on a `data-audience` attribute on the form. It depends on the API card that adds `audience` to `POST /leads`. Until that ships, the student form stays out of `/` and only the `/modelo-n/` routes render it.
-- Shared copy goes into `src/content/cta.ts` (new) so that templates differ in design, not words, and the A/B compares the layout.
+- **One path.** Every CTA goes to the early-access form `#acesso-antecipado` (two-step form where the template uses it per the lead-capture decision), which sends `studentRange` and no `audience`.
+- Shared copy lives in `src/content/cta.ts` so templates differ in design, not words.
 
 | Slot | pt-BR copy |
 |---|---|
-| Hero primary (coach) | **"Sou personal"**, with the sublabel "30 dias grátis, sem cartão" |
-| Hero secondary (student) | **"Sou aluno"**, with the sublabel "O app é grátis para você" |
-| Hero helper under the buttons | "Personal monta e acompanha. Aluno treina e evolui." |
-| Student section `#lista-aluno` title | "Treina com personal? O app é grátis para você." |
-| Student section body | "Entre na lista e avisamos quando o IronForge chegar para você. Treino do dia em 5 segundos, vídeo de cada exercício e sua evolução na palma da mão." |
-| Student submit | "Quero o app" |
-| Student success | "Pronto! Você está na lista. Avisamos por e-mail quando o app abrir para você." |
-| Student privacy line | "Seus dados ficam só com o IronForge. Veja a Política de Privacidade." (same link as coach) |
-| Student share line (referral) | "Seu personal ainda não usa? Mande para ele." This is a `wa.me` link with the text "Achei um app de treino para personal: IronForge. 30 dias grátis, sem cartão. {SITE_URL}" |
-| Coach share line (after success) | "Conhece um personal afogado em planilha? Mande o IronForge para ele." This is a `wa.me` link with the same text. |
-| Sticky CTA (mobile, two buttons) | "Sou personal" (primary) and "Sou aluno" (secondary). It hides while either form is in view. |
+| Hero primary | **"Quero meu acesso antecipado"**, with the sublabel "30 dias grátis, sem cartão" |
+| Hero secondary | "Ver como funciona" (`#como-funciona`), as the template's ghost or outline link |
+| Sticky CTA (mobile, one button) | the primary label; it hides while the form is in view |
 | Header | "Entrar na lista" (unchanged), going to `#acesso-antecipado` |
-| Final CTA title | "Personal monta. Aluno treina. Os dois evoluem." |
-| Final CTA coach card | "Quero meu acesso antecipado" (unchanged label; `#acesso-antecipado`) |
-| Final CTA student card | "Quero o app no meu celular" (`#lista-aluno`) |
-| Honest urgency (coach only) | "Preço fundador travado para os 100 primeiros." (existing decision; no counters) |
+| Final CTA | the trainer `LeadForm` (unchanged) |
+| Honest urgency | "Preço fundador travado para os 100 primeiros." (existing decision; no counters) |
 | Creator proof (hero proof row) | "Criado junto com um personal que atende mais de 200 alunos." **Owner must confirm** the claim, plus the name, photo and quote, before it ships. Until then the row uses the existing "Feito com personal parceiro". |
 
-The weight is template-specific. In T6, both hero buttons are the same size and fill (the Instagram students are the main traffic). In T1 to T5, "Sou personal" is filled and "Sou aluno" is outlined or text.
+The weight is template-specific: T1 a black block button with an outline secondary, T3 the orange `CtaLink`, T6 a violet pill with a ghost pill secondary.
 
 ## Layout per section
 
-The section ids are unchanged, and `#lista-aluno` is new and sits just before the final CTA. T3 and T6 keep the IRON-201 A and C layouts cell by cell, with the deltas listed in the last two columns.
+The section ids are unchanged. T3 and T6 keep the IRON-201 A and C layouts cell by cell, with the deltas listed in the last two columns.
 
 | Section | T1 Monocromo | T2 Nuvem | T4 Vitrine | T5 Revista | T3 Placar (delta from A) | T6 Bento (delta from C) |
 |---|---|---|---|---|---|---|
 | Header | white bar with a 2 px black bottom rule; wordmark left; black rectangle CTA right; becomes the pill on scroll (existing) | transparent bar on Cloud Dancer; serif wordmark; teal text link CTA | white pill floating 12 px from the top; cobalt pill CTA | black, with the logo set in Syne at 24 px; the menu as an outlined uppercase word list (Gymbox) | unchanged | unchanged |
-| Hero | type poster: h1 in Archivo 800 at clamp(48px, 11vw, 160px), black, left-aligned, two lines; one word in red; two CTAs in a row under it; the phone sits below on mobile and at the right edge cut by the viewport on desktop | centred h1 in Instrument Serif at clamp(40px, 7vw, 96px), max 14 ch; CTAs centred; the phone on a white card with a 48 px radius-free shadow, floating under the text | split 50/50 on desktop (stacked on mobile, portrait first): left, the trainer portrait (owner photo, `<img>` with width and height, not LCP) on a cobalt block offset by 24 px; right, the h1 in Bricolage plus the CTAs plus the phone overlapping the block edge | h1 at 18vw spanning the full width, black on black with a 1 px `#EEEEEE` text stroke and filled gold on its last word; under it a horizontal scroll-snap track of three phones (today's workout, player, progress) | adds the dual CTA row; "Sou aluno" is an outline in `#F5F1EA` | both hero CTAs are pills at the same size: violet "Sou personal" and pink-filled with ink text "Sou aluno" |
+| Hero | type poster: h1 in Archivo 800 at clamp(48px, 11vw, 160px), black, left-aligned, two lines; one word in red; the primary CTA and the outline "Ver como funciona" under it; the phone sits below on mobile and at the right edge cut by the viewport on desktop | centred h1 in Instrument Serif at clamp(40px, 7vw, 96px), max 14 ch; CTAs centred; the phone on a white card with a 48 px radius-free shadow, floating under the text | split 50/50 on desktop (stacked on mobile, portrait first): left, the trainer portrait (owner photo, `<img>` with width and height, not LCP) on a cobalt block offset by 24 px; right, the h1 in Bricolage plus the CTAs plus the phone overlapping the block edge | h1 at 18vw spanning the full width, black on black with a 1 px `#EEEEEE` text stroke and filled gold on its last word; under it a horizontal scroll-snap track of three phones (today's workout, player, progress) | unchanged | a violet pill "Quero meu acesso antecipado" plus a ghost pill "Ver como funciona" |
 | Proof | a row of three numbers in Archivo 800 ("30 dias", "R$ 0 para o aluno", "1 toque") separated by 2 px rules | one serif sentence of proof plus the creator proof line, in muted | the creator card: avatar, handle, "200+ alunos" (once confirmed), one quote; styled as an Instagram story card | mono line items like a masthead: "Nº 01 / TREINO / PERSONAL / ALUNO" | creator line under the scoreboard strip | the proof tile shows the creator handle |
 | Problem | three rows; a Lucide icon in a 40 px black square; text right; hairline between rows | two columns: serif pull quote left, three short paragraphs right with Phosphor Light icons inline | three cards with 32 px radius on `--surface`, duotone icons, cobalt numbers | numerals 01 to 03 at 30vw in gold outline, with text in mono beside them | unchanged | unchanged |
 | How it works | numbered steps 1 to 3 in a 3-column grid, a black top rule each, and a red step marker on the active step (scroll-driven) | a vertical list with teal dots and a thin line | three pills in a row (Montar, Atribuir, Acompanhar), each opening a card below via `<details>` (zero JS) | the horizontal sticky track: the section pins and three panels slide left as you scroll (Fuoripista) | unchanged | unchanged |
@@ -202,10 +191,9 @@ The section ids are unchanged, and `#lista-aluno` is new and sits just before th
 | Testimonials | one big quote in Archivo 800, black on `#F5F5F5`, with the name below | three serif quotes in a row | story-style 9:16 cards in a scroll-snap row (the Instagram visual language) | the quote in Syne at 40 px with mono attribution | unchanged | unchanged |
 | Pricing | `PLANS` as three columns, each with a 2 px border; Pro has a black fill and a red "Recomendado" label | three white cards; Pro has a teal border | three 32 px cards; Pro has a cobalt fill and white text | a mono price list like a menu: plan name, dotted leader, price | unchanged | unchanged |
 | FAQ | `details` with a Lucide `plus` that rotates 45° when open; 2 px rules | `details` with serif questions | `details` in 24 px rounded cards | `details` with mono questions and gold plus signs | unchanged | unchanged |
-| Student waitlist `#lista-aluno` (new) | split box: black left half with the title in white; white right half with the form | white card centred on Cloud Dancer | a sky `#BFD4FF` block with ink text and the form in a white card | gold full-bleed band, black text, the form inline on desktop | dark card, orange outline, with the share line under it | a pink tile spanning 2 columns, with the form in a white tile |
-| Final CTA | two black rectangles side by side (coach / student) on white, each with a title and a button | two serif lines with two buttons under them | a full-width cobalt block with two white cards | a black section whose last word in gold is 20vw; two mono links as big bars | adds the student card next to the existing form | violet tile plus pink tile |
+| Final CTA | the black form section with the founder offer | the form on a white card | the form in a white card on cobalt | the form on black with gold accents | unchanged | the form tile |
 | Footer | white, black text, red underline on hover | Cloud Dancer, muted links | ink `#0B1533` with white text | black, with the oversized wordmark in outline | unchanged | unchanged |
-| Sticky CTA (mobile) | a white bar with a 2 px black top rule; two buttons at 50/50, black and outline | a Cloud Dancer bar; teal pill plus text link | a floating white pill holding two cobalt and white segments | a black bar with gold and outline halves | two halves, orange and outline | two floating pills, violet and pink |
+| Sticky CTA (mobile) | a white bar with a 2 px black top rule; one black block button | a Cloud Dancer bar; one teal pill | a floating white pill holding one cobalt segment | a black bar with one gold button | unchanged | one floating violet pill |
 
 All CTAs are at least 44 px tall, form fields use a 16 px font, and nothing scrolls horizontally at 375 px except the deliberate scroll-snap tracks (T4 differentiators and testimonials, T5 hero), which use `overflow-x: auto` inside the section and never on the body.
 
@@ -226,8 +214,8 @@ Motion is CSS only. Everything sits in `@supports (animation-timeline: view()) {
 
 Every slice extends `src/app/contrast.test.ts` with its token table and adds its route to `src/app/variants.test.tsx` and `crawl.test.ts`. It runs the slice tests, typecheck, lint and build, and takes at most 2 screenshots (375 and 1440) of its route. The Lighthouse run happens once, in the main session. A slice that runs over its 15 minutes splits in two: tokens plus hero, then the rest.
 
-1. **T3 Placar plus the shared dual CTA.** Add `src/content/cta.ts` (the copy above). In `src/sections/hero.tsx` and `sticky-cta.tsx`, the dual buttons go through `src/components/cta-link.tsx`. Add a new `src/sections/student-waitlist.tsx` (copy of `lead-form.tsx`, with fields cut, `data-audience="athlete"` and the share line). Add `audience` to the payload in the lead-form script. Add `src/app/modelo-3/page.tsx` rendering `HomePage`. `/` gets the dual CTA only after the API ships `audience`.
-2. **T6 Bento.** Move `src/app/versao-c/page.tsx` to `src/app/modelo-6/page.tsx` and delete `versao-c`. Rename `[data-theme="bento"]` to `modelo-6` in `globals.css`. In `src/variants/bento/bento-hero.tsx`, both CTAs become equal pills. Add the student tile in `bento-closing.tsx`. Add the Phosphor Fill glyphs.
+1. **T3 Placar plus the shared CTA copy.** Add `src/content/cta.ts` (the copy above). Add `src/app/modelo-3/page.tsx` rendering `HomePage`.
+2. **T6 Bento.** Move `src/app/versao-c/page.tsx` to `src/app/modelo-6/page.tsx` and delete `versao-c`. Rename `[data-theme="bento"]` to `modelo-6` in `globals.css`. In `src/variants/bento/bento-hero.tsx`, the CTA becomes a violet pill. Add the Phosphor Fill glyphs.
 3. **T1 Monocromo.** Copy `src/variants/estudio/*` to `src/variants/monocromo/*` (page, header, hero, heading, problem, how-it-works, showcase, pricing, closing), restyle them per the table, and add the `[data-theme="modelo-1"]` scope. Add `src/app/modelo-1/page.tsx` with the Archivo `localFont`. Add the Lucide glyphs.
 4. **T2 Nuvem.** Move `src/app/versao-b/page.tsx` to `src/app/modelo-2/page.tsx` and delete `versao-b`. Rename `src/variants/estudio/*` to `src/variants/nuvem/*` and restyle. It is the closest existing layout (centred serif, vertical timeline). Replace the `estudio` theme scope with `modelo-2`. Swap the fonts to Instrument Serif and Instrument Sans, deleting the Fraunces and DM Sans files. Add the Phosphor Light glyphs.
 5. **T4 Vitrine.** Copy `src/variants/bento/*` to `src/variants/vitrine/*` for the grid primitives, rebuild the hero as the split portrait, and add the scroll-snap rows. Add the `modelo-4` scope, `src/app/modelo-4/page.tsx` with Bricolage and Figtree, and the Phosphor Duotone glyphs. The portrait uses a placeholder until the owner sends the photo (blocked on the owner, not on code).
@@ -246,6 +234,6 @@ Order rationale: slice 1 builds the shared pieces, slices 2 and 4 reuse the exis
 - No Instagram embed (it is third-party JS and breaks Lighthouse 100).
 - No per-template copy variants beyond what is listed above.
 - No italic for Instrument Serif.
-- No WhatsApp field for students.
+- No student path, waitlist or `audience` field (owner decision 2026-12-15).
 - No 308 redirects for `/versao-b/` and `/versao-c/`.
 - The Fitfolio palette is not copied, because it could not be found. Swap the T4 tokens if the owner sends the link.
