@@ -45,10 +45,11 @@ for (const route of ["/", "/versao-b/", "/modelo-6/"]) {
         await page.setViewportSize(viewport);
         await page.goto(route);
 
-        for (const name of [
-          "Quero meu acesso antecipado",
-          "Ver como funciona",
-        ]) {
+        const heroLinks =
+          route === "/modelo-6/"
+            ? ["Sou personal", "Sou aluno"]
+            : ["Quero meu acesso antecipado", "Ver como funciona"];
+        for (const name of heroLinks) {
           const box = await page
             .locator("main section")
             .first()

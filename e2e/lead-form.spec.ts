@@ -22,14 +22,20 @@ const mockApi = async (page: Page, status: number, body: unknown = {}) => {
 };
 
 const fillForm = async (page: Page) => {
-  await page.getByLabel("Nome").fill("Ana Souza");
-  await page.getByLabel("E-mail").fill("ana@example.com");
-  await page.getByLabel("Quantos alunos você atende?").selectOption("16-40");
-  await page.getByRole("checkbox").check();
+  const coachForm = page.locator("#acesso-antecipado");
+  await coachForm.getByLabel("Nome").fill("Ana Souza");
+  await coachForm.getByLabel("E-mail").fill("ana@example.com");
+  await coachForm
+    .getByLabel("Quantos alunos você atende?")
+    .selectOption("16-40");
+  await coachForm.getByRole("checkbox").check();
 };
 
 const submit = (page: Page) =>
-  page.getByRole("button", { name: "Quero meu acesso antecipado" }).click();
+  page
+    .locator("#acesso-antecipado")
+    .getByRole("button", { name: "Quero meu acesso antecipado" })
+    .click();
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -172,7 +178,9 @@ test("submits version C", async ({ page }) => {
   await fillForm(page);
   await submit(page);
 
-  await expect(page.getByText(/Pronto!/)).toBeFocused();
+  await expect(
+    page.locator("#acesso-antecipado").getByText(/Pronto!/),
+  ).toBeFocused();
 });
 
 for (const route of ["/", "/versao-b/", "/modelo-6/"]) {
