@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { SkipLink } from "@/components/skip-link";
 import { structuredDataJson } from "@/content/structured-data";
 import {
   RevistaFaq,
@@ -47,6 +48,7 @@ export const RevistaPage = () => (
     data-theme="modelo-5"
     className={`${syne.variable} ${plexMono.variable} bg-base`}
   >
+    <SkipLink />
     <RevistaHeader />
     <main id="conteudo">
       <RevistaHero />

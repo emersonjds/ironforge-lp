@@ -348,3 +348,39 @@ test("loads Syne and IBM Plex Mono only on modelo-5", async ({
   expect((await fontsOf("/modelo-4/")).filter(isRevistaFont)).toEqual([]);
   expect((await fontsOf("/modelo-5/")).filter(isRevistaFont)).toHaveLength(2);
 });
+
+test("loads Inter and Anton only on the Placar routes", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
+  const fontsOf = async (route: string) => {
+    const fonts: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "font") fonts.push(request.url());
+    });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const preloads = await page
+      .locator("link[rel=preload][as=font]")
+      .evaluateAll((links) =>
+        links.map((link) => (link as HTMLLinkElement).href),
+      );
+    page.removeAllListeners("request");
+    return [...new Set([...fonts, ...preloads])];
+  };
+  const isPlacarFont = (url: string) => /inter|anton/.test(url);
+  for (const route of ["/", "/modelo-3/"]) {
+    const placarFonts = (await fontsOf(route)).filter(isPlacarFont);
+    expect(placarFonts.filter((url) => url.includes("inter"))).toHaveLength(1);
+    expect(placarFonts.filter((url) => url.includes("anton"))).toHaveLength(1);
+  }
+  for (const route of [
+    "/modelo-1/",
+    "/modelo-2/",
+    "/modelo-4/",
+    "/modelo-5/",
+    "/modelo-6/",
+  ]) {
+    expect((await fontsOf(route)).filter(isPlacarFont), route).toEqual([]);
+  }
+});

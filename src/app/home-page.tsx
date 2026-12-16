@@ -1,3 +1,5 @@
+import { placarFonts } from "@/components/placar-fonts";
+import { SkipLink } from "@/components/skip-link";
 import { structuredDataJson } from "@/content/structured-data";
 import { AppPreview } from "@/sections/app-preview";
 import { Comparison } from "@/sections/comparison";
@@ -15,7 +17,8 @@ import { StickyCta } from "@/sections/sticky-cta";
 import { Testimonials } from "@/sections/testimonials";
 
 export const HomePage = ({ ctaVariant = "a" }: { ctaVariant?: CtaVariant }) => (
-  <div data-theme="placar">
+  <div data-theme="placar" className={placarFonts}>
+    <SkipLink />
     <SiteHeader />
     <main id="conteudo">
       <Hero />

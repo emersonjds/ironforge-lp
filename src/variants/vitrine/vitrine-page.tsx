@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { SkipLink } from "@/components/skip-link";
 import { structuredDataJson } from "@/content/structured-data";
 import {
   VitrineFaq,
@@ -47,6 +48,7 @@ export const VitrinePage = () => (
     data-theme="modelo-4"
     className={`${bricolage.variable} ${figtree.variable} bg-base`}
   >
+    <SkipLink />
     <VitrineHeader />
     <main id="conteudo">
       <VitrineHero />

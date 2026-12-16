@@ -130,3 +130,30 @@ describe.each([
     }
   });
 });
+
+const SKIP_LINK = readFileSync("src/components/skip-link.tsx", "utf8");
+
+describe("skip link (IRON-204)", () => {
+  it("paints with the theme primary pair", () => {
+    expect(SKIP_LINK).toContain("bg-primary");
+    expect(SKIP_LINK).toContain("text-on-primary");
+  });
+
+  it.each([
+    "placar",
+    "modelo-1",
+    "modelo-2",
+    "modelo-4",
+    "modelo-5",
+    "modelo-6",
+  ])("clears 4.5:1 for --on-primary on --primary in %s", (name) => {
+    const block =
+      CSS.match(new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`))?.[1] ??
+      "";
+    const token = (key: string) =>
+      block.match(new RegExp(`${key}: (#[0-9a-f]{6});`))?.[1] ?? "";
+    expect(
+      ratio(token("--on-primary"), token("--primary")),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+});

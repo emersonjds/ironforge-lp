@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { SkipLink } from "@/components/skip-link";
 import { structuredDataJson } from "@/content/structured-data";
 import {
   BentoFaq,
@@ -42,6 +43,7 @@ export const BentoPage = () => (
     data-theme="modelo-6"
     className={`${spaceGrotesk.variable} ${manrope.variable} bg-base text-fg`}
   >
+    <SkipLink />
     <BentoHeader />
     <main id="conteudo">
       <BentoHero />

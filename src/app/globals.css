@@ -2,8 +2,6 @@
 
 @theme {
   --font-*: initial;
-  --font-inter: var(--font-inter-local), Inter, sans-serif;
-  --font-display: var(--font-anton-local), Impact, sans-serif;
   --font-serif: var(--font-fraunces-local), Georgia, serif;
 
   --color-white: #ffffff;
@@ -59,6 +57,8 @@
 }
 
 @theme inline {
+  --font-inter: var(--font-inter-local), Inter, sans-serif;
+  --font-display: var(--font-anton-local), Impact, sans-serif;
   --color-base: var(--bg);
   --color-surface: var(--surface);
   --color-card: var(--card);
