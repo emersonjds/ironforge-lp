@@ -221,7 +221,7 @@ for (const route of ["/", "/versao-b/", "/versao-c/"]) {
   });
 }
 
-test("loads the Fraunces display font only on version B", async ({
+test("loads DM Sans and the italic Fraunces only on version B", async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
@@ -242,7 +242,11 @@ test("loads the Fraunces display font only on version B", async ({
   };
   const home = await fontsOf("/");
   const versionB = await fontsOf("/versao-b/");
-  const isFraunces = (url: string) => url.includes("fraunces");
-  expect([...home].filter(isFraunces)).toEqual([]);
-  expect([...versionB].filter(isFraunces)).toHaveLength(2);
+  const isEstudioFont = (url: string) => /fraunces|dm_sans/.test(url);
+  expect([...home].filter(isEstudioFont)).toEqual([]);
+  const estudioFonts = [...versionB].filter(isEstudioFont);
+  expect(estudioFonts.filter((url) => url.includes("fraunces"))).toEqual([
+    expect.stringContaining("italic"),
+  ]);
+  expect(estudioFonts.filter((url) => url.includes("dm_sans"))).toHaveLength(1);
 });

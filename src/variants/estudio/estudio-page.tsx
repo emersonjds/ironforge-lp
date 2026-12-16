@@ -21,11 +21,6 @@ import {
 const fraunces = localFont({
   src: [
     {
-      path: "../../../assets/fonts/fraunces-latin-500.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
       path: "../../../assets/fonts/fraunces-latin-500-italic.woff2",
       weight: "500",
       style: "italic",
@@ -35,8 +30,20 @@ const fraunces = localFont({
   variable: "--font-fraunces-local",
 });
 
+const dmSans = localFont({
+  src: [
+    {
+      path: "../../../assets/fonts/dm-sans-latin-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+  variable: "--font-dm-sans-local",
+});
+
 export const EstudioPage = () => (
-  <div data-theme="estudio" className={`${fraunces.variable} bg-paper`}>
+  <div data-theme="estudio" className={`${fraunces.variable} ${dmSans.variable} bg-base`}>
     <EstudioHeader />
     <main id="conteudo">
       <EstudioHero />
