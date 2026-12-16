@@ -21,9 +21,12 @@ const sectionOf = (labelId: string) =>
   document.querySelector(`[aria-labelledby=${labelId}]`) as HTMLElement;
 
 describe("BentoPage", () => {
-  it("wraps the page in the bento theme", () => {
+  it("wraps the page in the modelo-6 theme", () => {
     const { container } = render(<BentoPage />);
-    expect(container.firstElementChild).toHaveAttribute("data-theme", "bento");
+    expect(container.firstElementChild).toHaveAttribute(
+      "data-theme",
+      "modelo-6",
+    );
   });
 
   it("loads Space Grotesk 700 and Manrope 400 on the page root", () => {
@@ -44,7 +47,7 @@ describe("BentoPage", () => {
 
   it("keeps green out of the bento components and CSS scope", () => {
     const css = readFileSync("src/app/globals.css", "utf8");
-    const tokens = css.indexOf('[data-theme="bento"] {');
+    const tokens = css.indexOf('[data-theme="modelo-6"] {');
     const scope = css.indexOf("@keyframes bento-rise");
     expect(tokens).toBeGreaterThan(-1);
     expect(scope).toBeGreaterThan(-1);
@@ -76,12 +79,17 @@ describe("BentoPage", () => {
     ).toBeInTheDocument();
     expect(tiles[2]).toHaveTextContent("30 dias grátis");
     expect(tiles[3]).toHaveTextContent("aluno não paga");
-    expect(
-      within(hero).getByRole("link", { name: /Quero meu acesso antecipado/ }),
-    ).toHaveAttribute("href", "#acesso-antecipado");
-    expect(
-      within(hero).getByRole("link", { name: /Ver como funciona/ }),
-    ).toHaveAttribute("href", "#como-funciona");
+    const coach = within(hero).getByRole("link", { name: /^Sou personal/ });
+    const student = within(hero).getByRole("link", { name: /^Sou aluno/ });
+    expect(coach).toHaveAttribute("href", "#acesso-antecipado");
+    expect(student).toHaveAttribute("href", "#lista-aluno");
+    expect(coach).toHaveClass("bento-pill", "min-h-14");
+    expect(student).toHaveClass("bento-pill", "min-h-14");
+    for (const link of [coach, student]) {
+      const icon = link.querySelector("svg") as SVGElement;
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      expect(icon).toHaveAttribute("viewBox", "0 0 256 256");
+    }
   });
 
   it("renders a row of four stat tiles after the hero", () => {

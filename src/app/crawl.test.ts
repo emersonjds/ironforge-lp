@@ -1,7 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
 import { metadata as model3Metadata } from "./modelo-3/page";
+import { metadata as model6Metadata } from "./modelo-6/page";
 import robots from "./robots";
 import sitemap from "./sitemap";
+
+vi.mock("next/font/local", () => ({
+  default: () => ({ variable: "font-local" }),
+}));
 
 const SITE = "https://web-production-fe757aee.up.railway.app";
 
@@ -38,9 +44,31 @@ describe("sitemap", () => {
 });
 
 describe("template routes", () => {
-  it("keeps /modelo-3/ noindex with the canonical on / and out of the sitemap", () => {
-    expect(model3Metadata.robots).toEqual({ index: false, follow: false });
-    expect(model3Metadata.alternates).toEqual({ canonical: "/" });
-    expect(sitemap().some((entry) => entry.url.includes("modelo"))).toBe(false);
+  it.each([
+    ["modelo-3", model3Metadata],
+    ["modelo-6", model6Metadata],
+  ])(
+    "keeps /%s/ noindex with the canonical on / and out of the sitemap",
+    (_route, metadata) => {
+      expect(metadata.robots).toEqual({ index: false, follow: false });
+      expect(metadata.alternates).toEqual({ canonical: "/" });
+      expect(sitemap().some((entry) => entry.url.includes("modelo"))).toBe(
+        false,
+      );
+    },
+  );
+
+  it("drops /versao-c/ from the app and from every route list", () => {
+    expect(existsSync("src/app/versao-c")).toBe(false);
+    const lists = [
+      "lighthouserc.mobile.js",
+      "lighthouserc.desktop.js",
+      ...readdirSync("e2e", { recursive: true, encoding: "utf8" })
+        .filter((file) => file.endsWith(".ts"))
+        .map((file) => `e2e/${file}`),
+    ];
+    for (const file of lists) {
+      expect(readFileSync(file, "utf8"), file).not.toContain("/versao-c/");
+    }
   });
 });

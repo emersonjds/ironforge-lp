@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import Model3, { metadata as model3Metadata } from "./modelo-3/page";
+import Model6, { metadata as model6Metadata } from "./modelo-6/page";
 import Home from "./page";
 import sitemap from "./sitemap";
 import VersionB, { metadata as versionBMetadata } from "./versao-b/page";
-import VersionC, { metadata as versionCMetadata } from "./versao-c/page";
 
 vi.mock("next/font/local", () => ({
   default: () => ({ variable: "font-fraunces" }),
@@ -13,8 +13,8 @@ vi.mock("next/font/local", () => ({
 describe("final CTA variant pages", () => {
   it.each([
     ["B", versionBMetadata],
-    ["C", versionCMetadata],
     ["modelo-3", model3Metadata],
+    ["modelo-6", model6Metadata],
   ])(
     "keeps version %s out of the index with the canonical on /",
     (_name, metadata) => {
@@ -39,8 +39,27 @@ describe("final CTA variant pages", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
-  it("renders version C with the offer band", () => {
-    render(<VersionC />);
+  it("renders modelo-6 with the offer band, both pills and the student tile", () => {
+    const { container } = render(<Model6 />);
+    expect(container.firstElementChild).toHaveAttribute(
+      "data-theme",
+      "modelo-6",
+    );
+    for (const [name, href] of [
+      [/^Sou personal/, "#acesso-antecipado"],
+      [/^Sou aluno/, "#lista-aluno"],
+    ] as const) {
+      const links = screen.getAllByRole("link", { name });
+      expect(links.length).toBeGreaterThan(1);
+      for (const link of links) expect(link).toHaveAttribute("href", href);
+    }
+    expect(
+      document.querySelector('#lista-aluno form[data-audience="athlete"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector("#lista-aluno + #acesso-antecipado"),
+    ).not.toBeNull();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
       screen.getByRole("heading", { name: "Preço fundador" }),
     ).toBeVisible();

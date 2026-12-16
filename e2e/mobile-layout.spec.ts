@@ -27,7 +27,7 @@ test("display headings leave room for accented capitals", async ({ page }) => {
   expect(tightHeadings).toEqual([]);
 });
 
-for (const route of ["/", "/versao-b/", "/versao-c/"])
+for (const route of ["/", "/versao-b/", "/modelo-6/"])
   for (const width of WIDTHS) {
     test(`lays out every section of ${route} without overlap or overflow at ${width}px`, async ({
       page,

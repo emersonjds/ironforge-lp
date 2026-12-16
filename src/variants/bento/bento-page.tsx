@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import { structuredDataJson } from "@/content/structured-data";
+import { StudentWaitlist } from "@/sections/student-waitlist";
 import {
   BentoFaq,
   BentoFinalCta,
@@ -39,7 +40,7 @@ const manrope = localFont({
 
 export const BentoPage = () => (
   <div
-    data-theme="bento"
+    data-theme="modelo-6"
     className={`${spaceGrotesk.variable} ${manrope.variable} bg-base text-fg`}
   >
     <BentoHeader />
@@ -54,6 +55,7 @@ export const BentoPage = () => (
       <BentoTestimonials />
       <BentoPricing />
       <BentoFaq />
+      <StudentWaitlist />
       <BentoFinalCta />
       <BentoStickyCta />
     </main>

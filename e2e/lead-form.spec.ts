@@ -168,14 +168,14 @@ test("walks version B with the keyboard and blocks step 1 until it is valid", as
 
 test("submits version C", async ({ page }) => {
   await mockApi(page, 202, { status: "received" });
-  await page.goto("/versao-c/");
+  await page.goto("/modelo-6/");
   await fillForm(page);
   await submit(page);
 
   await expect(page.getByText(/Pronto!/)).toBeFocused();
 });
 
-for (const route of ["/", "/versao-b/", "/versao-c/"]) {
+for (const route of ["/", "/versao-b/", "/modelo-6/"]) {
   test(`has no axe violation and no console error on ${route}`, async ({
     page,
   }) => {

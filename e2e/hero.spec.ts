@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const route of ["/", "/versao-b/", "/versao-c/"]) {
+for (const route of ["/", "/versao-b/", "/modelo-6/"]) {
   test.describe(route, () => {
     const VIEWPORTS = [
       { width: 1440, height: 900 },
@@ -187,7 +187,7 @@ for (const route of ["/", "/versao-b/", "/versao-c/"]) {
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
-      test.skip(route === "/versao-c/", "version C starts as a pill");
+      test.skip(route === "/modelo-6/", "version C starts as a pill");
       await page.goto(route);
       const pill = page.locator("header .site-header-pill");
       const measure = () =>
@@ -213,7 +213,7 @@ for (const route of ["/", "/versao-b/", "/versao-c/"]) {
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
-      test.skip(route !== "/versao-c/", "only version C starts as a pill");
+      test.skip(route !== "/modelo-6/", "only version C starts as a pill");
       await page.goto(route);
       const pill = await page
         .locator("header .site-header-pill")
@@ -292,7 +292,7 @@ test("loads Space Grotesk and Manrope only on version C", async ({
   const isBentoFont = (url: string) => /space_grotesk|manrope/.test(url);
   expect((await fontsOf("/")).filter(isBentoFont)).toEqual([]);
   expect((await fontsOf("/versao-b/")).filter(isBentoFont)).toEqual([]);
-  const bentoFonts = (await fontsOf("/versao-c/")).filter(isBentoFont);
+  const bentoFonts = (await fontsOf("/modelo-6/")).filter(isBentoFont);
   expect(
     bentoFonts.filter((url) => url.includes("space_grotesk")),
   ).toHaveLength(1);

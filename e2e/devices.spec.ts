@@ -35,7 +35,7 @@ const DEVICES = [
   { name: "iPad mini", ...preset("iPad Mini"), width: 768, height: 1024 },
 ];
 
-const HOME_ROUTES = ["/", "/versao-b/", "/versao-c/", "/modelo-3/"];
+const HOME_ROUTES = ["/", "/versao-b/", "/modelo-6/", "/modelo-3/"];
 const ROUTES = [...HOME_ROUTES, "/privacidade/", "/termos/"];
 const ENDPOINT = "https://api-production-2a7c791b.up.railway.app/leads";
 const SUCCESS =

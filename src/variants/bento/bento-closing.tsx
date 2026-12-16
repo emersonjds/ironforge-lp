@@ -3,6 +3,7 @@ import { FAQ } from "@/content/faq";
 import { OFFER_CHECKLIST } from "@/sections/final-cta";
 import { LeadForm } from "@/sections/lead-form";
 import { BentoHeading } from "./bento-heading";
+import { BentoPills } from "./bento-hero";
 import { BentoCheck } from "./bento-showcase";
 
 const LEGAL_LINKS = [
@@ -73,7 +74,7 @@ export const BentoFinalCta = () => (
           </ul>
         </div>
         <div data-slot="lead-form">
-          <LeadForm />
+          <LeadForm audience="coach" />
         </div>
       </div>
     </div>
@@ -106,9 +107,7 @@ export const BentoFooter = () => (
 );
 
 export const BentoStickyCta = () => (
-  <div className="sticky-cta sticky bottom-0 z-40 flex flex-col px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
-    <a href="#acesso-antecipado" className="bento-cta min-h-12 px-6 shadow-lg">
-      Garantir acesso antecipado
-    </a>
+  <div className="sticky-cta sticky bottom-0 z-40 grid grid-cols-2 gap-3 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
+    <BentoPills compact />
   </div>
 );

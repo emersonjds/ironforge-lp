@@ -1,4 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
+import {
+  ChatsCircleFill,
+  EyeSlashFill,
+  TableFill,
+} from "@/components/icons/phosphor";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { CARDS } from "@/sections/differentiators";
 import { BentoHeading } from "./bento-heading";
@@ -12,13 +17,17 @@ const FACTS = [
 
 const PAINS = [
   {
-    icon: "↺",
+    icon: <TableFill />,
     lead: "Ficha refeita do zero",
     rest: " a cada aluno e a cada ciclo.",
   },
-  { icon: "◌", lead: "Aluno sumiu", rest: " e você só percebe no fim do mês." },
   {
-    icon: "⚙",
+    icon: <EyeSlashFill />,
+    lead: "Aluno sumiu",
+    rest: " e você só percebe no fim do mês.",
+  },
+  {
+    icon: <ChatsCircleFill />,
     lead: "Ferramenta cara e pesada",
     rest: " que exige tutorial para o básico.",
   },

@@ -6,6 +6,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const VersionC = () => <BentoPage />;
+const Model6 = () => <BentoPage />;
 
-export default VersionC;
+export default Model6;

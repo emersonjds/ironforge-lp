@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 const SPEC = readFileSync("docs/specs/IRON-201-distinct-versions.md", "utf8");
 const CSS = readFileSync("src/app/globals.css", "utf8");
-const VERSIONS = ["placar", "estudio", "bento"] as const;
+const VERSIONS = ["placar", "estudio", "modelo-6"] as const;
 
 const channel = (value: number) => {
   const scaled = value / 255;

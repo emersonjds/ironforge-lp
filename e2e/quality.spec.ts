@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 for (const path of [
   "/",
   "/versao-b/",
-  "/versao-c/",
+  "/modelo-6/",
   "/modelo-3/",
   "/llms-full.txt",
 ]) {

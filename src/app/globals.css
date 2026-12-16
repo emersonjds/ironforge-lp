@@ -114,7 +114,7 @@
   color: var(--text);
 }
 
-[data-theme="bento"] {
+[data-theme="modelo-6"] {
   --bg: #f3f2fb;
   --surface: #ffffff;
   --card: #ffffff;
@@ -987,7 +987,7 @@
 }
 
 @layer components {
-  [data-theme="bento"] .bento-tile {
+  [data-theme="modelo-6"] .bento-tile {
     padding: 1.5rem;
   }
 }
@@ -998,7 +998,7 @@
   }
 }
 
-[data-theme="bento"] {
+[data-theme="modelo-6"] {
   --bento-display-font:
     var(--font-space-grotesk-local), ui-sans-serif, system-ui, sans-serif;
   --bento-tint: #ece9ff;
@@ -1073,7 +1073,8 @@
   }
 
   & .bento-cta,
-  & .bento-ghost {
+  & .bento-ghost,
+  & .bento-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1104,6 +1105,41 @@
 
   & .bento-ghost:hover {
     background: var(--bento-tint);
+  }
+
+  & .bento-pill {
+    padding-inline: 1.75rem;
+    font-size: 1.125rem;
+  }
+
+  & .bento-pill-coach {
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 8px 24px rgb(91 61 245 / 0.25);
+  }
+
+  & .bento-pill-student {
+    background: var(--accent);
+    color: var(--text);
+    box-shadow: 0 8px 24px rgb(255 92 138 / 0.25);
+  }
+
+  & #lista-aluno > div:first-child {
+    border: 0;
+    border-radius: 2rem;
+    background: var(--accent);
+    color: var(--text);
+    box-shadow: var(--bento-shadow);
+
+    & :is(h2, .text-subtle) {
+      color: var(--text);
+    }
+
+    & .bg-primary {
+      --primary: var(--surface);
+      --on-primary: var(--text);
+      border-radius: 1.5rem;
+    }
   }
 
   & .bento-hero {
@@ -1342,11 +1378,11 @@
       animation: bento-rise 600ms var(--ease-snap) both;
     }
 
-    & :is(.bento-cta, .bento-ghost):hover {
+    & :is(.bento-cta, .bento-ghost, .bento-pill):hover {
       transform: translateY(-1px);
     }
 
-    & :is(.bento-cta, .bento-ghost):active {
+    & :is(.bento-cta, .bento-ghost, .bento-pill):active {
       transform: scale(0.98);
     }
   }
