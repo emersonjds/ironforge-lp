@@ -858,6 +858,10 @@
     display: none;
   }
 
+  & .hero-stage {
+    isolation: isolate;
+  }
+
   & .hero-stage::before {
     inset: -6% -20% -4%;
     border-radius: 999px 999px 40px 40px;

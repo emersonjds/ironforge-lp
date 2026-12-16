@@ -37,7 +37,11 @@ export const EstudioHero = () => (
               →
             </span>
           </a>
-          <CtaLink href="#como-funciona" variant="secondary">
+          <CtaLink
+            href="#como-funciona"
+            variant="secondary"
+            className="text-fg decoration-primary"
+          >
             Ver como funciona
           </CtaLink>
         </div>
