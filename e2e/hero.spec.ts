@@ -272,9 +272,7 @@ test("loads Space Grotesk and Manrope only on version C", async ({
   expect((await fontsOf("/modelo-1/")).filter(isArchivo)).toHaveLength(2);
 });
 
-test("loads Bricolage Grotesque and Figtree only on modelo-4", async ({
-  page,
-}, testInfo) => {
+test("loads Figtree only on modelo-4", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
   const fontsOf = async (route: string) => {
     const fonts: string[] = [];
@@ -286,9 +284,9 @@ test("loads Bricolage Grotesque and Figtree only on modelo-4", async ({
     page.removeAllListeners("request");
     return [...new Set(fonts)];
   };
-  const isVitrineFont = (url: string) => /bricolage|figtree/.test(url);
+  const isVitrineFont = (url: string) => /figtree/.test(url);
   expect((await fontsOf("/")).filter(isVitrineFont)).toEqual([]);
-  expect((await fontsOf("/modelo-4/")).filter(isVitrineFont)).toHaveLength(2);
+  expect((await fontsOf("/modelo-4/")).filter(isVitrineFont)).toHaveLength(1);
 });
 
 test("loads Inter and Anton only on the Placar routes", async ({

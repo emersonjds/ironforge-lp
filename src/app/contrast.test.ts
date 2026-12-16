@@ -95,7 +95,6 @@ const IRON_202 = readFileSync("docs/specs/IRON-202-six-templates.md", "utf8");
 
 describe.each([
   { name: "modelo-1", column: 1, accentPair: ["--accent", "--bg"] },
-  { name: "modelo-4", column: 4, accentPair: ["--text", "--accent"] },
 ] as const)("$name contrast (IRON-202)", ({ name, column, accentPair }) => {
   const tokens = Object.fromEntries(
     IRON_202.split("\n")
@@ -124,6 +123,39 @@ describe.each([
       CSS.match(new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`))?.[1] ??
       "";
     for (const [token, hex] of Object.entries(tokens)) {
+      expect(block, token).toContain(`${token}: ${hex};`);
+    }
+  });
+});
+
+describe("modelo-4 Vitrine contrast (IRON-205)", () => {
+  const TOKENS: Record<string, string> = {
+    "--bg": "#ffffff",
+    "--surface": "#f3f5ff",
+    "--text": "#0b1033",
+    "--muted": "#464c6b",
+    "--primary": "#1f3bff",
+    "--on-primary": "#ffffff",
+    "--border": "#e3e6f2",
+  };
+
+  it.each([
+    ["--text", "--bg"],
+    ["--muted", "--bg"],
+    ["--text", "--surface"],
+    ["--muted", "--surface"],
+    ["--primary", "--bg"],
+    ["--primary", "--surface"],
+    ["--on-primary", "--primary"],
+  ])("clears 4.5:1 for %s on %s", (foreground, background) => {
+    expect(
+      ratio(TOKENS[foreground], TOKENS[background]),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("ships the brief tokens in its theme scope", () => {
+    const block = CSS.match(/\[data-theme="modelo-4"\] \{([^}]*)\}/)?.[1] ?? "";
+    for (const [token, hex] of Object.entries(TOKENS)) {
       expect(block, token).toContain(`${token}: ${hex};`);
     }
   });
