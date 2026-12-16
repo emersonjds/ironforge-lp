@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import Model1, { metadata as model1Metadata } from "./modelo-1/page";
 import Model3, { metadata as model3Metadata } from "./modelo-3/page";
 import Model6, { metadata as model6Metadata } from "./modelo-6/page";
 import Home from "./page";
@@ -13,6 +14,7 @@ vi.mock("next/font/local", () => ({
 describe("final CTA variant pages", () => {
   it.each([
     ["B", versionBMetadata],
+    ["modelo-1", model1Metadata],
     ["modelo-3", model3Metadata],
     ["modelo-6", model6Metadata],
   ])(
@@ -89,6 +91,17 @@ describe("final CTA variant pages", () => {
     ).not.toBeNull();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(document.body.textContent).not.toMatch(/200\+?\s*alunos/);
+  });
+
+  it("renders modelo-1 in the monochrome theme with the student waitlist", () => {
+    const { container } = render(<Model1 />);
+    expect(container.firstElementChild).toHaveAttribute(
+      "data-theme",
+      "modelo-1",
+    );
+    expect(
+      document.querySelector('#lista-aluno form[data-audience="athlete"]'),
+    ).not.toBeNull();
   });
 
   it("keeps / without the student form or the audience field", () => {

@@ -87,3 +87,39 @@ describe("palette contrast (WCAG 2.x)", () => {
     },
   );
 });
+
+describe("T1 Monocromo contrast (IRON-202)", () => {
+  const spec = readFileSync("docs/specs/IRON-202-six-templates.md", "utf8");
+  const tokens = Object.fromEntries(
+    spec
+      .split("\n")
+      .filter((line) => line.startsWith("| `--"))
+      .map((line) => {
+        const cells = line.split("|").slice(1, -1);
+        return [
+          cells[0].match(/--[a-z0-9-]+/)?.[0] ?? "",
+          cells[1].match(/#[0-9a-f]{6}/i)?.[0].toLowerCase() ?? "",
+        ];
+      }),
+  );
+
+  it("clears 4.5:1 on every text pair and 3:1 on the ring", () => {
+    for (const [foreground, background] of [
+      ...TEXT_PAIRS,
+      ["--accent", "--bg"],
+    ]) {
+      expect(
+        ratio(tokens[foreground], tokens[background]),
+        `${foreground} on ${background}`,
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(ratio(tokens["--ring"], tokens["--bg"])).toBeGreaterThanOrEqual(3);
+  });
+
+  it("ships the T1 spec tokens in the modelo-1 scope", () => {
+    const block = CSS.match(/\[data-theme="modelo-1"\] \{([^}]*)\}/)?.[1] ?? "";
+    for (const [token, hex] of Object.entries(tokens)) {
+      expect(block, token).toContain(`${token}: ${hex};`);
+    }
+  });
+});

@@ -148,6 +148,47 @@
   --color-ink: #17133a;
 }
 
+[data-theme="modelo-1"] {
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --card: #ffffff;
+  --text: #0a0a0a;
+  --heading: #0a0a0a;
+  --muted: #555555;
+  --subtle: #555555;
+  --primary: #0a0a0a;
+  --primary-hover: #2b2b2b;
+  --on-primary: #ffffff;
+  --accent: #5c5c5c;
+  --strong: #0a0a0a;
+  --on-strong: #ffffff;
+  --border: #e5e5e5;
+  --ring: #0a0a0a;
+  --mock-bg: #ffffff;
+  --mock-surface: #f5f5f5;
+  --mock-card: #ededed;
+  --mock-primary: #0a0a0a;
+  --mock-on-primary: #ffffff;
+  --mock-text: #0a0a0a;
+  --mock-muted: #555555;
+  --mock-accent: #5c5c5c;
+  --mock-chart-1: #0a0a0a;
+  --mock-chart-2: #8a8a8a;
+  --mock-chart-3: #888888;
+  --mock-chart-4: #d4d4d4;
+  --mock-chrome: #0a0a0a;
+  --mock-on-chrome: #ffffff;
+  --mock-bezel: #0a0a0a;
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+  --color-forest: #0a0a0a;
+  --color-lime: #0a0a0a;
+  --color-mint: #d9d9d9;
+  --color-mist: #8a8a8a;
+  --color-gray-700: #555555;
+  --color-gray-900: #0a0a0a;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -1391,6 +1432,251 @@
 
     & :is(.bento-cta, .bento-ghost, .bento-pill):active {
       transform: scale(0.98);
+    }
+  }
+}
+
+@keyframes mono-cut {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+[data-theme="modelo-1"] {
+  --mono-display-font:
+    var(--font-archivo-display-local), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--mono-display-font);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-archivo-local), ui-sans-serif, system-ui, sans-serif;
+
+  & [data-theme="light"] {
+    --heading: inherit;
+    --muted: inherit;
+    --ring: inherit;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  & [data-theme="dark"] {
+    --bg: #0a0a0a;
+    --surface: #2b2b2b;
+    --card: #0a0a0a;
+    --text: #ffffff;
+    --heading: #ffffff;
+    --muted: #d9d9d9;
+    --subtle: #d9d9d9;
+    --primary: #ffffff;
+    --primary-hover: #d9d9d9;
+    --on-primary: #0a0a0a;
+    --border: #5c5c5c;
+    --ring: #ffffff;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  &
+    :is(
+      .mono-display,
+      .mono-hero,
+      .mono-h2,
+      .mono-eyebrow,
+      .font-serif,
+      .font-display,
+      .font-semibold,
+      strong,
+      th
+    ) {
+    font-family: var(--mono-display-font);
+    font-style: normal;
+    font-weight: 800;
+  }
+
+  & .mono-hero {
+    font-size: clamp(3rem, 11vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+  }
+
+  & :is(.mono-h2, .text-estudio-h2) {
+    font-size: clamp(2.25rem, 1.5rem + 4vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  & .mono-display {
+    letter-spacing: -0.03em;
+  }
+
+  & .mono-eyebrow {
+    font-size: 0.875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  & :is(.estudio-cta, .mono-outline, .mono-invert) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    border: 2px solid var(--primary);
+    border-radius: 0;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-family: var(--mono-display-font);
+    font-weight: 800;
+  }
+
+  & .mono-outline {
+    background: transparent;
+    color: var(--primary);
+  }
+
+  & .mono-invert {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #0a0a0a;
+  }
+
+  & :is(.estudio-cta, .mono-outline):hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+    color: var(--on-primary);
+  }
+
+  & .mono-invert:hover {
+    background: #d9d9d9;
+  }
+
+  & .mono-proof {
+    border-block: 2px solid var(--primary);
+  }
+
+  & .mono-proof li + li {
+    border-top: 2px solid var(--primary);
+  }
+
+  & .mono-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  & .mono-step {
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--primary);
+  }
+
+  & .mono-block {
+    background: #0a0a0a;
+    color: #ffffff;
+  }
+
+  & .mono-sticky {
+    border-top: 2px solid var(--primary);
+    background: var(--bg);
+  }
+
+  & .site-header-pill {
+    --pill-bar-bg: var(--bg);
+    --pill-bg: var(--bg);
+    --pill-border: var(--primary);
+    --pill-shadow: none;
+    border-width: 2px;
+    border-radius: 0;
+  }
+
+  & .scroll-progress {
+    top: 0;
+    bottom: auto;
+    height: 2px;
+    background: var(--primary);
+  }
+
+  & :is(.estudio-card, .estudio-panel) {
+    border: 2px solid var(--primary);
+    border-radius: 0;
+    background: var(--card);
+    box-shadow: none;
+  }
+
+  & .bg-accent {
+    background: #d9d9d9;
+  }
+
+  & :is(.rounded-full, .rounded-md, .rounded-3xl) {
+    border-radius: 0;
+  }
+
+  & .estudio-dot::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--primary);
+  }
+
+  & .estudio-compare thead :is(tr, th) {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  @media (min-width: 640px) {
+    & .mono-proof li + li {
+      border-top: 0;
+      border-left: 2px solid var(--primary);
+    }
+  }
+
+  @media (max-width: 767px) {
+    & .estudio-compare tr {
+      border-color: var(--primary);
+      background: var(--card);
+    }
+
+    & .estudio-plans tr {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+      border: 2px solid var(--primary);
+      background: var(--card);
+    }
+
+    & .estudio-plans th {
+      flex-basis: 100%;
+      padding-bottom: 0.25rem;
+    }
+
+    & .estudio-plans td {
+      display: flex;
+      flex: 1 1 0;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.5rem 0.25rem 1rem;
+      font-size: 0.875rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    & .estudio-plans td::before {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      & :is(.mono-h2, .mono-step) {
+        animation: mono-cut steps(8) both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
     }
   }
 }
