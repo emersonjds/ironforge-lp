@@ -31,7 +31,7 @@ export const EstudioHowItWorks = () => (
       <div className="mb-10 max-w-4xl md:mb-14">
         <h2
           id="como-funciona-titulo"
-          className="text-balance font-serif text-estudio-h2 text-forest"
+          className="text-balance font-serif text-estudio-h2 text-fg"
         >
           Do zero ao aluno treinando <em>em três passos</em>
         </h2>
@@ -49,15 +49,15 @@ export const EstudioHowItWorks = () => (
           >
             <p
               aria-hidden="true"
-              className="grid size-10 place-items-center rounded-full bg-brand-100 font-semibold text-forest"
+              className="grid size-10 place-items-center rounded-full bg-accent font-semibold text-fg"
             >
               {index + 1}
             </p>
-            <h3 className="mt-5 text-balance font-serif text-2xl text-ink">
+            <h3 className="mt-5 text-balance font-serif text-2xl text-fg">
               {title}
             </h3>
             <p className="mt-2 mb-6 text-(--muted)">{text}</p>
-            <div className="mt-auto rounded-2xl bg-brand-100 p-3">
+            <div className="mt-auto rounded-2xl bg-accent p-3">
               <DeviceFrame kind="laptop">
                 <Mockup />
               </DeviceFrame>

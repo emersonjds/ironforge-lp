@@ -27,8 +27,8 @@ const PERSONAS = [
 ];
 
 export const EstudioProof = () => (
-  <div className="border-forest/10 border-y bg-white">
-    <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-10 gap-y-3 px-5 py-6 text-forest text-sm md:px-8">
+  <div className="border-line border-y bg-white">
+    <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-10 gap-y-3 px-5 py-6 text-fg text-sm md:px-8">
       {FACTS.map((fact) => (
         <li key={fact} className="estudio-dot flex items-center gap-2.5">
           {fact}
@@ -42,12 +42,12 @@ export const EstudioProblem = () => (
   <SectionWrapper aria-labelledby="problema-titulo">
     <Reveal>
       <div className="mb-10 max-w-4xl md:mb-14">
-        <p className="font-semibold text-forest text-sm uppercase tracking-[0.12em]">
+        <p className="font-semibold text-fg text-sm uppercase tracking-[0.12em]">
           Para quem é
         </p>
         <h2
           id="problema-titulo"
-          className="mt-3 text-balance font-serif text-estudio-h2 text-forest"
+          className="mt-3 text-balance font-serif text-estudio-h2 text-fg"
         >
           Seu treino é bom. <em>Sua rotina é que não escala.</em>
         </h2>
@@ -61,13 +61,13 @@ export const EstudioProblem = () => (
       {PERSONAS.map((persona, index) => (
         <li key={persona.label}>
           <Reveal delay={index * 0.1} className="estudio-card h-full p-7">
-            <p className="font-semibold text-forest text-xs uppercase tracking-[0.14em]">
+            <p className="font-semibold text-fg text-xs uppercase tracking-[0.14em]">
               {persona.label}
             </p>
-            <blockquote className="mt-4 text-pretty font-serif text-2xl text-ink leading-snug">
+            <blockquote className="mt-4 text-pretty font-serif text-2xl text-fg leading-snug">
               “{persona.quote}”
             </blockquote>
-            <hr className="my-5 border-forest/10" />
+            <hr className="my-5 border-line" />
             <p className="text-(--muted)">
               <span aria-hidden="true">↳ </span>
               {persona.answer}

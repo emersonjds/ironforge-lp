@@ -21,7 +21,7 @@ const GUARANTEES = [
 ];
 
 const OUTLINE_PILL =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-full border border-forest/25 px-6 font-semibold text-forest transition-colors duration-150 hover:bg-brand-100";
+  "inline-flex min-h-12 w-full items-center justify-center rounded-full border border-fg/25 px-6 font-semibold text-fg transition-colors duration-150 hover:bg-accent";
 
 export const planGroups = () => {
   const groups = new Map<
@@ -38,7 +38,7 @@ export const planGroups = () => {
 };
 
 const Check = () => (
-  <span aria-hidden="true" className="font-semibold text-forest">
+  <span aria-hidden="true" className="font-semibold text-fg">
     ✓
   </span>
 );
@@ -66,7 +66,7 @@ const PlanCell = ({ value }: { value: string }) => {
 
 const Price = ({ value, period }: { value: string; period: string }) => (
   <>
-    <span className="font-serif text-5xl text-forest">{value}</span>
+    <span className="font-serif text-5xl text-fg">{value}</span>
     <span className="text-(--muted)">
       {value === "R$ 0" ? " para sempre" : period}
     </span>
@@ -85,7 +85,7 @@ export const EstudioPricing = () => (
     >
       Planos para o seu dia a dia. <em>Mais recursos quando você crescer.</em>
     </EstudioHeading>
-    <fieldset className="billing mb-10 flex w-fit gap-1 rounded-full border border-forest/10 bg-white p-1">
+    <fieldset className="billing mb-10 flex w-fit gap-1 rounded-full border border-line bg-white p-1">
       <legend className="sr-only">Forma de cobrança</legend>
       {BILLING.map((option, index) => (
         <span key={option.id}>
@@ -98,7 +98,7 @@ export const EstudioPricing = () => (
           />
           <label
             htmlFor={option.id}
-            className="flex min-h-11 cursor-pointer items-center rounded-full px-4 font-semibold text-forest transition-colors duration-150 peer-checked:bg-forest peer-checked:text-white"
+            className="flex min-h-11 cursor-pointer items-center rounded-full px-4 font-semibold text-fg transition-colors duration-150 peer-checked:bg-primary peer-checked:text-white"
           >
             {option.label}
           </label>
@@ -110,12 +110,12 @@ export const EstudioPricing = () => (
         <li key={tier.name}>
           <Reveal delay={index * 0.08} className="h-full">
             <article
-              className={`estudio-card flex h-full flex-col gap-4 p-7 ${tier.recommended ? "ring-2 ring-forest" : ""}`}
+              className={`estudio-card flex h-full flex-col gap-4 p-7 ${tier.recommended ? "ring-2 ring-primary" : ""}`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-serif text-3xl text-ink">{tier.name}</h3>
+                <h3 className="font-serif text-3xl text-fg">{tier.name}</h3>
                 {tier.recommended ? (
-                  <p className="rounded-full bg-brand-100 px-3 py-1 font-semibold text-forest text-sm">
+                  <p className="rounded-full bg-accent px-3 py-1 font-semibold text-fg text-sm">
                     Recomendado
                   </p>
                 ) : null}
@@ -126,11 +126,11 @@ export const EstudioPricing = () => (
               <p className="price-annual">
                 <Price value={tier.annual} period="/ano" />
               </p>
-              <p className="font-semibold text-ink">{tier.students}</p>
+              <p className="font-semibold text-fg">{tier.students}</p>
               {tier.intro ? (
                 <p className="text-(--muted) text-sm">{tier.intro}</p>
               ) : null}
-              <ul className="grid gap-2 text-ink text-sm">
+              <ul className="grid gap-2 text-fg text-sm">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex gap-2">
                     <Check />
@@ -161,22 +161,22 @@ export const EstudioPricing = () => (
         </li>
       ))}
     </ul>
-    <article className="mt-8 flex flex-col gap-4 rounded-3xl bg-brand-100 p-7 md:p-10">
-      <p className="w-fit rounded-full bg-white px-3 py-1 font-semibold text-forest text-sm">
+    <article className="mt-8 flex flex-col gap-4 rounded-3xl bg-accent p-7 md:p-10">
+      <p className="w-fit rounded-full bg-white px-3 py-1 font-semibold text-fg text-sm">
         Em breve · piloto com as primeiras academias
       </p>
-      <h3 className="font-serif text-3xl text-ink">
+      <h3 className="font-serif text-3xl text-fg">
         Plano {NETWORK_PLAN.name} para academias e redes
       </h3>
-      <p className="text-ink">
+      <p className="text-fg">
         a partir de{" "}
-        <span className="font-serif text-4xl text-forest">
+        <span className="font-serif text-4xl text-fg">
           {NETWORK_PLAN.monthly}
         </span>{" "}
         por personal/mês
       </p>
-      <p className="text-ink text-sm">{NETWORK_PLAN.minimum}</p>
-      <ul className="grid max-w-[70ch] gap-2 text-ink text-sm">
+      <p className="text-fg text-sm">{NETWORK_PLAN.minimum}</p>
+      <ul className="grid max-w-[70ch] gap-2 text-fg text-sm">
         {NETWORK_PLAN.soon.map((item) => (
           <li key={item} className="estudio-dot flex items-baseline gap-2.5">
             {item}
@@ -192,7 +192,7 @@ export const EstudioPricing = () => (
         </a>
       </div>
     </article>
-    <ul className="mt-10 grid max-w-[70ch] gap-2 text-ink">
+    <ul className="mt-10 grid max-w-[70ch] gap-2 text-fg">
       {GUARANTEES.map((line) => (
         <li key={line} className="estudio-dot flex items-baseline gap-2.5">
           {line}
@@ -203,10 +203,10 @@ export const EstudioPricing = () => (
       Trocou de plano? Nada se perde: o que era do plano anterior fica
       disponível para consulta, e o treino dos seus alunos não para.
     </p>
-    <h3 id="compare-planos" className="mt-12 mb-4 font-serif text-3xl text-ink">
+    <h3 id="compare-planos" className="mt-12 mb-4 font-serif text-3xl text-fg">
       Compare os planos
     </h3>
-    <div className="md:rounded-3xl md:bg-white md:p-4 md:shadow-[0_12px_32px_rgb(1_22_14/0.06)]">
+    <div className="md:rounded-3xl md:bg-white md:p-4 md:shadow-[0_12px_32px_rgb(43_29_22/0.06)]">
       <table
         aria-labelledby="compare-planos"
         className="estudio-plans w-full border-collapse text-left"
@@ -220,7 +220,7 @@ export const EstudioPricing = () => (
               <th
                 key={column}
                 scope="col"
-                className={`p-4 font-semibold ${column === "Pro" ? "text-forest" : "text-(--muted)"}`}
+                className={`p-4 font-semibold ${column === "Pro" ? "text-fg" : "text-(--muted)"}`}
               >
                 {column}
               </th>
@@ -229,8 +229,8 @@ export const EstudioPricing = () => (
         </thead>
         <tbody>
           {planGroups().map(({ features, values }) => (
-            <tr key={features[0]} className="border-forest/10 border-t">
-              <th scope="row" className="p-4 font-semibold text-ink">
+            <tr key={features[0]} className="border-line border-t">
+              <th scope="row" className="p-4 font-semibold text-fg">
                 {features.join(" · ")}
               </th>
               {values.map((value, index) => (

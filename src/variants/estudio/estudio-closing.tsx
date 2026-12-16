@@ -13,7 +13,7 @@ export const EstudioFaq = () => (
     <div className="mx-auto max-w-[760px]">
       <h2
         id="perguntas-titulo"
-        className="mb-10 text-balance font-serif text-estudio-h2 text-forest md:mb-14"
+        className="mb-10 text-balance font-serif text-estudio-h2 text-fg md:mb-14"
       >
         Perguntas de quem <em>treina e ensina</em>
       </h2>
@@ -23,9 +23,9 @@ export const EstudioFaq = () => (
             key={item.question}
             name="faq"
             open={index === 0}
-            className="faq-item rounded-2xl border border-forest/5 bg-white px-6 shadow-[0_1px_2px_rgb(1_22_14/0.04)]"
+            className="faq-item rounded-2xl border border-line bg-white px-6 shadow-[0_1px_2px_rgb(43_29_22/0.04)]"
           >
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-forest text-lg">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-fg text-lg">
               {item.question}
               <span aria-hidden="true" className="faq-plus" />
             </summary>
@@ -41,12 +41,12 @@ export const EstudioFinalCta = () => (
   <SectionWrapper
     id="acesso-antecipado"
     aria-labelledby="acesso-titulo"
-    className="bg-[radial-gradient(60%_60%_at_50%_40%,var(--color-brand-100),transparent)]"
+    className="bg-[radial-gradient(60%_60%_at_50%_40%,var(--accent),transparent)]"
   >
     <div className="estudio-card mx-auto max-w-[600px] px-5 py-10 text-center md:px-10">
       <h2
         id="acesso-titulo"
-        className="text-balance font-serif text-4xl text-forest md:text-5xl"
+        className="text-balance font-serif text-4xl text-fg md:text-5xl"
       >
         Seu próximo aluno já pode entrar <em>sem mais uma planilha.</em>
       </h2>
@@ -57,7 +57,7 @@ export const EstudioFinalCta = () => (
         {PROOF_CHIPS.map((chip) => (
           <li
             key={chip}
-            className="rounded-full bg-brand-100 px-3 py-1 font-semibold text-forest text-sm"
+            className="rounded-full bg-accent px-3 py-1 font-semibold text-fg text-sm"
           >
             {chip}
           </li>
@@ -71,16 +71,16 @@ export const EstudioFinalCta = () => (
 );
 
 export const EstudioFooter = () => (
-  <footer className="border-forest/10 border-t bg-white">
+  <footer className="border-line border-t bg-white">
     <div className="mx-auto w-full max-w-7xl px-5 py-12 text-center md:px-8">
-      <p className="font-serif text-4xl text-forest">IronForge</p>
+      <p className="font-serif text-4xl text-fg">IronForge</p>
       <nav aria-label="Documentos legais" className="mt-6">
         <ul className="flex flex-wrap justify-center gap-x-6">
           {LEGAL_LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex min-h-11 items-center text-(--muted) text-sm underline underline-offset-4 transition-colors duration-150 hover:text-forest"
+                className="inline-flex min-h-11 items-center text-(--muted) text-sm underline underline-offset-4 transition-colors duration-150 hover:text-fg"
               >
                 {link.label}
               </a>
@@ -96,7 +96,7 @@ export const EstudioFooter = () => (
 );
 
 export const EstudioStickyCta = () => (
-  <div className="sticky-cta sticky bottom-0 z-40 flex flex-col border-forest/10 border-t bg-white/90 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+  <div className="sticky-cta sticky bottom-0 z-40 flex flex-col border-line border-t bg-white/90 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
     <a href="#acesso-antecipado" className="estudio-cta min-h-12 px-6">
       Garantir acesso antecipado
     </a>

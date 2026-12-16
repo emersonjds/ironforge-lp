@@ -14,7 +14,7 @@ export const EstudioHeading = ({
     <div className="mb-10 max-w-4xl md:mb-14">
       <h2
         id={id}
-        className="text-balance font-serif text-estudio-h2 text-forest"
+        className="text-balance font-serif text-estudio-h2 text-fg"
       >
         {children}
       </h2>

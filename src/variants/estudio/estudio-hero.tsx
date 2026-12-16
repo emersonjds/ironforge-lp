@@ -16,12 +16,12 @@ export const EstudioHero = () => (
   >
     <div className="grid items-center lg:grid-cols-[11fr_9fr] lg:gap-12">
       <div className="contents lg:block">
-        <p className="font-semibold text-forest text-sm uppercase tracking-[0.12em]">
+        <p className="font-semibold text-fg text-sm uppercase tracking-[0.12em]">
           Para personal trainers
         </p>
         <h1
           id="hero-titulo"
-          className="mt-2 text-balance font-serif text-estudio-hero text-forest lg:mt-4"
+          className="mt-2 text-balance font-serif text-estudio-hero text-fg lg:mt-4"
         >
           Menos planilha. <em>Mais aluno treinando.</em>
         </h1>

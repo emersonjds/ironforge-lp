@@ -72,12 +72,18 @@ describe("palette contrast (WCAG 2.x)", () => {
     },
   );
 
-  it("ships the placar spec tokens in globals.css", () => {
-    const tokens = specTokens(0);
-    const block = CSS.match(/\[data-theme="placar"\] \{([^}]*)\}/)?.[1] ?? "";
+  it.each(VERSIONS.slice(0, 2).map((name, index) => ({ name, index })))(
+    "ships the $name spec tokens in globals.css",
+    ({ name, index }) => {
+      const tokens = specTokens(index);
+      const block =
+        CSS.match(
+          new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`),
+        )?.[1] ?? "";
 
-    for (const [name, hex] of Object.entries(tokens)) {
-      expect(block, name).toContain(`${name}: ${hex};`);
-    }
-  });
+      for (const [token, hex] of Object.entries(tokens)) {
+        expect(block, token).toContain(`${token}: ${hex};`);
+      }
+    },
+  );
 });
