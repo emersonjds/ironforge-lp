@@ -20,7 +20,7 @@ export const RevistaHero = () => (
     </h1>
     <div className="mt-6 grid items-start gap-8 md:grid-cols-[1fr_auto] lg:mt-8">
       <div>
-        <p className="max-w-[52ch] text-pretty text-(--muted) text-base">
+        <p className="max-w-[52ch] text-pretty text-(--muted) text-lead">
           O IronForge monta, entrega e acompanha o treino de todos os seus
           alunos em um só lugar. Você escala sem escalar a rotina
           administrativa.

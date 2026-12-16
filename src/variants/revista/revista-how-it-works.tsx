@@ -65,7 +65,7 @@ export const RevistaHowItWorks = () => (
                 <h3 className="mt-4 text-balance font-serif text-3xl text-fg md:text-5xl">
                   {title}
                 </h3>
-                <p className="mt-3 max-w-[48ch] text-(--muted) text-base">
+                <p className="mt-3 max-w-[48ch] text-(--muted) text-lead">
                   {text}
                 </p>
               </div>
