@@ -13,7 +13,7 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const pillClass = (variant: Variant) =>
-  `inline-flex items-center justify-center gap-2 rounded-full focus-visible:outline-3 focus-visible:outline-fg focus-visible:outline-offset-3 active:translate-y-px motion-safe:transition-colors motion-safe:duration-150 ${VARIANTS[variant]}`;
+  `inline-flex items-center justify-center gap-2 rounded-full md:whitespace-nowrap focus-visible:outline-3 focus-visible:outline-fg focus-visible:outline-offset-3 active:translate-y-px motion-safe:transition-colors motion-safe:duration-150 ${VARIANTS[variant]}`;
 
 type PillProps = { variant?: Variant; icon?: ReactNode };
 
