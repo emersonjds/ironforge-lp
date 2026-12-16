@@ -51,9 +51,7 @@ describe("BentoPage", () => {
     const scope = css.indexOf("@keyframes bento-rise");
     expect(tokens).toBeGreaterThan(-1);
     expect(scope).toBeGreaterThan(-1);
-    expect(css.slice(tokens, css.indexOf("@layer base", tokens))).not.toMatch(
-      GREEN,
-    );
+    expect(css.slice(tokens, css.indexOf("}", tokens))).not.toMatch(GREEN);
     expect(css.slice(scope)).not.toMatch(GREEN);
     for (const file of readdirSync("src/variants/bento")) {
       if (file.includes(".test.")) continue;
@@ -79,17 +77,19 @@ describe("BentoPage", () => {
     ).toBeInTheDocument();
     expect(tiles[2]).toHaveTextContent("30 dias grátis");
     expect(tiles[3]).toHaveTextContent("aluno não paga");
-    const coach = within(hero).getByRole("link", { name: /^Sou personal/ });
-    const student = within(hero).getByRole("link", { name: /^Sou aluno/ });
+    const coach = within(hero).getByRole("link", {
+      name: /^Quero meu acesso antecipado/,
+    });
     expect(coach).toHaveAttribute("href", "#acesso-antecipado");
-    expect(student).toHaveAttribute("href", "#lista-aluno");
     expect(coach).toHaveClass("bento-pill", "min-h-14");
-    expect(student).toHaveClass("bento-pill", "min-h-14");
-    for (const link of [coach, student]) {
-      const icon = link.querySelector("svg") as SVGElement;
-      expect(icon).toHaveAttribute("aria-hidden", "true");
-      expect(icon).toHaveAttribute("viewBox", "0 0 256 256");
-    }
+    const icon = coach.querySelector("svg") as SVGElement;
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(icon).toHaveAttribute("viewBox", "0 0 256 256");
+    expect(within(hero).getByText("30 dias grátis, sem cartão")).toBeVisible();
+    expect(
+      within(hero).getByRole("link", { name: /Ver como funciona/ }),
+    ).toHaveAttribute("href", "#como-funciona");
+    expect(within(hero).queryByRole("link", { name: /Sou aluno/ })).toBeNull();
   });
 
   it("renders a row of four stat tiles after the hero", () => {
