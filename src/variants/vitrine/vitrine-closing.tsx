@@ -230,7 +230,7 @@ export const VitrineFooter = () => (
 export const VitrineStickyCta = () => (
   <div
     data-cta="sticky"
-    className="sticky-cta sticky bottom-0 z-40 flex flex-col gap-1 bg-base p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-center shadow-[0_-8px_24px_rgb(0_0_0/0.08)] md:hidden"
+    className="sticky-cta sticky bottom-0 z-40 flex flex-col gap-1 bg-base px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] text-center shadow-[0_-8px_24px_rgb(0_0_0/0.08)] md:hidden"
   >
     <p className="text-(--muted) text-xs">30 dias grátis, sem cartão</p>
     <PillLink href={COACH_HREF} variant="compact">

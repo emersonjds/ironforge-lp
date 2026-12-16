@@ -16,7 +16,7 @@ import { StoreBadges } from "@/components/showcase/store-badges";
 import { COACH_CTA, COACH_CTA_SUBLABEL, COACH_HREF } from "@/content/cta";
 
 export const Sublabel = () => (
-  <p className="vitrine-sublabel mt-3 flex items-center gap-1.5 font-medium text-(--muted) text-sm">
+  <p className="vitrine-sublabel mt-2 flex items-center gap-1.5 font-medium text-(--muted) text-sm">
     <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4">
       <path
         d="M3 8.5 6.5 12 13 4.5"
@@ -60,14 +60,14 @@ export const VitrineHero = () => (
     aria-labelledby="hero-titulo"
     className="vitrine-hero overflow-x-clip"
   >
-    <div className="vitrine-container grid gap-y-6 lg:grid-cols-12 lg:items-center lg:gap-x-10">
-      <div className="lg:col-span-5">
+    <div className="vitrine-container grid gap-y-3 md:grid-cols-12 md:items-center md:gap-x-8 lg:gap-x-10">
+      <div className="md:col-span-6 lg:col-span-5">
         <p className="font-semibold text-primary text-sm">
           Painel para você · app para o aluno
         </p>
         <h1
           id="hero-titulo"
-          className="vitrine-h1 mt-3 max-w-[16ch] text-balance text-fg"
+          className="vitrine-h1 mt-2 max-w-[16ch] text-balance text-fg"
         >
           Você monta no painel.{" "}
           <span className="text-primary">Seu aluno treina no app.</span>
@@ -77,14 +77,14 @@ export const VitrineHero = () => (
           frequência. Do outro lado, o aluno vê o treino do dia com vídeo. O
           aluno não paga nada.
         </p>
-        <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-start">
+        <div className="mt-4 flex flex-col gap-2 md:flex-row md:items-start">
           <PrimaryCta slot="hero" />
           <PillLink href="#como-funciona" variant="secondary">
             Ver como funciona
           </PillLink>
         </div>
       </div>
-      <div className="vitrine-split relative lg:col-span-7">
+      <div className="vitrine-split relative md:col-span-6 lg:col-span-7">
         <BrowserFrame className="vitrine-split-panel">
           <DashboardMockup />
         </BrowserFrame>
@@ -112,7 +112,7 @@ export const VitrineHero = () => (
           </Sticker>
         </div>
       </div>
-      <div className="lg:hidden">
+      <div className="md:col-span-full lg:hidden">
         <p className="text-base text-(--muted)">
           Periodize, atribua para muitos alunos de uma vez e acompanhe a
           frequência. Do outro lado, o aluno vê o treino do dia com vídeo. O

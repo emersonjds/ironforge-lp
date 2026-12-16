@@ -1564,7 +1564,7 @@
   }
 
   & .vitrine-hero {
-    padding-block: 16px clamp(48px, 4vw + 32px, 88px);
+    padding-block: 8px clamp(48px, 4vw + 32px, 88px);
   }
 
   & .vitrine-h1 {
@@ -1794,7 +1794,8 @@
     --text: #ffffff;
     --muted: #ffffff;
     --ring: #ffffff;
-    padding: 28px 20px;
+    min-width: 0;
+    padding: 24px 16px;
     border-radius: 32px;
     background: var(--primary);
     color: #ffffff;
@@ -1817,7 +1818,7 @@
     align-items: center;
     gap: 0.06em;
     color: var(--text);
-    font-size: clamp(64px, 19vw, 280px);
+    font-size: 13vw;
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 0.8;
@@ -1939,7 +1940,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    & .calc-row {
+    & .calc:focus-within .calc-row {
       transition: opacity 150ms ease-out;
 
       @starting-style {
