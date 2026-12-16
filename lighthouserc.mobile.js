@@ -8,6 +8,7 @@ module.exports = {
         "http://localhost/termos/",
         "http://localhost/versao-b/",
         "http://localhost/modelo-6/",
+        "http://localhost/modelo-1/",
       ],
       numberOfRuns: 3,
       settings: {

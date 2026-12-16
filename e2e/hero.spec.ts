@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const route of ["/", "/versao-b/", "/modelo-6/"]) {
+for (const route of ["/", "/versao-b/", "/modelo-6/", "/modelo-1/"]) {
   test.describe(route, () => {
     const VIEWPORTS = [
       { width: 1440, height: 900 },
@@ -45,10 +45,9 @@ for (const route of ["/", "/versao-b/", "/modelo-6/"]) {
         await page.setViewportSize(viewport);
         await page.goto(route);
 
-        const heroLinks =
-          route === "/modelo-6/"
-            ? ["Sou personal", "Sou aluno"]
-            : ["Quero meu acesso antecipado", "Ver como funciona"];
+        const heroLinks = ["/modelo-6/", "/modelo-1/"].includes(route)
+          ? ["Sou personal", "Sou aluno"]
+          : ["Quero meu acesso antecipado", "Ver como funciona"];
         for (const name of heroLinks) {
           const box = await page
             .locator("main section")
@@ -298,4 +297,8 @@ test("loads Space Grotesk and Manrope only on version C", async ({
     bentoFonts.filter((url) => url.includes("space_grotesk")),
   ).toHaveLength(1);
   expect(bentoFonts.filter((url) => url.includes("manrope"))).toHaveLength(1);
+  const isArchivo = (url: string) => /archivo/.test(url);
+  expect((await fontsOf("/")).filter(isArchivo)).toEqual([]);
+  expect((await fontsOf("/modelo-6/")).filter(isArchivo)).toEqual([]);
+  expect((await fontsOf("/modelo-1/")).filter(isArchivo)).toHaveLength(2);
 });

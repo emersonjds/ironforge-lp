@@ -6,6 +6,7 @@ for (const path of [
   "/versao-b/",
   "/modelo-6/",
   "/modelo-3/",
+  "/modelo-1/",
   "/llms-full.txt",
 ]) {
   test(`carries no per-student price on ${path}`, async ({ request }) => {
