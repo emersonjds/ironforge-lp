@@ -17,15 +17,15 @@ export const EstudioFaq = () => (
       >
         Perguntas de quem <em>treina e ensina</em>
       </h2>
-      <div className="grid gap-3">
+      <div className="border-fg/15 border-t">
         {FAQ.map((item, index) => (
           <details
             key={item.question}
             name="faq"
             open={index === 0}
-            className="faq-item rounded-2xl border border-line bg-white px-6 shadow-[0_1px_2px_rgb(43_29_22/0.04)]"
+            className="faq-item border-fg/15 border-b"
           >
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-fg text-lg">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-5 font-serif text-fg text-xl md:text-2xl">
               {item.question}
               <span aria-hidden="true" className="faq-plus" />
             </summary>
@@ -41,7 +41,7 @@ export const EstudioFinalCta = () => (
   <SectionWrapper
     id="acesso-antecipado"
     aria-labelledby="acesso-titulo"
-    className="bg-[radial-gradient(60%_60%_at_50%_40%,var(--accent),transparent)]"
+    className="bg-(--bg)"
   >
     <div className="estudio-card mx-auto max-w-[600px] px-5 py-10 text-center md:px-10">
       <h2
@@ -71,16 +71,16 @@ export const EstudioFinalCta = () => (
 );
 
 export const EstudioFooter = () => (
-  <footer className="border-line border-t bg-white">
+  <footer className="bg-(--text) text-(--bg) [--ring:var(--bg)]">
     <div className="mx-auto w-full max-w-7xl px-5 py-12 text-center md:px-8">
-      <p className="font-serif text-4xl text-fg">IronForge</p>
+      <p className="font-serif text-4xl">IronForge</p>
       <nav aria-label="Documentos legais" className="mt-6">
         <ul className="flex flex-wrap justify-center gap-x-6">
           {LEGAL_LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex min-h-11 items-center text-(--muted) text-sm underline underline-offset-4 transition-colors duration-150 hover:text-fg"
+                className="inline-flex min-h-11 items-center text-(--border) text-sm underline underline-offset-4 transition-colors duration-150 hover:text-(--bg)"
               >
                 {link.label}
               </a>
@@ -88,7 +88,7 @@ export const EstudioFooter = () => (
           ))}
         </ul>
       </nav>
-      <p className="mt-4 text-(--muted) text-sm">
+      <p className="mt-4 text-(--border) text-sm">
         © 2026 IronForge. Todos os direitos reservados.
       </p>
     </div>
@@ -96,7 +96,7 @@ export const EstudioFooter = () => (
 );
 
 export const EstudioStickyCta = () => (
-  <div className="sticky-cta sticky bottom-0 z-40 flex flex-col border-line border-t bg-white/90 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+  <div className="sticky-cta sticky bottom-0 z-40 flex flex-col border-line border-t bg-white/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
     <a href="#acesso-antecipado" className="estudio-cta min-h-12 px-6">
       Garantir acesso antecipado
     </a>

@@ -40,24 +40,30 @@ export const EstudioHowItWorks = () => (
         </p>
       </div>
     </Reveal>
-    <ol className="grid gap-5 lg:grid-cols-3">
+    <ol className="ml-2 grid gap-14 border-fg/25 border-l md:gap-20">
       {STEPS.map(({ title, text, Mockup }, index) => (
-        <li key={title}>
+        <li key={title} className="relative pl-8 md:pl-14">
+          <span
+            aria-hidden="true"
+            className="absolute top-2 -left-[9px] size-4 rounded-full bg-accent ring-4 ring-(--bg)"
+          />
           <Reveal
             delay={index * 0.1}
-            className="estudio-card flex h-full flex-col p-6"
+            className="grid items-start gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16"
           >
-            <p
-              aria-hidden="true"
-              className="grid size-10 place-items-center rounded-full bg-accent font-semibold text-fg"
-            >
-              {index + 1}
-            </p>
-            <h3 className="mt-5 text-balance font-serif text-2xl text-fg">
-              {title}
-            </h3>
-            <p className="mt-2 mb-6 text-(--muted)">{text}</p>
-            <div className="mt-auto rounded-2xl bg-accent p-3">
+            <div>
+              <p
+                aria-hidden="true"
+                className="font-serif text-6xl text-primary leading-none"
+              >
+                0{index + 1}
+              </p>
+              <h3 className="mt-4 text-balance font-serif text-3xl text-fg">
+                {title}
+              </h3>
+              <p className="mt-3 text-(--muted) text-lg">{text}</p>
+            </div>
+            <div className="estudio-panel p-4 md:p-6">
               <DeviceFrame kind="laptop">
                 <Mockup />
               </DeviceFrame>

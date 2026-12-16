@@ -43,7 +43,10 @@ const dmSans = localFont({
 });
 
 export const EstudioPage = () => (
-  <div data-theme="estudio" className={`${fraunces.variable} ${dmSans.variable} bg-base`}>
+  <div
+    data-theme="estudio"
+    className={`${fraunces.variable} ${dmSans.variable} bg-base`}
+  >
     <EstudioHeader />
     <main id="conteudo">
       <EstudioHero />

@@ -27,10 +27,15 @@ const PERSONAS = [
 ];
 
 export const EstudioProof = () => (
-  <div className="border-line border-y bg-white">
-    <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-10 gap-y-3 px-5 py-6 text-fg text-sm md:px-8">
-      {FACTS.map((fact) => (
-        <li key={fact} className="estudio-dot flex items-center gap-2.5">
+  <div className="mx-auto max-w-7xl px-5 md:px-8">
+    <ul className="flex flex-wrap justify-center gap-x-3 gap-y-1 border-fg/15 border-y py-6 text-center font-serif text-fg text-xl">
+      {FACTS.map((fact, index) => (
+        <li key={fact}>
+          {index > 0 ? (
+            <span aria-hidden="true" className="mr-3 text-primary">
+              ·
+            </span>
+          ) : null}
           {fact}
         </li>
       ))}
@@ -42,7 +47,7 @@ export const EstudioProblem = () => (
   <SectionWrapper aria-labelledby="problema-titulo">
     <Reveal>
       <div className="mb-10 max-w-4xl md:mb-14">
-        <p className="font-semibold text-fg text-sm uppercase tracking-[0.12em]">
+        <p className="font-medium text-primary text-sm tracking-[0.04em]">
           Para quem é
         </p>
         <h2
@@ -57,21 +62,25 @@ export const EstudioProblem = () => (
         </p>
       </div>
     </Reveal>
-    <ul className="grid gap-5 md:grid-cols-3">
+    <ul className="border-fg/15 border-t">
       {PERSONAS.map((persona, index) => (
-        <li key={persona.label}>
-          <Reveal delay={index * 0.1} className="estudio-card h-full p-7">
-            <p className="font-semibold text-fg text-xs uppercase tracking-[0.14em]">
-              {persona.label}
-            </p>
-            <blockquote className="mt-4 text-pretty font-serif text-2xl text-fg leading-snug">
+        <li key={persona.label} className="border-fg/15 border-b">
+          <Reveal
+            delay={index * 0.1}
+            className="grid gap-4 py-10 md:grid-cols-[7fr_5fr] md:gap-16 md:py-14"
+          >
+            <blockquote className="text-pretty font-serif text-3xl text-fg leading-tight md:text-4xl">
               “{persona.quote}”
             </blockquote>
-            <hr className="my-5 border-line" />
-            <p className="text-(--muted)">
-              <span aria-hidden="true">↳ </span>
-              {persona.answer}
-            </p>
+            <div className="md:pt-2">
+              <p className="font-medium text-primary text-sm tracking-[0.04em]">
+                {persona.label}
+              </p>
+              <p className="mt-3 text-(--muted) text-lg">
+                <span aria-hidden="true">↳ </span>
+                {persona.answer}
+              </p>
+            </div>
           </Reveal>
         </li>
       ))}

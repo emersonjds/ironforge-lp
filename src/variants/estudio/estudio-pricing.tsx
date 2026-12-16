@@ -85,7 +85,7 @@ export const EstudioPricing = () => (
     >
       Planos para o seu dia a dia. <em>Mais recursos quando você crescer.</em>
     </EstudioHeading>
-    <fieldset className="billing mb-10 flex w-fit gap-1 rounded-full border border-line bg-white p-1">
+    <fieldset className="billing mx-auto mb-12 flex w-fit gap-1 rounded-full border border-line bg-white p-1">
       <legend className="sr-only">Forma de cobrança</legend>
       {BILLING.map((option, index) => (
         <span key={option.id}>
@@ -98,7 +98,7 @@ export const EstudioPricing = () => (
           />
           <label
             htmlFor={option.id}
-            className="flex min-h-11 cursor-pointer items-center rounded-full px-4 font-semibold text-fg transition-colors duration-150 peer-checked:bg-primary peer-checked:text-white"
+            className="flex min-h-11 cursor-pointer items-center rounded-full px-4 font-semibold text-fg transition-colors duration-150 peer-checked:bg-primary peer-checked:text-on-primary"
           >
             {option.label}
           </label>
@@ -115,7 +115,7 @@ export const EstudioPricing = () => (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif text-3xl text-fg">{tier.name}</h3>
                 {tier.recommended ? (
-                  <p className="rounded-full bg-accent px-3 py-1 font-semibold text-fg text-sm">
+                  <p className="rounded-full bg-primary px-3 py-1 font-medium text-on-primary text-sm">
                     Recomendado
                   </p>
                 ) : null}

@@ -39,7 +39,10 @@ export const EstudioApp = () => (
             key={Screen.name}
             className="w-[72vw] max-w-[280px] shrink-0 snap-center"
           >
-            <Reveal delay={index * 0.08} className="estudio-card p-3">
+            <Reveal
+              delay={index * 0.08}
+              className="estudio-panel px-6 pt-8 pb-6"
+            >
               <IphoneFrame>
                 <Screen />
               </IphoneFrame>
@@ -67,33 +70,33 @@ export const EstudioDifferentiators = () => (
     >
       Leve de usar. <em>Completo onde importa.</em>
     </EstudioHeading>
-    <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-12 md:gap-20">
       {CARDS.map((card, index) => (
         <li key={card.title}>
-          <Reveal delay={(index % 3) * 0.08} className="h-full">
-            <article className="estudio-card flex h-full flex-col gap-4 p-7">
-              <div className="flex items-center justify-between gap-3">
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 place-items-center rounded-full bg-accent"
-                >
-                  <span className="size-2.5 rounded-full bg-primary" />
-                </span>
+          <Reveal>
+            <article className="grid items-center gap-6 md:grid-cols-2 md:gap-16">
+              <span
+                aria-hidden="true"
+                className={`estudio-panel grid aspect-[16/9] place-items-center font-serif text-7xl text-primary md:aspect-[4/3] md:text-8xl ${index % 2 ? "md:order-last" : ""}`}
+              >
+                0{index + 1}
+              </span>
+              <div className="flex flex-col gap-4">
                 {card.status === "soon" ? <SoonBadge /> : null}
+                <h3 className="text-balance font-serif text-3xl text-fg">
+                  {card.title}
+                </h3>
+                <p className="text-(--muted) text-lg">{card.text}</p>
               </div>
-              <h3 className="text-balance font-serif text-2xl text-fg">
-                {card.title}
-              </h3>
-              <p className="text-(--muted)">{card.text}</p>
             </article>
           </Reveal>
         </li>
       ))}
     </ul>
-    <p className="mt-8 rounded-3xl bg-accent px-6 py-5 text-fg text-sm">
-      <strong className="text-fg">No forno:</strong> RPE e dor por série,
-      troca de máquina ocupada, check-in semanal e rascunho de ficha com IA que
-      você revisa.
+    <p className="mt-16 border-fg/15 border-y py-6 text-fg">
+      <strong className="text-fg">No forno:</strong> RPE e dor por série, troca
+      de máquina ocupada, check-in semanal e rascunho de ficha com IA que você
+      revisa.
     </p>
     <div className="mt-10">
       <a href="#acesso-antecipado" className="estudio-cta min-h-14 px-7">
@@ -132,7 +135,7 @@ export const EstudioComparison = () => (
               <th
                 key={column}
                 scope="col"
-                className={`p-4 font-semibold ${column === "IronForge" ? "rounded-t-2xl bg-accent text-fg" : "text-(--muted)"}`}
+                className={`p-4 font-semibold ${column === "IronForge" ? "rounded-t-2xl bg-accent/50 text-primary" : "text-(--muted)"}`}
               >
                 {column}
               </th>
@@ -149,7 +152,7 @@ export const EstudioComparison = () => (
                 <td
                   key={COLUMNS[index]}
                   data-label={COLUMNS[index]}
-                  className={`p-4 ${index === 2 ? "bg-accent/40" : "text-(--muted)"}`}
+                  className={`p-4 ${index === 2 ? "bg-accent/30 text-primary" : "text-(--muted)"}`}
                 >
                   <ComparisonValue value={value} />
                 </td>
