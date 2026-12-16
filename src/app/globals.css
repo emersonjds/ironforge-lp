@@ -1564,7 +1564,6 @@
     --pill-border: var(--primary);
     --pill-shadow: none;
     border-width: 2px;
-    border-radius: 0;
   }
 
   & .hero-phone {
