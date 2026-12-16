@@ -187,6 +187,7 @@ for (const route of ["/", "/versao-b/", "/versao-c/"]) {
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
+      test.skip(route === "/versao-c/", "version C starts as a pill");
       await page.goto(route);
       const pill = page.locator("header .site-header-pill");
       const measure = () =>
@@ -206,6 +207,24 @@ for (const route of ["/", "/versao-b/", "/versao-c/"]) {
         .poll(async () => (await measure()).radius)
         .toBeGreaterThanOrEqual(100);
       expect((await measure()).width).toBeLessThanOrEqual(960);
+    });
+
+    test("shows the header as a centered pill from the start on version C", async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
+      test.skip(route !== "/versao-c/", "only version C starts as a pill");
+      await page.goto(route);
+      const pill = await page
+        .locator("header .site-header-pill")
+        .evaluate((element) => ({
+          width: element.getBoundingClientRect().width,
+          radius: Number.parseFloat(
+            getComputedStyle(element).borderTopLeftRadius,
+          ),
+        }));
+      expect(pill.radius).toBeGreaterThanOrEqual(100);
+      expect(pill.width).toBeLessThanOrEqual(960);
     });
 
     test("keeps the hero free of WCAG 2.2 AA violations", async ({ page }) => {
