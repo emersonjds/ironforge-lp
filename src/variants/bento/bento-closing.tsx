@@ -30,7 +30,7 @@ export const BentoFaq = () => (
             open={index === 0}
             className="faq-item bento-glass px-6"
           >
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-lg text-white">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-fg text-lg">
               {item.question}
               <span aria-hidden="true" className="faq-plus" />
             </summary>
@@ -49,7 +49,7 @@ export const BentoFinalCta = () => (
     id="acesso-antecipado"
     aria-labelledby="acesso-titulo"
   >
-    <div className="bento-deep mx-auto max-w-[1100px] px-5 py-10 md:p-12">
+    <div className="bento-cta-tile mx-auto max-w-[1100px] px-5 py-10 md:p-12">
       <h2
         id="acesso-titulo"
         className="bento-display text-balance text-center text-bento-h2"
@@ -65,10 +65,7 @@ export const BentoFinalCta = () => (
           </p>
           <ul aria-label="O que você leva" className="mt-5 grid gap-3">
             {OFFER_CHECKLIST.map((line) => (
-              <li
-                key={line}
-                className="flex items-start gap-3 font-semibold text-white"
-              >
+              <li key={line} className="flex items-start gap-3 font-semibold">
                 <BentoCheck />
                 {line}
               </li>
@@ -84,7 +81,7 @@ export const BentoFinalCta = () => (
 );
 
 export const BentoFooter = () => (
-  <footer className="border-(--bento-line) border-t bg-ink">
+  <footer className="border-line border-t-4 bg-surface text-fg">
     <div className="mx-auto w-full max-w-7xl px-5 py-12 text-center md:px-8">
       <p className="bento-display text-3xl">IronForge</p>
       <nav aria-label="Documentos legais" className="mt-6">
@@ -93,7 +90,7 @@ export const BentoFooter = () => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex min-h-11 items-center text-(--bento-text) text-sm underline underline-offset-4 transition-colors duration-150 hover:text-white"
+                className="inline-flex min-h-11 items-center text-(--muted) text-sm underline underline-offset-4 transition-colors duration-150 hover:text-primary"
               >
                 {link.label}
               </a>
@@ -101,7 +98,7 @@ export const BentoFooter = () => (
           ))}
         </ul>
       </nav>
-      <p className="mt-4 text-(--bento-text) text-sm">
+      <p className="mt-4 text-(--muted) text-sm">
         © 2026 IronForge. Todos os direitos reservados.
       </p>
     </div>
@@ -109,8 +106,8 @@ export const BentoFooter = () => (
 );
 
 export const BentoStickyCta = () => (
-  <div className="sticky-cta sticky bottom-0 z-40 flex flex-col border-(--bento-line) border-t bg-ink/90 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-    <a href="#acesso-antecipado" className="bento-cta min-h-12 px-6">
+  <div className="sticky-cta sticky bottom-0 z-40 flex flex-col px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
+    <a href="#acesso-antecipado" className="bento-cta min-h-12 px-6 shadow-lg">
       Garantir acesso antecipado
     </a>
   </div>
