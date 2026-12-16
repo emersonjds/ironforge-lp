@@ -237,3 +237,4 @@ Order rationale: slice 1 builds the shared pieces, slices 2 and 4 reuse the exis
 - No student path, waitlist or `audience` field (owner decision 2026-12-15).
 - No 308 redirects for `/versao-b/` and `/versao-c/`.
 - The Fitfolio palette is not copied, because it could not be found. Swap the T4 tokens if the owner sends the link.
+- The T4 hero shows a CSS "Personal parceiro" credential card (initials avatar) on the cobalt block instead of the trainer portrait; the real portrait replaces it once the client sends the photo. T4 how-it-works keeps the shared three cards instead of the `<details>` pills.
