@@ -187,7 +187,6 @@ for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
-      test.skip(route === "/modelo-6/", "version C starts as a pill");
       await page.goto(route);
       const pill = page.locator("header .site-header-pill");
       const measure = () =>
@@ -207,24 +206,6 @@ for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
         .poll(async () => (await measure()).radius)
         .toBeGreaterThanOrEqual(100);
       expect((await measure()).width).toBeLessThanOrEqual(960);
-    });
-
-    test("shows the header as a centered pill from the start on version C", async ({
-      page,
-    }, testInfo) => {
-      test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
-      test.skip(route !== "/modelo-6/", "only version C starts as a pill");
-      await page.goto(route);
-      const pill = await page
-        .locator("header .site-header-pill")
-        .evaluate((element) => ({
-          width: element.getBoundingClientRect().width,
-          radius: Number.parseFloat(
-            getComputedStyle(element).borderTopLeftRadius,
-          ),
-        }));
-      expect(pill.radius).toBeGreaterThanOrEqual(100);
-      expect(pill.width).toBeLessThanOrEqual(960);
     });
 
     test("keeps the hero free of WCAG 2.2 AA violations", async ({ page }) => {
@@ -262,11 +243,10 @@ test("loads Space Grotesk and Manrope only on version C", async ({
   const isBentoFont = (url: string) => /space_grotesk|manrope/.test(url);
   expect((await fontsOf("/")).filter(isBentoFont)).toEqual([]);
   const bentoFonts = (await fontsOf("/modelo-6/")).filter(isBentoFont);
-  expect(
-    bentoFonts.filter((url) => url.includes("space_grotesk")),
-  ).toHaveLength(1);
+  expect(bentoFonts.filter((url) => url.includes("space_grotesk"))).toEqual([]);
   expect(bentoFonts.filter((url) => url.includes("manrope"))).toHaveLength(1);
   const isUbuntu = (url: string) => /ubuntu/.test(url);
+  expect((await fontsOf("/modelo-4/")).filter(isBentoFont)).toEqual([]);
   for (const route of ["/", "/modelo-4/", "/modelo-6/"]) {
     expect((await fontsOf(route)).filter(isUbuntu), route).toEqual([]);
   }
