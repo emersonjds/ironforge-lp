@@ -2591,6 +2591,8 @@
   }
 
   & .manifesto-form-card {
+    --primary: #ffffff;
+    --on-primary: #18181b;
     min-width: 0;
     padding: 24px 16px;
     border: 1px solid var(--border);
@@ -2614,7 +2616,15 @@
     width: 100%;
   }
 
+  & header .rounded-full {
+    white-space: nowrap;
+  }
+
   @media (min-width: 1024px) {
+    & .manifesto-bigmark > p {
+      font-size: min(15vw, 216px);
+    }
+
     & .manifesto-container {
       padding-inline: 40px;
     }
