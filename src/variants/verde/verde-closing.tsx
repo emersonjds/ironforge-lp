@@ -1,4 +1,5 @@
 import { BigWordmark } from "@/components/brand-mark";
+import { IphoneFrame } from "@/components/iphone-frame";
 import {
   AppHomeMockup,
   ProgressMockup,
@@ -10,6 +11,7 @@ import { PhoneFan } from "@/components/showcase/phone-fan";
 import { StoreBadges } from "@/components/showcase/store-badges";
 import { COACH_CTA, COACH_HREF } from "@/content/cta";
 import { FAQ } from "@/content/faq";
+import { PLANS } from "@/content/product";
 import { LeadForm } from "@/sections/lead-form";
 import { Highlight, PrimaryCta } from "./verde-sections";
 
@@ -19,17 +21,6 @@ const BULLETS = [
   "Histórico e mapa de frequência",
   "Dieta no app · em breve",
   "Registro de série em um toque · em breve",
-];
-
-const PLANS = [
-  { name: "Grátis", detail: "até 2 alunos", price: "R$ 0" },
-  { name: "Essencial", detail: "alunos ilimitados", price: "R$ 39,90/mês" },
-  {
-    name: "Pro",
-    detail: "turma inteira de uma vez",
-    price: "R$ 49,90/mês",
-    recommended: true,
-  },
 ];
 
 const FAQ_PICKS = [
@@ -65,7 +56,7 @@ export const VerdeStudent = () => (
     className="verde-section overflow-x-clip bg-surface"
   >
     <div className="verde-container grid items-center gap-8 lg:grid-cols-12 lg:gap-x-10">
-      <div className="lg:col-span-6">
+      <div className="verde-fan lg:col-span-6">
         <PhoneFan
           left={{
             label: "Gráfico de progresso e frequência",
@@ -109,30 +100,51 @@ export const VerdeOffer = () => (
       <h2 id="precos-titulo" className="verde-h2 max-w-[22ch] text-fg">
         Pague pelo plano, <Highlight>não por aluno</Highlight>
       </h2>
-      <div className="mt-6 grid gap-8 lg:mt-10 lg:grid-cols-[minmax(0,880px)_auto] lg:items-end lg:gap-12">
-        <dl className="border-line border-t">
-          {PLANS.map((plan) => (
-            <div
-              key={plan.name}
-              className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-line border-b py-4"
+      <ul className="mt-6 grid gap-5 lg:mt-10 lg:grid-cols-3 lg:items-stretch">
+        {PLANS.map((plan) => (
+          <li key={plan.name}>
+            <article
+              data-recommended={plan.recommended || undefined}
+              className="verde-tier flex h-full flex-col gap-4"
             >
-              <dt className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="font-bold text-fg text-lg">{plan.name}</span>
-                <span className="text-(--muted)">{plan.detail}</span>
-                {plan.recommended && (
-                  <span className="rounded-full bg-primary px-3 py-1 font-bold text-on-primary text-xs">
-                    Recomendado
-                  </span>
-                )}
-              </dt>
-              <dd className="font-bold text-fg text-lg tabular-nums">
-                {plan.price}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <PrimaryCta slot="offer" />
-      </div>
+              {plan.recommended && (
+                <p className="w-fit rounded-full bg-primary px-3 py-1 font-bold text-on-primary text-xs">
+                  Recomendado
+                </p>
+              )}
+              <h3 className="font-bold text-fg text-xl">{plan.name}</h3>
+              <p className="text-fg">
+                <span className="verde-price tabular-nums">{plan.monthly}</span>
+                <span className="text-(--muted)">/mês</span>
+              </p>
+              <p className="font-medium text-fg">{plan.students}</p>
+              <ul className="grid gap-2 text-fg text-sm">
+                {plan.intro && <li>{plan.intro}</li>}
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex gap-2">
+                    <Check />
+                    {feature}
+                  </li>
+                ))}
+                {plan.soon.map((item) => (
+                  <li key={item} className="flex gap-2 text-(--muted)">
+                    <Check />
+                    {item} · em breve
+                  </li>
+                ))}
+              </ul>
+              <div data-cta="offer" className="mt-auto">
+                <PillLink
+                  href={COACH_HREF}
+                  variant={plan.recommended ? undefined : "secondary"}
+                >
+                  {COACH_CTA}
+                </PillLink>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
       <p className="mt-6 max-w-[60ch] text-(--muted) text-sm">
         30 dias grátis, sem cartão. Devolvemos 100% em até 30 dias da primeira
         cobrança. Quem entra no acesso antecipado trava o preço.
@@ -181,8 +193,8 @@ export const VerdeForm = () => (
     aria-labelledby="acesso-titulo"
     className="verde-section overflow-x-clip"
   >
-    <div className="verde-container grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-      <div className="lg:col-span-5">
+    <div className="verde-container grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+      <div className="lg:col-span-6">
         <h2 id="acesso-titulo" className="verde-h2 max-w-[22ch] text-fg">
           Comece amanhã às 06h. <Highlight>Garanta seu acesso.</Highlight>
         </h2>
@@ -193,7 +205,15 @@ export const VerdeForm = () => (
           <LeadForm steps />
         </div>
       </div>
-      <div className="verde-mark verde-wordmark lg:col-span-7">
+      <div
+        data-slot="closing-phone"
+        className="verde-step-phone mx-auto hidden lg:col-span-5 lg:col-start-8 lg:block"
+      >
+        <IphoneFrame>
+          <WorkoutMockup />
+        </IphoneFrame>
+      </div>
+      <div className="verde-mark verde-wordmark lg:col-span-12">
         <BigWordmark />
       </div>
     </div>

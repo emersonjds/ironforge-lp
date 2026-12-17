@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
-const ROUTES = ["/"];
+const ROUTES = ["/", "/modelo-1/"];
 
 const VIEWPORTS = [
   { width: 1024, height: 768 },
@@ -78,6 +78,7 @@ const findOverlapsInView = () => {
       if (
         !isShown(text) ||
         text.closest("[data-device]") ||
+        text.contains(phone) ||
         header?.contains(text) ||
         (figure?.contains(text) && text.closest("[aria-hidden='true']"))
       )

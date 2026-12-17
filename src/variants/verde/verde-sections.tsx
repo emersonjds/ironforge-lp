@@ -11,7 +11,6 @@ import {
 } from "@/components/mockups/panel-mockups";
 import { PillLink } from "@/components/pill";
 import { AvatarStack } from "@/components/showcase/avatar-stack";
-import { Phone } from "@/components/showcase/phone";
 import { Sticker } from "@/components/showcase/sticker";
 import { COACH_CTA, COACH_CTA_SUBLABEL, COACH_HREF } from "@/content/cta";
 
@@ -198,61 +197,48 @@ export const VerdeTimeline = () => (
               <span data-time className="verde-time tabular-nums">
                 {step.time}
               </span>
-              {step.photo && (
-                // biome-ignore lint/performance/noImgElement: static export, committed webp
-                <img
-                  src={`/photos/verde/${step.photo.name}-480.webp`}
-                  srcSet={`/photos/verde/${step.photo.name}-480.webp 480w, /photos/verde/${step.photo.name}-960.webp 960w`}
-                  sizes="120px"
-                  alt={step.photo.alt}
-                  width={120}
-                  height={150}
-                  loading="lazy"
-                  decoding="async"
-                  className="verde-step-photo"
-                />
-              )}
-              <h3 className="verde-h3">{step.title}</h3>
-              <p className="mt-2 max-w-[60ch] text-(--muted)">{step.body}</p>
-              {step.caption && (
-                <p className="mt-2 font-medium text-sm">{step.caption}</p>
-              )}
-              {step.dark && (
-                <p className="mt-4">
-                  <span className="verde-number block tabular-nums">
-                    1 de 1
-                  </span>
-                  <span className="font-medium text-sm">
-                    dia contado, mesmo parcial
-                  </span>
-                </p>
-              )}
-              <div className="verde-inline mt-5">
+              <div>
+                {step.photo && (
+                  // biome-ignore lint/performance/noImgElement: static export, committed webp
+                  <img
+                    src={`/photos/verde/${step.photo.name}-480.webp`}
+                    srcSet={`/photos/verde/${step.photo.name}-480.webp 480w, /photos/verde/${step.photo.name}-960.webp 960w`}
+                    sizes="120px"
+                    alt={step.photo.alt}
+                    width={120}
+                    height={150}
+                    loading="lazy"
+                    decoding="async"
+                    className="verde-step-photo"
+                  />
+                )}
+                <h3 className="verde-h3">{step.title}</h3>
+                <p className="mt-2 max-w-[60ch] text-(--muted)">{step.body}</p>
+                {step.caption && (
+                  <p className="mt-2 font-medium text-sm">{step.caption}</p>
+                )}
+                {step.dark && (
+                  <p className="mt-4">
+                    <span className="verde-number block tabular-nums">
+                      1 de 1
+                    </span>
+                    <span className="font-medium text-sm">
+                      dia contado, mesmo parcial
+                    </span>
+                  </p>
+                )}
+                {step.time === "22h" && (
+                  <div className="mt-6">
+                    <PrimaryCta slot="day-end" />
+                  </div>
+                )}
+              </div>
+              <div className="verde-inline">
                 <StepScreen step={step} />
               </div>
-              {step.time === "22h" && (
-                <div className="mt-6">
-                  <PrimaryCta slot="day-end" />
-                </div>
-              )}
             </li>
           ))}
         </ol>
-        <div aria-hidden="true" className="verde-stage">
-          <div className="verde-stage-slot">
-            {STEPS.map((step, index) => (
-              <div key={step.time} data-screen={index + 1}>
-                {step.panel ? (
-                  <BrowserCard>{step.screen}</BrowserCard>
-                ) : (
-                  <Phone label={step.title} className="verde-stage-phone">
-                    {step.screen}
-                  </Phone>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   </section>

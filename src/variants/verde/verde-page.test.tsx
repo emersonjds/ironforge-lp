@@ -76,7 +76,14 @@ describe("VerdePage", () => {
       (link) =>
         link.closest("[data-cta]")?.getAttribute("data-cta") ?? "missing",
     );
-    expect(slots).toEqual(["hero", "day-end", "offer", "sticky"]);
+    expect(slots).toEqual([
+      "hero",
+      "day-end",
+      "offer",
+      "offer",
+      "offer",
+      "sticky",
+    ]);
     for (const link of primaries) {
       expect(link).toHaveAttribute("href", "#acesso-antecipado");
     }
@@ -112,15 +119,41 @@ describe("VerdePage", () => {
     expect(steps[4].querySelector("[data-cta=day-end]")).not.toBeNull();
   });
 
-  it("stacks the five sticky phone screens in the DOM", () => {
+  it("shows each step's own screen inline, with no sticky phone", () => {
     render(<VerdePage />);
-    const stage = document.querySelector(".verde-stage") as HTMLElement;
-    expect(stage).toHaveAttribute("aria-hidden", "true");
+    expect(document.querySelector(".verde-stage, [data-screen]")).toBeNull();
+    const steps = document.querySelectorAll("#como-funciona ol > li");
+    for (const step of steps) {
+      expect(step.querySelectorAll(".verde-inline")).toHaveLength(1);
+    }
+  });
+
+  it("prices three tier cards with Pro recommended and a pill each", () => {
+    render(<VerdePage />);
+    const offer = document.getElementById("precos") as HTMLElement;
+    const cards = [...offer.querySelectorAll("article")];
+    expect(cards.map((card) => card.querySelector("h3")?.textContent)).toEqual([
+      "Grátis",
+      "Essencial",
+      "Pro",
+    ]);
+    expect(cards[2]).toHaveTextContent("Recomendado");
+    expect(cards[0]).not.toHaveTextContent("Recomendado");
+    for (const card of cards) {
+      expect(within(card).getByRole("link")).toHaveClass("rounded-full");
+    }
+    expect(within(offer).getByText(/30 dias grátis, sem cartão/)).toBeVisible();
+  });
+
+  it("fills the closing with the form, the phone and a wordmark row", () => {
+    render(<VerdePage />);
+    const closing = document.getElementById("acesso-antecipado") as HTMLElement;
     expect(
-      [...stage.querySelectorAll("[data-screen]")].map((screen) =>
-        screen.getAttribute("data-screen"),
-      ),
-    ).toEqual(["1", "2", "3", "4", "5"]);
+      closing.querySelector("[data-slot=closing-phone] [data-device=phone]"),
+    ).not.toBeNull();
+    expect(closing.querySelector(".verde-wordmark")?.className).toContain(
+      "lg:col-span-12",
+    );
   });
 
   it("only uses pill-shaped buttons and links", () => {
@@ -149,7 +182,7 @@ describe("VerdePage", () => {
     expect(screen.getByText("O aluno não paga nada. Nunca.")).toBeVisible();
     expect(document.querySelector('img[src="/qr/demo.svg"]')).not.toBeNull();
     const offer = document.getElementById("precos") as HTMLElement;
-    for (const price of ["R$ 0", "R$ 39,90/mês", "R$ 49,90/mês"]) {
+    for (const price of ["R$ 0", "R$ 39,90", "R$ 49,90"]) {
       expect(within(offer).getByText(price)).toBeInTheDocument();
     }
     expect(within(offer).getByText("Recomendado")).toBeInTheDocument();
