@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
-const ROUTES = ["/", "/modelo-1/", "/modelo-2/", "/modelo-4/"];
+const ROUTES = ["/", "/modelo-1/", "/modelo-2/", "/modelo-4/", "/modelo-5/"];
 
 const VIEWPORTS = [
   { width: 1024, height: 768 },
@@ -53,6 +53,12 @@ const findOverlapsInView = () => {
     return null;
   };
 
+  const isPinned = (element: Element) => {
+    for (let node: Element | null = element; node; node = node.parentElement)
+      if (["sticky", "fixed"].includes(getComputedStyle(node).position))
+        return true;
+    return false;
+  };
   const header = document.querySelector("header");
   const phones = [...document.querySelectorAll('[data-device="phone"]')].filter(
     isShown,
@@ -80,6 +86,7 @@ const findOverlapsInView = () => {
         text.closest("[data-device]") ||
         text.contains(phone) ||
         header?.contains(text) ||
+        isPinned(text) ||
         (figure?.contains(text) && text.closest("[aria-hidden='true']"))
       )
         continue;

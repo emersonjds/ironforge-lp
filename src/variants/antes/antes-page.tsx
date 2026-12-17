@@ -48,23 +48,17 @@ const FAQ_PICKS = [
 ];
 
 const STATS = [
-  { value: "1h20", label: "por semana de volta, com 40 alunos" },
+  {
+    value: "1h20",
+    label: "por semana a menos enviando ficha, com 40 alunos (estimativa)",
+  },
   {
     value: "1",
-    label: "atribuição para a turma inteira, em vez de uma mensagem por aluno",
+    label:
+      "atribuição para a turma inteira, no lugar de uma mensagem por aluno (plano Pro)",
   },
-  { value: "200+", label: "alunos de um personal no piloto" },
-  {
-    value: "82%",
-    label: "dos treinos começados terminam registrados, inteiros ou parciais",
-  },
-];
-
-const NOTES = [
-  "Estimativa de exemplo: 2 min por ficha enviada à mão × 40 alunos. Placeholder para aprovação.",
-  "No plano Pro. Cada aluno recebe uma cópia congelada da ficha. Placeholder para aprovação.",
-  "Piloto IronForge, 1 personal, dez/2026. Texto da nota em aprovação.",
-  "Número de exemplo. Substituir por dado real do piloto (n, período) ou remover antes do lançamento. Placeholder para aprovação.",
+  { value: "200+", label: "alunos de um personal no piloto, dez/2026" },
+  { value: "30", label: "dias grátis, sem cartão" },
 ];
 
 const HERO_SUB =
@@ -289,48 +283,16 @@ const Stats = () => (
         <BigWordmark />
       </div>
       <h2 id="numeros-titulo" className="ba-h2 mt-6 max-w-[22ch] text-fg">
-        O que muda, <span className="text-primary">com nota de rodapé.</span>
+        O que muda <span className="text-primary">no seu dia a dia.</span>
       </h2>
       <ul className="ba-stats mt-8">
-        {STATS.map((stat, index) => {
-          const note = index + 1;
-          return (
-            <li key={stat.value}>
-              <p className="ba-number">
-                {stat.value}
-                <sup>
-                  <a
-                    href={`#nota-${note}`}
-                    id={`ref-${note}`}
-                    aria-label={`Nota ${note}`}
-                    className="ba-ref"
-                  >
-                    {note}
-                  </a>
-                </sup>
-              </p>
-              <p className="mt-2 text-base text-fg">{stat.label}</p>
-            </li>
-          );
-        })}
-      </ul>
-      <h3 className="mt-10 font-bold text-fg text-xl">Notas</h3>
-      <ol className="ba-notes mt-3">
-        {NOTES.map((note, index) => (
-          <li key={note} id={`nota-${index + 1}`}>
-            <p>
-              {index + 1}. {note}{" "}
-              <a
-                href={`#ref-${index + 1}`}
-                aria-label="Voltar ao número"
-                className="ba-ref"
-              >
-                ↩
-              </a>
-            </p>
+        {STATS.map((stat) => (
+          <li key={stat.value}>
+            <p className="ba-number">{stat.value}</p>
+            <p className="mt-2 text-base text-fg">{stat.label}</p>
           </li>
         ))}
-      </ol>
+      </ul>
       <div className="mt-8">
         <StoreBadges />
       </div>
@@ -433,7 +395,7 @@ export const AntesPage = () => (
         id="como-funciona"
         titleId="ficha-titulo"
         ink="A ficha da semana"
-        accent="para todos os alunos."
+        accent="para todos de uma vez."
         sem={
           <State
             eyebrow="Sem IronForge"
@@ -461,8 +423,8 @@ export const AntesPage = () => (
       />
       <FlipSection
         titleId="aluno-titulo"
-        ink="O aluno que sumiu"
-        accent="sem ninguém perceber."
+        ink="Quem parou de treinar"
+        accent="você vê no painel."
         flipped
         sem={
           <State
@@ -510,7 +472,7 @@ export const AntesPage = () => (
           <State
             eyebrow="Com IronForge"
             title="Você acompanha cada aluno."
-            body="O aluno encerra o treino quando precisar. Ele entra no histórico e no mapa de frequência."
+            body="Cada treino entra no histórico e no mapa de frequência. Você vê a constância de cada aluno."
             visual={
               <Phone>
                 <ProgressMockup />
