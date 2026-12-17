@@ -25,7 +25,7 @@ export const SiteFooter = () => (
       </p>
       <p
         aria-hidden="true"
-        className="footer-wordmark text-outline pointer-events-none mt-8 select-none font-display uppercase"
+        className="footer-wordmark pointer-events-none mt-8 select-none font-bold"
       >
         IronForge
       </p>
