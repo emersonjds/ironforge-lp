@@ -1,48 +1,104 @@
-import { ArrowRightDuotone } from "@/components/icons/phosphor";
+import type { ReactNode } from "react";
 import { IphoneFrame } from "@/components/iphone-frame";
-import { AppHomeMockup } from "@/components/mockups/app-mockups";
-import { SectionWrapper } from "@/components/section-wrapper";
+import {
+  AppHomeMockup,
+  ProgressMockup,
+  WorkoutMockup,
+} from "@/components/mockups/app-mockups";
+import {
+  DashboardMockup,
+  PlanBuilderMockup,
+  StudentsMockup,
+} from "@/components/mockups/panel-mockups";
+import { PillLink } from "@/components/pill";
+import { Sticker } from "@/components/showcase/sticker";
 import { COACH_CTA, COACH_CTA_SUBLABEL, COACH_HREF } from "@/content/cta";
 
+export const Sublabel = () => (
+  <p className="vitrine-sublabel mt-2 flex items-center gap-1.5 font-medium text-(--muted) text-sm">
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4">
+      <path
+        d="M3 8.5 6.5 12 13 4.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+    {COACH_CTA_SUBLABEL}
+  </p>
+);
+
+export const PrimaryCta = ({ slot }: { slot: string }) => (
+  <div data-cta={slot}>
+    <PillLink href={COACH_HREF}>{COACH_CTA}</PillLink>
+    <Sublabel />
+  </div>
+);
+
+export const BrowserFrame = ({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) => (
+  <div className={`vitrine-browser ${className}`}>
+    <div aria-hidden="true" className="vitrine-browser-bar">
+      <span />
+      <span />
+      <span />
+    </div>
+    <div className="vitrine-browser-screen">{children}</div>
+  </div>
+);
+
 export const VitrineHero = () => (
-  <SectionWrapper
+  <section
     aria-labelledby="hero-titulo"
-    className="hero-glow relative overflow-hidden pt-4 lg:pt-10"
+    className="vitrine-hero overflow-x-clip"
   >
-    <div className="grid items-center lg:grid-cols-2 lg:gap-16">
-      <div className="contents text-center lg:block lg:text-left">
-        <p className="vitrine-chip mx-auto w-fit lg:mx-0">
-          Para personal trainers
+    <div className="vitrine-container grid gap-y-3 md:grid-cols-12 md:items-center md:gap-x-8 lg:gap-x-10">
+      <div className="md:col-span-6 lg:col-span-5">
+        <p className="font-semibold text-primary text-sm">
+          Painel para você · app para o aluno
         </p>
         <h1
           id="hero-titulo"
-          className="mx-auto mt-3 max-w-[13ch] text-balance font-serif text-vitrine-hero text-fg lg:mx-0 lg:mt-5"
+          className="vitrine-h1 mt-2 max-w-[16ch] text-balance text-fg"
         >
-          Menos planilha. <em>Mais aluno treinando.</em>
+          Você monta no painel.{" "}
+          <span className="text-primary">Seu aluno treina no app.</span>
         </h1>
-        <p className="order-2 mx-auto mt-6 max-w-[48ch] text-pretty text-(--muted) text-lead lg:order-none lg:mx-0">
-          O IronForge monta, entrega e acompanha o treino de todos os seus
-          alunos em um só lugar. Você escala sem escalar a rotina
-          administrativa.
+        <p className="mt-5 hidden max-w-[60ch] text-lg text-(--muted) lg:block">
+          Periodize, atribua para muitos alunos de uma vez e acompanhe a
+          frequência. Do outro lado, o aluno vê o treino do dia com vídeo. O
+          aluno não paga nada.
         </p>
-        <div className="order-2 mt-6 flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-center lg:order-none lg:mt-9 lg:justify-start">
-          <div className="grid justify-items-center gap-2">
-            <a href={COACH_HREF} className="vitrine-cta min-h-14 px-7">
-              {COACH_CTA}
-              <ArrowRightDuotone />
-            </a>
-            <p className="text-(--muted) text-sm">{COACH_CTA_SUBLABEL}</p>
-          </div>
-          <a
-            href="#como-funciona"
-            className="vitrine-ghost inline-flex min-h-14 items-center px-7"
-          >
+        <div className="mt-4 flex flex-col gap-2 md:flex-row md:items-start">
+          <PrimaryCta slot="hero" />
+          <PillLink href="#como-funciona" variant="secondary">
             Ver como funciona
-          </a>
+          </PillLink>
         </div>
       </div>
-      <div className="vitrine-block relative order-1 mx-auto mt-8 grid w-full max-w-[520px] place-items-center px-6 pt-8 pb-20 lg:order-none lg:mt-0 lg:pb-24">
-        <div className="hero-stage relative w-[min(56vw,240px)] lg:w-[min(100%,270px)]">
+      <div className="vitrine-split relative md:col-span-6 lg:col-span-7">
+        <BrowserFrame className="vitrine-split-panel">
+          <DashboardMockup />
+        </BrowserFrame>
+        <Sticker rotate={-4} className="absolute top-2 left-3 z-10">
+          Atribuído para 24 alunos
+        </Sticker>
+        <svg
+          aria-hidden="true"
+          className="vitrine-connector"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <path d="M30 70 C 45 96, 62 92, 74 62" pathLength="100" />
+        </svg>
+        <div className="vitrine-split-phone">
           <div className="hero-crop">
             <div className="hero-phone">
               <IphoneFrame>
@@ -50,19 +106,95 @@ export const VitrineHero = () => (
               </IphoneFrame>
             </div>
           </div>
-        </div>
-        <div className="vitrine-credential absolute bottom-4 left-4 flex items-center gap-3 p-3 pr-5 text-left">
-          <span aria-hidden="true" className="vitrine-avatar">
-            PP
-          </span>
-          <span className="grid">
-            <span className="font-semibold text-sm">Personal parceiro</span>
-            <span className="text-(--muted) text-xs">
-              Monta, entrega e acompanha tudo no IronForge
-            </span>
-          </span>
+          <Sticker rotate={5} className="absolute -top-3 -left-6 z-10">
+            Treino de hoje
+          </Sticker>
         </div>
       </div>
+      <div className="md:col-span-full lg:hidden">
+        <p className="text-base text-(--muted)">
+          Periodize, atribua para muitos alunos de uma vez e acompanhe a
+          frequência. Do outro lado, o aluno vê o treino do dia com vídeo. O
+          aluno não paga nada.
+        </p>
+      </div>
+      <p className="hidden text-[13px] text-fg tabular-nums lg:col-span-5 lg:block">
+        ★ 4,8 na App Store · ★ 4,7 no Google Play
+      </p>
     </div>
-  </SectionWrapper>
+  </section>
+);
+
+const PAIRS = [
+  {
+    trainer: "Você monta a ficha com periodização por blocos",
+    student: "O aluno abre e vê o treino do dia",
+    panel: <PlanBuilderMockup />,
+    phone: <AppHomeMockup />,
+  },
+  {
+    trainer: "Você atribui para a turma inteira (Pro)",
+    student: "Cada exercício com vídeo de execução",
+    panel: <StudentsMockup />,
+    phone: <WorkoutMockup />,
+    soon: true,
+  },
+  {
+    trainer: "Você vê quem treinou, até o treino parcial",
+    student: "O aluno vê histórico e frequência",
+    panel: <DashboardMockup />,
+    phone: <ProgressMockup />,
+  },
+];
+
+export const VitrineTwoSides = () => (
+  <section
+    id="como-funciona"
+    aria-labelledby="dois-lados-titulo"
+    className="vitrine-section"
+  >
+    <div className="vitrine-container">
+      <h2 id="dois-lados-titulo" className="vitrine-h2 max-w-[22ch] text-fg">
+        Um clique no painel,{" "}
+        <span className="text-primary">uma tela no celular</span>
+      </h2>
+      <ol className="mt-6 grid gap-12 lg:mt-10 lg:gap-16">
+        {PAIRS.map((pair) => (
+          <li key={pair.trainer} className="vitrine-pair">
+            <div>
+              <BrowserFrame className="vitrine-pair-panel">
+                {pair.panel}
+              </BrowserFrame>
+              <p className="mt-4 font-bold text-fg text-xl">{pair.trainer}</p>
+            </div>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="vitrine-arrow size-6 text-primary"
+            >
+              <path
+                d="M12 4v16m0 0-6-6m6 6 6-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <div className="vitrine-pair-student">
+              <div className="vitrine-pair-phone">
+                <IphoneFrame>{pair.phone}</IphoneFrame>
+              </div>
+              <p className="mt-4 font-bold text-fg text-xl">{pair.student}</p>
+              {pair.soon && (
+                <Sticker soon rotate={-3} className="mt-3">
+                  Registro de série em um toque · em breve
+                </Sticker>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 );

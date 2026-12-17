@@ -12,7 +12,7 @@ const STUDENT_RANGES = [
 
 const LABEL_CLASS = "font-semibold text-on-primary";
 const FIELD_CLASS =
-  "mt-2 block min-h-12 w-full rounded-[10px] border-2 border-on-primary bg-white px-4 text-base text-on-primary aria-[invalid=true]:border-[3px] aria-[invalid=true]:border-dashed";
+  "mt-2 block min-h-12 w-full rounded-[10px] border-2 border-on-primary bg-white px-4 text-base text-gray-900 aria-[invalid=true]:border-[3px] aria-[invalid=true]:border-dashed";
 export const BUTTON_CLASS =
   "inline-flex min-h-14 w-full items-center justify-center rounded-[14px] bg-on-primary px-7 text-center font-display text-primary text-xl uppercase tracking-[0.03em] transition-transform duration-150 ease-snap hover:-translate-y-0.5 active:translate-y-px disabled:cursor-wait disabled:opacity-80";
 const STEP_CLASS = "grid min-w-0 gap-5";
@@ -89,7 +89,7 @@ const RangeChips = () => (
       {STUDENT_RANGES.map(([value, label]) => (
         <label
           key={value}
-          className="relative flex min-h-12 items-center justify-center rounded-[10px] border-2 border-on-primary bg-white px-3 font-semibold text-on-primary has-checked:bg-on-primary has-checked:text-primary"
+          className="relative flex min-h-12 items-center justify-center rounded-[10px] border-2 border-on-primary bg-transparent px-3 font-semibold text-on-primary has-checked:bg-on-primary has-checked:text-primary"
         >
           <input
             name="studentRange"

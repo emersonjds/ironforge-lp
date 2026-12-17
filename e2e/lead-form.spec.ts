@@ -23,18 +23,17 @@ const mockApi = async (page: Page, status: number, body: unknown = {}) => {
 
 const fillForm = async (page: Page) => {
   const coachForm = page.locator("#acesso-antecipado");
-  await coachForm.getByLabel("Nome").fill("Ana Souza");
+  await coachForm.getByRole("radio", { name: "16 a 40" }).check();
   await coachForm.getByLabel("E-mail").fill("ana@example.com");
-  await coachForm
-    .getByLabel("Quantos alunos você atende?")
-    .selectOption("16-40");
+  await coachForm.getByRole("button", { name: "Continuar" }).click();
+  await coachForm.getByLabel("Nome").fill("Ana Souza");
   await coachForm.getByRole("checkbox").check();
 };
 
 const submit = (page: Page) =>
   page
     .locator("#acesso-antecipado")
-    .getByRole("button", { name: "Quero meu acesso antecipado" })
+    .getByRole("button", { name: "Garantir minha vaga" })
     .click();
 
 test.beforeEach(async ({ page }) => {
@@ -85,13 +84,15 @@ test("asks to wait after a 429", async ({ page }) => {
 
 test("submits with the keyboard only", async ({ page }) => {
   await mockApi(page, 202, { status: "received" });
-  await page.getByLabel("Nome").focus();
-  await page.keyboard.type("Ana Souza");
+  await page.getByRole("radio", { name: "Até 15" }).focus();
+  await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Tab");
   await page.keyboard.type("ana@example.com");
   await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
-  await page.keyboard.type("16");
+  await page.keyboard.type("Ana Souza");
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Space");
   await page.keyboard.press("Tab");
@@ -130,11 +131,11 @@ test("has no axe violation and no console error with the form", async ({
   expect(problems).toEqual([]);
 });
 
-test("walks modelo-2 with the keyboard and blocks step 1 until it is valid", async ({
+test("walks modelo-4 with the keyboard and blocks step 1 until it is valid", async ({
   page,
 }) => {
   await mockApi(page, 202, { status: "received" });
-  await page.goto("/modelo-2/");
+  await page.goto("/modelo-4/");
   const stepTwo = page.getByText("Passo 2 de 2");
   const next = page.getByRole("button", { name: "Continuar" });
 
@@ -175,22 +176,23 @@ test("walks modelo-2 with the keyboard and blocks step 1 until it is valid", asy
 test("submits version C", async ({ page }) => {
   await mockApi(page, 202, { status: "received" });
   await page.goto("/modelo-6/");
-  await fillForm(page);
-  await submit(page);
+  const coachForm = page.locator("#acesso-antecipado");
+  await coachForm.getByLabel("Nome").fill("Ana Souza");
+  await coachForm.getByLabel("E-mail").fill("ana@example.com");
+  await coachForm
+    .getByLabel("Quantos alunos você atende?")
+    .selectOption("16-40");
+  await coachForm.getByRole("checkbox").check();
+  await coachForm
+    .getByRole("button", { name: "Quero meu acesso antecipado" })
+    .click();
 
   await expect(
     page.locator("#acesso-antecipado").getByText(/Pronto!/),
   ).toBeFocused();
 });
 
-for (const route of [
-  "/",
-  "/modelo-2/",
-  "/modelo-6/",
-  "/modelo-1/",
-  "/modelo-4/",
-  "/modelo-5/",
-]) {
+for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
   test(`has no axe violation and no console error on ${route}`, async ({
     page,
   }) => {

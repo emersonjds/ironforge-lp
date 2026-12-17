@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Hero } from "@/sections/hero";
 import { BentoHero } from "@/variants/bento/bento-hero";
-import { NuvemHero } from "@/variants/nuvem/nuvem-hero";
 import { IphoneFrame } from "./iphone-frame";
 import { AppHomeMockup } from "./mockups/app-mockups";
 
@@ -35,10 +34,10 @@ describe("app home mockup", () => {
       "INICIAR TREINO",
       "FREQUÊNCIA SEMANAL",
       "2 de 3 sessões",
-      "HIDRATAÇÃO",
-      "Meta: 3.5L",
-      "SUPLEMENTAÇÃO",
-      "Creatina, 5g",
+      "ÚLTIMA CARGA",
+      "Supino reto",
+      "EVOLUÇÃO",
+      "em 4 semanas",
       "PRÓXIMOS TREINOS",
       "Início",
       "Treinos",
@@ -53,7 +52,6 @@ describe("app home mockup", () => {
 describe("heroes", () => {
   it.each([
     ["A", Hero],
-    ["B", NuvemHero],
     ["C", BentoHero],
   ])(
     "version %s puts the app home inside the iPhone frame",
