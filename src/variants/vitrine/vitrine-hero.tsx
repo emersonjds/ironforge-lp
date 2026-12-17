@@ -12,7 +12,6 @@ import {
 } from "@/components/mockups/panel-mockups";
 import { PillLink } from "@/components/pill";
 import { Sticker } from "@/components/showcase/sticker";
-import { StoreBadges } from "@/components/showcase/store-badges";
 import { COACH_CTA, COACH_CTA_SUBLABEL, COACH_HREF } from "@/content/cta";
 
 export const Sublabel = () => (
@@ -118,9 +117,6 @@ export const VitrineHero = () => (
           frequência. Do outro lado, o aluno vê o treino do dia com vídeo. O
           aluno não paga nada.
         </p>
-        <div className="mt-5">
-          <StoreBadges />
-        </div>
       </div>
       <p className="hidden text-[13px] text-fg tabular-nums lg:col-span-5 lg:block">
         ★ 4,8 na App Store · ★ 4,7 no Google Play
