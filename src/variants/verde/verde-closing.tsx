@@ -26,7 +26,7 @@ const BULLETS = [
 const FAQ_PICKS = [
   "Quem paga: o personal ou o aluno?",
   "Tem teste grátis?",
-  "Se o aluno não terminar o treino, conta?",
+  "Como acompanho a frequência dos alunos?",
   "E se eu já uso outra ferramenta ou planilha?",
   "Meus dados e os dos meus alunos estão seguros?",
 ];
