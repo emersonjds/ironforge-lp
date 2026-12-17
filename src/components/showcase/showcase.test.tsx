@@ -1,9 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { manropeFont } from "../bento-fonts";
 import { BigWordmark, BrandLink, IronForgeMark } from "../brand-mark";
 import { PillButton, PillLink } from "../pill";
-import { figtreeFont, manropeFont } from "../template-fonts";
+import { figtreeFont } from "../template-fonts";
 import { ubuntuFont } from "../verde-fonts";
 import { AvatarStack } from "./avatar-stack";
 import { DemoQr } from "./demo-qr";

@@ -3,157 +3,165 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { BentoPage } from "./bento-page";
 
-type FontOptions = { src: { path: string }[]; variable: string };
-
-const fontCalls = vi.hoisted(() => [] as FontOptions[]);
-
 vi.mock("next/font/local", () => ({
-  default: (options: FontOptions) => {
-    fontCalls.push(options);
-    return { variable: options.variable };
-  },
+  default: (options: { variable: string }) => ({ variable: options.variable }),
 }));
 
-const GREEN =
-  /forest|mint|lime|brand-|#01160e|#062a1c|#0b3a28|#1b4332|#74c69d|#95d5b2|#d8f3dc|#c6f432|116 198 157/i;
+const SECTION_TITLES = [
+  "Menos tempo com planilha. Mais tempo com aluno.",
+  "Quantas dessas você vive hoje?",
+  "Constância vale mais que treino perfeito",
+  "O que vem a seguir",
+  "Um preço para cada fase da carteira",
+  "Marcou alguma? Comece pelo acesso antecipado.",
+];
 
-const sectionOf = (labelId: string) =>
-  document.querySelector(`[aria-labelledby=${labelId}]`) as HTMLElement;
+const PAINS = [
+  "Copio a mesma ficha para vários alunos",
+  "Aluno pergunta no WhatsApp qual é o treino",
+  "Mando vídeo de exercício por link solto",
+  "Aluno some quando falta um treino",
+  "Monto dieta em outro arquivo",
+];
+
+const CSS = readFileSync("src/app/globals.css", "utf8");
+const BENTO_SCOPE = [
+  ...CSS.matchAll(/\[data-theme="modelo-6"\] \{[\s\S]*?\n\}\n/g),
+]
+  .map((match) => match[0])
+  .join("\n");
+const BENTO_FILES = readdirSync("src/variants/bento")
+  .filter((file) => !file.endsWith(".test.tsx"))
+  .map((file) => readFileSync(`src/variants/bento/${file}`, "utf8"))
+  .join("\n");
+
+const isPinkOrCoral = (hex: string) => {
+  const [red, green, blue] = [1, 3, 5].map(
+    (index) => Number.parseInt(hex.slice(index, index + 2), 16) / 255,
+  );
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  if (max - min < 0.25 || max !== red) return false;
+  const hue = (60 * (green - blue)) / (max - min);
+  return Math.abs(hue) <= 45;
+};
 
 describe("BentoPage", () => {
-  it("wraps the page in the modelo-6 theme", () => {
+  it("loads Manrope only, on the bento theme root", () => {
     const { container } = render(<BentoPage />);
-    expect(container.firstElementChild).toHaveAttribute(
-      "data-theme",
-      "modelo-6",
+    const root = container.firstElementChild;
+    expect(root).toHaveAttribute("data-theme", "modelo-6");
+    expect(root?.className).toContain("--font-manrope-local");
+    expect(root?.className).not.toMatch(/space|grotesk/i);
+  });
+
+  it("renders the spec sections in order", () => {
+    render(<BentoPage />);
+    const titles = screen
+      .getAllByRole("heading", { level: 2 })
+      .map((heading) => heading.textContent);
+    expect([
+      screen.getByRole("heading", { level: 1 }).textContent,
+      ...titles,
+    ]).toEqual(SECTION_TITLES);
+    expect(document.getElementById("diagnostico")).toHaveTextContent(
+      SECTION_TITLES[1],
+    );
+    expect(
+      document.getElementById("como-funciona")?.querySelectorAll("[data-tile]"),
+    ).toHaveLength(7);
+    expect(document.getElementById("acesso-antecipado")).toHaveTextContent(
+      SECTION_TITLES[5],
     );
   });
 
-  it("loads Space Grotesk 700 and Manrope 400 on the page root", () => {
-    const { container } = render(<BentoPage />);
-    const files = fontCalls.flatMap((options) =>
-      options.src.map((source) => source.path.split("/").pop()),
+  it("puts the mark and the compact pill in the header", () => {
+    render(<BentoPage />);
+    const header = screen.getByRole("banner");
+    expect(
+      within(header).getByRole("link", { name: "IronForge, início" }),
+    ).toHaveAttribute("href", "#topo");
+    expect(header.querySelector("svg rect")).not.toBeNull();
+    expect(
+      within(header).getByRole("link", { name: "Acesso antecipado" }),
+    ).toHaveAttribute("href", "#acesso-antecipado");
+  });
+
+  it("places one primary pill per CTA slot", () => {
+    render(<BentoPage />);
+    const slots = screen
+      .getAllByRole("link", { name: "Quero meu acesso antecipado" })
+      .map((link) => {
+        expect(link).toHaveAttribute("href", "#acesso-antecipado");
+        return link.closest("[data-cta]")?.getAttribute("data-cta");
+      });
+    expect(slots).toEqual(["hero", "grid", "pro", "sticky"]);
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section");
+    expect(
+      within(hero as HTMLElement).getByRole("link", {
+        name: "Ver como funciona",
+      }),
+    ).toHaveAttribute("href", "#diagnostico");
+  });
+
+  it("wires each of the 5 quiz checkboxes to its tile", () => {
+    render(<BentoPage />);
+    const quiz = document.getElementById("diagnostico") as HTMLElement;
+    PAINS.forEach((pain, index) => {
+      const box = within(quiz).getByRole("checkbox", { name: pain });
+      const number = index + 1;
+      expect(box).toHaveAttribute("id", `q${number}`);
+      expect(
+        document.querySelector(`[data-tile="t${number}"]`),
+      ).toHaveTextContent("Resolve isso");
+      expect(CSS).toContain(
+        `:has(#q${number}:checked) [data-tile="t${number}"]`,
+      );
+    });
+    expect(within(quiz).getAllByRole("checkbox")).toHaveLength(5);
+  });
+
+  it("counts the ticks in a polite live region", () => {
+    render(<BentoPage />);
+    const result = document.querySelector("[aria-live='polite']");
+    expect(result).toHaveTextContent(
+      "Você marcou de 5. Cada uma tem resposta aqui embaixo.",
     );
-    expect(files).toEqual([
-      "space-grotesk-latin-700.woff2",
-      "manrope-latin-400.woff2",
-    ]);
-    for (const options of fontCalls) {
-      expect(container.firstElementChild?.className).toContain(
-        options.variable,
+    expect(result?.querySelector("[data-counter]")).not.toBeNull();
+    expect(result).toHaveTextContent(
+      "Marque pelo menos uma e veja o que muda.",
+    );
+    expect(BENTO_SCOPE).toContain("counter(dor)");
+  });
+
+  it("tags the one-tap log as coming soon", () => {
+    render(<BentoPage />);
+    expect(
+      screen.getAllByText("Registro em um toque · em breve").length,
+    ).toBeGreaterThan(0);
+    expect(document.body).not.toHaveTextContent(/registra a série em um toque/);
+  });
+
+  it("draws every button and button-like link as a pill", () => {
+    const { container } = render(<BentoPage />);
+    const shaped = container.querySelectorAll(
+      "a.bg-primary:not([href='#conteudo']), a[class*='border-'], button",
+    );
+    expect(shaped.length).toBeGreaterThan(4);
+    for (const element of shaped) {
+      if (element.closest('[data-slot="lead-form"]')) continue;
+      expect(element.className, element.textContent ?? "").toContain(
+        "rounded-full",
       );
     }
   });
 
-  it("keeps green out of the bento components and CSS scope", () => {
-    const css = readFileSync("src/app/globals.css", "utf8");
-    const tokens = css.indexOf('[data-theme="modelo-6"] {');
-    const scope = css.indexOf("@keyframes bento-rise");
-    expect(tokens).toBeGreaterThan(-1);
-    expect(scope).toBeGreaterThan(-1);
-    expect(css.slice(tokens, css.indexOf("}", tokens))).not.toMatch(GREEN);
-    expect(css.slice(scope)).not.toMatch(GREEN);
-    for (const file of readdirSync("src/variants/bento")) {
-      if (file.includes(".test.")) continue;
-      expect(
-        readFileSync(`src/variants/bento/${file}`, "utf8"),
-        file,
-      ).not.toMatch(GREEN);
-    }
-  });
-
-  it("lays the hero out as four tiles: headline, phone, offer stat and proof", () => {
-    render(<BentoPage />);
-    const heading = screen.getByRole("heading", { level: 1 });
-    expect(heading).toHaveTextContent("Menos planilha. Mais aluno treinando.");
-    const hero = heading.closest("section") as HTMLElement;
-    const tiles = hero.querySelectorAll(".bento-tile");
-    expect(tiles).toHaveLength(4);
-    expect(tiles[0]).toContainElement(heading);
-    expect(
-      within(tiles[1] as HTMLElement).getByRole("img", {
-        name: /treino de hoje/,
-      }),
-    ).toBeInTheDocument();
-    expect(tiles[2]).toHaveTextContent("30 dias grátis");
-    expect(tiles[3]).toHaveTextContent("aluno não paga");
-    const coach = within(hero).getByRole("link", {
-      name: /^Quero meu acesso antecipado/,
-    });
-    expect(coach).toHaveAttribute("href", "#acesso-antecipado");
-    expect(coach).toHaveClass("bento-pill", "min-h-14");
-    const icon = coach.querySelector("svg") as SVGElement;
-    expect(icon).toHaveAttribute("aria-hidden", "true");
-    expect(icon).toHaveAttribute("viewBox", "0 0 256 256");
-    expect(within(hero).getByText("30 dias grátis, sem cartão")).toBeVisible();
-    expect(
-      within(hero).getByRole("link", { name: /Ver como funciona/ }),
-    ).toHaveAttribute("href", "#como-funciona");
-    expect(within(hero).queryByRole("link", { name: /Sou aluno/ })).toBeNull();
-  });
-
-  it("renders a row of four stat tiles after the hero", () => {
-    render(<BentoPage />);
-    const stats = within(
-      screen.getByRole("list", { name: "Em números" }),
-    ).getAllByRole("listitem");
-    expect(stats).toHaveLength(4);
-    expect(stats[0]).toHaveTextContent("Treino montado em minutos");
-  });
-
-  it("renders the problem as three tiles with an icon square each", () => {
-    render(<BentoPage />);
-    const tiles = within(sectionOf("problema-titulo")).getAllByRole("listitem");
-    expect(tiles).toHaveLength(3);
-    for (const tile of tiles) {
-      expect(tile.querySelector(".bento-icon")).not.toBeNull();
-    }
-  });
-
-  it("renders the differentiators as mixed tiles with one coral highlight", () => {
-    render(<BentoPage />);
-    const grid = sectionOf("diferenciais-titulo");
-    expect(grid).toHaveAttribute("id", "diferenciais");
-    const tiles = within(grid).getAllByRole("listitem");
-    expect(tiles).toHaveLength(6);
-    expect(
-      tiles.filter((tile) => tile.classList.contains("bento-tile-highlight")),
-    ).toHaveLength(1);
-    expect(
-      tiles.some((tile) => tile.classList.contains("bento-tile-wide")),
-    ).toBe(true);
-    expect(within(grid).getAllByText("Em breve").length).toBeGreaterThan(0);
-    expect(grid).toHaveTextContent("Radar de retenção.");
-  });
-
-  it("renders the three how-it-works steps as tiles with a mockup each", () => {
-    render(<BentoPage />);
-    const steps = within(
-      document.getElementById("como-funciona") as HTMLElement,
-    ).getAllByRole("listitem");
-    expect(steps).toHaveLength(3);
-    for (const step of steps) {
-      expect(step).toHaveClass("bento-tile");
-      expect(within(step).getByRole("img")).toBeInTheDocument();
-    }
-    expect(steps[0]).toHaveTextContent("Monte a ficha uma vez.");
-  });
-
-  it("shows the app as a phone tile beside a panel tile", () => {
-    render(<BentoPage />);
-    const app = document.getElementById("app-do-aluno") as HTMLElement;
-    expect(
-      within(app).getByRole("img", { name: /painel/ }),
-    ).toBeInTheDocument();
-    expect(app.querySelectorAll(".bento-tile").length).toBeGreaterThanOrEqual(
-      2,
-    );
-  });
-
-  it("puts the final call to action in a violet tile", () => {
-    render(<BentoPage />);
-    expect(
-      document.querySelector("#acesso-antecipado .bento-cta-tile"),
-    ).not.toBeNull();
+  it("uses no pink or coral in the bento files or theme scope", () => {
+    const hexes = `${BENTO_FILES}\n${BENTO_SCOPE}`.match(/#[0-9a-f]{6}\b/gi);
+    expect(hexes?.length).toBeGreaterThan(5);
+    expect(hexes?.filter(isPinkOrCoral)).toEqual([]);
+    expect(isPinkOrCoral("#ff5c8a")).toBe(true);
+    expect(isPinkOrCoral("#ff5b14")).toBe(true);
+    expect(isPinkOrCoral("#5b3df5")).toBe(false);
   });
 });

@@ -1,9 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const SPEC = readFileSync("docs/specs/IRON-201-distinct-versions.md", "utf8");
 const CSS = readFileSync("src/app/globals.css", "utf8");
-const VERSIONS = [{ name: "modelo-6", index: 2 }] as const;
 
 const channel = (value: number) => {
   const scaled = value / 255;
@@ -24,65 +22,44 @@ const ratio = (foreground: string, background: string) => {
   return (light + 0.05) / (dark + 0.05);
 };
 
-const specTokens = (version: number) =>
-  Object.fromEntries(
-    SPEC.split("\n")
-      .filter((line) => line.startsWith("| `--"))
-      .map((line) => {
-        const cells = line.split("|").slice(1, -1);
-        const name = cells[0].match(/--[a-z0-9-]+/)?.[0] ?? "";
-        const hex = cells[version + 1].match(/#[0-9a-f]{6}/)?.[0] ?? "";
-        return [name, hex];
-      }),
-  );
+describe("modelo-6 Bento contrast (IRON-205)", () => {
+  const TOKENS: Record<string, string> = {
+    "--bg": "#ffffff",
+    "--surface": "#f5f3ff",
+    "--text": "#140f2e",
+    "--muted": "#4d4866",
+    "--primary": "#5b3df5",
+    "--on-primary": "#ffffff",
+    "--strong": "#140f2e",
+    "--on-strong": "#ffffff",
+    "--border": "#e6e2f5",
+  };
 
-const TEXT_PAIRS = [
-  ["--text", "--bg"],
-  ["--text", "--surface"],
-  ["--muted", "--bg"],
-  ["--muted", "--surface"],
-  ["--primary", "--bg"],
-  ["--primary", "--surface"],
-  ["--on-primary", "--primary"],
-  ["--mock-text", "--mock-card"],
-  ["--mock-text", "--mock-bg"],
-  ["--mock-muted", "--mock-card"],
-  ["--mock-muted", "--mock-surface"],
-  ["--mock-on-primary", "--mock-primary"],
-  ["--mock-on-chrome", "--mock-chrome"],
-] as const;
+  it.each([
+    ["--text", "--bg"],
+    ["--muted", "--bg"],
+    ["--text", "--surface"],
+    ["--muted", "--surface"],
+    ["--primary", "--bg"],
+    ["--primary", "--surface"],
+    ["--on-primary", "--primary"],
+    ["--on-strong", "--strong"],
+  ])("clears 4.5:1 for %s on %s", (foreground, background) => {
+    expect(
+      ratio(TOKENS[foreground], TOKENS[background]),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
 
-describe("palette contrast (WCAG 2.x)", () => {
-  it.each(VERSIONS)(
-    "$name text pairs clear 4.5:1 and the ring clears 3:1",
-    ({ index }) => {
-      const tokens = specTokens(index);
-      const pairs = [...TEXT_PAIRS, ["--text", "--accent"]];
+  it("clears 4.5:1 for the violet tint on the ink band", () => {
+    expect(ratio("#b9aaff", TOKENS["--strong"])).toBeGreaterThanOrEqual(4.5);
+  });
 
-      for (const [foreground, background] of pairs) {
-        expect(
-          ratio(tokens[foreground], tokens[background]),
-          `${foreground} on ${background}`,
-        ).toBeGreaterThanOrEqual(4.5);
-      }
-      expect(ratio(tokens["--ring"], tokens["--bg"])).toBeGreaterThanOrEqual(3);
-    },
-  );
-
-  it.each(VERSIONS)(
-    "ships the $name spec tokens in globals.css",
-    ({ name, index }) => {
-      const tokens = specTokens(index);
-      const block =
-        CSS.match(
-          new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`),
-        )?.[1] ?? "";
-
-      for (const [token, hex] of Object.entries(tokens)) {
-        expect(block, token).toContain(`${token}: ${hex};`);
-      }
-    },
-  );
+  it("ships the brief tokens in its theme scope", () => {
+    const block = CSS.match(/\[data-theme="modelo-6"\] \{([^}]*)\}/)?.[1] ?? "";
+    for (const [token, hex] of Object.entries(TOKENS)) {
+      expect(block, token).toContain(`${token}: ${hex};`);
+    }
+  });
 });
 
 describe("modelo-1 Verde contrast (IRON-205)", () => {

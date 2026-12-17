@@ -49,7 +49,7 @@ describe("final CTA variant pages", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
-  it("renders modelo-6 with the offer band and the trainer pill", () => {
+  it("renders modelo-6 with the price tiles and the trainer pill", () => {
     const { container } = render(<Model6 />);
     expect(container.firstElementChild).toHaveAttribute(
       "data-theme",
@@ -60,7 +60,9 @@ describe("final CTA variant pages", () => {
         .length,
     ).toBeGreaterThan(1);
     expect(
-      screen.getByRole("heading", { name: "Preço fundador" }),
+      screen.getByRole("heading", {
+        name: "Um preço para cada fase da carteira",
+      }),
     ).toBeVisible();
     expect(document.querySelectorAll("script")).toHaveLength(2);
   });
