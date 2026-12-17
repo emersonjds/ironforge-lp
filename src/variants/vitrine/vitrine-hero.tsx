@@ -96,7 +96,24 @@ export const VitrineHero = () => (
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
         >
-          <path d="M30 70 C 45 96, 62 92, 74 62" pathLength="100" />
+          <path
+            d="M30 70 C 45 96, 62 92, 74 62"
+            pathLength="100"
+            markerEnd="url(#vitrine-arrowhead)"
+          />
+          <defs>
+            <marker
+              id="vitrine-arrowhead"
+              viewBox="0 0 10 10"
+              refX="5"
+              refY="5"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto-start-reverse"
+            >
+              <path d="M0 0 10 5 0 10z" />
+            </marker>
+          </defs>
         </svg>
         <div className="vitrine-split-phone">
           <div className="hero-crop">
@@ -161,7 +178,7 @@ export const VitrineTwoSides = () => (
       <ol className="mt-6 grid gap-12 lg:mt-10 lg:gap-16">
         {PAIRS.map((pair) => (
           <li key={pair.trainer} className="vitrine-pair">
-            <div>
+            <div className="vitrine-pair-trainer">
               <BrowserFrame className="vitrine-pair-panel">
                 {pair.panel}
               </BrowserFrame>

@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
-const ROUTES = ["/", "/modelo-1/", "/modelo-2/"];
+const ROUTES = ["/", "/modelo-1/", "/modelo-2/", "/modelo-4/"];
 
 const VIEWPORTS = [
   { width: 1024, height: 768 },
