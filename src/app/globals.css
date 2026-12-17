@@ -2276,6 +2276,528 @@
   }
 }
 
+[data-theme="modelo-2"] {
+  --bg: #ffffff;
+  --surface: #f4f4f5;
+  --card: #ffffff;
+  --text: #18181b;
+  --heading: #18181b;
+  --muted: #52525b;
+  --muted-headline: #71717a;
+  --subtle: #52525b;
+  --primary: #e11d48;
+  --primary-hover: #c81a40;
+  --on-primary: #ffffff;
+  --accent: #e11d48;
+  --strong: #18181b;
+  --on-strong: #ffffff;
+  --band: #18181b;
+  --band-muted: #a1a1aa;
+  --border: #e4e4e7;
+  --ring: #18181b;
+  --mock-bg: #ffffff;
+  --mock-surface: #f4f4f5;
+  --mock-card: #ffffff;
+  --mock-primary: #e11d48;
+  --mock-on-primary: #ffffff;
+  --mock-text: #18181b;
+  --mock-muted: #52525b;
+  --mock-accent: #ffe4e8;
+  --mock-chrome: #18181b;
+  --mock-on-chrome: #ffffff;
+  --mock-bezel: #18181b;
+  --mock-chart-1: #e11d48;
+  --mock-chart-2: #fda4af;
+  --mock-chart-3: #18181b;
+  --mock-chart-4: #a1a1aa;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-jakarta-local), ui-sans-serif, system-ui, sans-serif;
+
+  & .manifesto-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  & .manifesto-section {
+    padding-block: clamp(48px, 4vw + 32px, 88px);
+  }
+
+  & .manifesto-hero {
+    padding-block: 16px clamp(48px, 4vw + 32px, 88px);
+  }
+
+  & .manifesto-h1 {
+    font-size: clamp(2.125rem, 1.5rem + 2.9vw, 4.5rem);
+    line-height: 1.04;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  & .manifesto-h2 {
+    font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.75rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  & .site-header-pill {
+    --pill-bar-bg: rgb(255 255 255 / 0.92);
+    --pill-bg: #ffffff;
+    --pill-border: var(--border);
+    --pill-shadow: 0 12px 32px rgb(24 24 27 / 0.08);
+  }
+
+  & .hero-phone {
+    transform: none;
+  }
+
+  & .manifesto-pair {
+    position: relative;
+  }
+
+  & .manifesto-pair-crop {
+    position: relative;
+    height: 300px;
+    overflow-y: clip;
+    mask-image: linear-gradient(#000 80%, transparent);
+  }
+
+  & .manifesto-front {
+    position: relative;
+    z-index: 2;
+    width: 216px;
+    margin-left: auto;
+  }
+
+  & .manifesto-back {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    right: 10px;
+    width: 196px;
+    translate: -62% 0;
+    rotate: -7deg;
+    transform-origin: bottom center;
+  }
+
+  & .manifesto-sticker-today {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    right: 150px;
+  }
+
+  & .manifesto-sticker-partial {
+    position: absolute;
+    z-index: 3;
+    top: 150px;
+    left: 0;
+  }
+
+  & .manifesto-sticker-soon {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 12px;
+  }
+
+  & .statement {
+    padding-block: 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  & .statement-text {
+    display: grid;
+    gap: 12px;
+  }
+
+  & .statement-not {
+    color: var(--muted);
+    font-size: clamp(20px, 1rem + 0.8vw, 28px);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  & .statement-is {
+    max-width: 20ch;
+    color: var(--text);
+    font-size: clamp(2rem, 1.2rem + 3.6vw, 4.25rem);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  & .statement-e {
+    position: relative;
+    display: inline-block;
+    color: var(--primary);
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: var(--primary);
+      transform-origin: left;
+    }
+  }
+
+  & .statement-tag {
+    justify-self: start;
+    padding: 6px 12px;
+    border: 1.5px dashed var(--text);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  & .statement-crop {
+    height: 140px;
+    margin-top: 24px;
+    overflow: clip;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    font-size: 11px;
+  }
+
+  & .manifesto-bigmark {
+    margin-top: 16px;
+    overflow-x: clip;
+
+    & > p {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  }
+
+  & .marquee {
+    padding-block: 24px;
+  }
+
+  & .marquee-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  & .marquee-row {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    overflow: clip;
+    border-block: 1px solid var(--border);
+  }
+
+  & .track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 0;
+    padding-block: 12px;
+  }
+
+  & .track-set {
+    display: contents;
+  }
+
+  & .track-copy,
+  & .marquee-pause,
+  & .pause-off {
+    display: none;
+  }
+
+  & .track-noun {
+    display: inline-flex;
+    gap: 0.5em;
+    padding-right: 0.5em;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  & .marquee-pause {
+    justify-self: start;
+  }
+
+  & .marquee-pause:has(:focus-visible) {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  & .marquee:has(#pausar:checked) {
+    & .pause-on {
+      display: none;
+    }
+
+    & .pause-off {
+      display: inline;
+    }
+  }
+
+  & .manifesto-band {
+    --text: #ffffff;
+    --heading: #ffffff;
+    --muted: #a1a1aa;
+    --ring: #ffffff;
+    padding: 32px 20px;
+    border-radius: 32px;
+    background: var(--band);
+    color: #ffffff;
+
+    & .rounded-full {
+      outline-color: #ffffff;
+    }
+  }
+
+  & .beliefs {
+    display: grid;
+    margin-top: 24px;
+
+    & li {
+      display: grid;
+      gap: 4px;
+      padding-block: 16px;
+      border-top: 1px solid rgb(255 255 255 / 0.12);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+  }
+
+  & .belief-number {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .manifesto-quote {
+    padding-left: 20px;
+    border-left: 4px solid var(--primary);
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  & .manifesto-form-card {
+    min-width: 0;
+    padding: 24px 16px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: #ffffff;
+  }
+
+  & [data-slot="lead-form"] :is(button, label) {
+    border-radius: 999px;
+  }
+
+  & [data-slot="lead-form"] button {
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  & .sticky-cta .rounded-full {
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    & .manifesto-container {
+      padding-inline: 40px;
+    }
+
+    & .manifesto-hero {
+      padding-top: 48px;
+    }
+
+    & .manifesto-pair-crop {
+      height: 650px;
+      overflow: visible;
+      mask-image: none;
+    }
+
+    & .manifesto-front {
+      width: 300px;
+    }
+
+    & .manifesto-back {
+      top: -32px;
+      right: 96px;
+      width: 270px;
+      translate: 0 0;
+    }
+
+    & .manifesto-sticker-today {
+      top: 40px;
+      right: 230px;
+    }
+
+    & .manifesto-sticker-partial {
+      top: 320px;
+      left: -24px;
+    }
+
+    & .manifesto-sticker-soon {
+      right: -16px;
+      bottom: 80px;
+    }
+
+    & .statement {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 40px;
+      padding-block: 64px;
+    }
+
+    & .statement-text {
+      grid-column: 1 / span 8;
+    }
+
+    & .statement-crop {
+      grid-column: 9 / span 4;
+      width: 280px;
+      height: 180px;
+      margin-top: 28px;
+      justify-self: end;
+    }
+
+    & .statement-last > * {
+      grid-column: 1 / -1;
+    }
+
+    & .marquee-grid {
+      grid-template-columns: 2fr 8fr 2fr;
+      align-items: center;
+      gap: 24px;
+    }
+
+    & .track-noun {
+      font-size: 28px;
+    }
+
+    & .marquee-pause {
+      justify-self: end;
+    }
+
+    & .manifesto-band {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 40px;
+      padding: 64px 56px;
+    }
+
+    & .beliefs-title {
+      grid-column: 1 / span 4;
+      align-self: start;
+      position: sticky;
+      top: 96px;
+    }
+
+    & .beliefs-body {
+      grid-column: 6 / span 7;
+    }
+
+    & .beliefs {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(3, auto);
+      column-gap: 40px;
+      margin-top: 0;
+    }
+
+    & .belief-number {
+      font-size: 40px;
+    }
+
+    & .manifesto-form-card {
+      max-width: 560px;
+      padding: 48px 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & .manifesto-back {
+      animation: manifesto-tilt 500ms ease-out both;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      & .statement-not {
+        animation: manifesto-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+      }
+
+      & .statement-is {
+        animation: manifesto-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 25% cover 45%;
+      }
+
+      & .statement-e::after {
+        animation: manifesto-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 25% cover 45%;
+      }
+
+      & .track {
+        flex-wrap: nowrap;
+        width: max-content;
+        padding-block: 0;
+        animation: manifesto-slide 70s linear infinite;
+      }
+
+      & .track-copy {
+        display: contents;
+      }
+
+      & .marquee-pause {
+        display: inline-flex;
+      }
+
+      & .marquee:is(:hover, :focus-within, :has(#pausar:checked)) .track {
+        animation-play-state: paused;
+      }
+    }
+  }
+}
+
+@keyframes manifesto-tilt {
+  from {
+    rotate: 0deg;
+  }
+}
+
+@keyframes manifesto-reveal {
+  from {
+    opacity: 0.12;
+    translate: 0 24px;
+  }
+}
+
+@keyframes manifesto-draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes manifesto-slide {
+  to {
+    translate: -50% 0;
+  }
+}
+
 @keyframes placar-score {
   from {
     opacity: 0;

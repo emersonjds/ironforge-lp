@@ -145,6 +145,53 @@ describe("modelo-4 Vitrine contrast (IRON-205)", () => {
   });
 });
 
+describe("modelo-2 Manifesto contrast (IRON-205)", () => {
+  const TOKENS: Record<string, string> = {
+    "--bg": "#ffffff",
+    "--surface": "#f4f4f5",
+    "--text": "#18181b",
+    "--muted": "#52525b",
+    "--muted-headline": "#71717a",
+    "--primary": "#e11d48",
+    "--on-primary": "#ffffff",
+    "--band": "#18181b",
+    "--band-muted": "#a1a1aa",
+    "--border": "#e4e4e7",
+  };
+
+  it.each([
+    ["--text", "--bg"],
+    ["--muted", "--bg"],
+    ["--text", "--surface"],
+    ["--muted", "--surface"],
+    ["--muted-headline", "--bg"],
+    ["--primary", "--bg"],
+    ["--on-primary", "--primary"],
+    ["--on-primary", "--band"],
+    ["--band-muted", "--band"],
+  ])("clears 4.5:1 for %s on %s", (foreground, background) => {
+    expect(
+      ratio(TOKENS[foreground], TOKENS[background]),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each([
+    ["--primary", "--band"],
+    ["--primary", "--surface"],
+  ])("clears 3:1 large text and UI for %s on %s", (foreground, background) => {
+    expect(
+      ratio(TOKENS[foreground], TOKENS[background]),
+    ).toBeGreaterThanOrEqual(3);
+  });
+
+  it("ships the brief tokens in its theme scope", () => {
+    const block = CSS.match(/\[data-theme="modelo-2"\] \{([^}]*)\}/)?.[1] ?? "";
+    for (const [token, hex] of Object.entries(TOKENS)) {
+      expect(block, token).toContain(`${token}: ${hex};`);
+    }
+  });
+});
+
 describe("placar light contrast (IRON-205)", () => {
   const TOKENS: Record<string, string> = {
     "--bg": "#ffffff",
@@ -188,7 +235,7 @@ describe("skip link (IRON-204)", () => {
     expect(SKIP_LINK).toContain("text-on-primary");
   });
 
-  it.each(["placar", "modelo-1", "modelo-4", "modelo-6"])(
+  it.each(["placar", "modelo-1", "modelo-2", "modelo-4", "modelo-6"])(
     "clears 4.5:1 for --on-primary on --primary in %s",
     (name) => {
       const block =
