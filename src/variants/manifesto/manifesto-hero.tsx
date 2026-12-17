@@ -51,7 +51,9 @@ export const ManifestoHero = () => (
           className="manifesto-h1 mt-2 max-w-[14ch] text-balance text-fg"
         >
           Seu método merece{" "}
-          <span className="text-(--muted-headline)">mais que uma planilha.</span>
+          <span className="text-(--muted-headline)">
+            mais que uma planilha.
+          </span>
         </h1>
         <p className="mt-5 hidden max-w-[60ch] text-(--muted) text-lg lg:block">
           {HERO_SUB}

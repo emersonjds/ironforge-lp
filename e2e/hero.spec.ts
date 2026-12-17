@@ -303,14 +303,17 @@ test("loads Inter only on the Placar and legal routes", async ({
     expect(placarFonts, route).toHaveLength(1);
     expect(placarFonts[0], route).toContain("inter");
   }
-  for (const route of ["/modelo-1/", "/modelo-2/", "/modelo-4/", "/modelo-6/"]) {
+  for (const route of [
+    "/modelo-1/",
+    "/modelo-2/",
+    "/modelo-4/",
+    "/modelo-6/",
+  ]) {
     expect((await fontsOf(route)).filter(isPlacarFont), route).toEqual([]);
   }
 });
 
-test("loads Plus Jakarta Sans only on modelo-2", async ({
-  page,
-}, testInfo) => {
+test("loads Plus Jakarta Sans only on modelo-2", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
   const fontsOf = async (route: string) => {
     const fonts: string[] = [];

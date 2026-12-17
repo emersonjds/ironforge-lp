@@ -104,8 +104,8 @@ export const ManifestoPrice = () => (
         </h2>
         <p className="max-w-[60ch] text-fg text-lg tabular-nums">
           Essencial R$ 39,90/mês com alunos ilimitados. Pro R$ 49,90/mês, com
-          turma inteira e suporte prioritário. Grátis até 2 alunos. Anual:
-          pague 10, use 12.
+          turma inteira e suporte prioritário. Grátis até 2 alunos. Anual: pague
+          10, use 12.
         </p>
         <PrimaryCta slot="price" />
         <p className="text-(--muted) text-sm">
