@@ -192,6 +192,49 @@ describe("modelo-2 Manifesto contrast (IRON-205)", () => {
   });
 });
 
+describe("modelo-5 Antes e depois contrast (IRON-205)", () => {
+  const TOKENS: Record<string, string> = {
+    "--bg": "#ffffff",
+    "--surface": "#f3f4f6",
+    "--text": "#111827",
+    "--muted": "#4b5563",
+    "--muted-headline": "#6b7280",
+    "--primary": "#0f766e",
+    "--on-primary": "#ffffff",
+    "--strong": "#111827",
+    "--on-strong": "#ffffff",
+    "--decor": "#0d9488",
+    "--border": "#e5e7eb",
+  };
+
+  it.each([
+    ["--text", "--bg"],
+    ["--muted", "--bg"],
+    ["--text", "--surface"],
+    ["--muted", "--surface"],
+    ["--muted-headline", "--bg"],
+    ["--primary", "--bg"],
+    ["--primary", "--surface"],
+    ["--on-primary", "--primary"],
+    ["--on-strong", "--strong"],
+  ])("clears 4.5:1 for %s on %s", (foreground, background) => {
+    expect(
+      ratio(TOKENS[foreground], TOKENS[background]),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("clears 3:1 for the decorative teal on the canvas", () => {
+    expect(ratio(TOKENS["--decor"], TOKENS["--bg"])).toBeGreaterThanOrEqual(3);
+  });
+
+  it("ships the brief tokens in its theme scope", () => {
+    const block = CSS.match(/\[data-theme="modelo-5"\] \{([^}]*)\}/)?.[1] ?? "";
+    for (const [token, hex] of Object.entries(TOKENS)) {
+      expect(block, token).toContain(`${token}: ${hex};`);
+    }
+  });
+});
+
 describe("placar light contrast (IRON-205)", () => {
   const TOKENS: Record<string, string> = {
     "--bg": "#ffffff",
@@ -235,18 +278,21 @@ describe("skip link (IRON-204)", () => {
     expect(SKIP_LINK).toContain("text-on-primary");
   });
 
-  it.each(["placar", "modelo-1", "modelo-2", "modelo-4", "modelo-6"])(
-    "clears 4.5:1 for --on-primary on --primary in %s",
-    (name) => {
-      const block =
-        CSS.match(
-          new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`),
-        )?.[1] ?? "";
-      const token = (key: string) =>
-        block.match(new RegExp(`${key}: (#[0-9a-f]{6});`))?.[1] ?? "";
-      expect(
-        ratio(token("--on-primary"), token("--primary")),
-      ).toBeGreaterThanOrEqual(4.5);
-    },
-  );
+  it.each([
+    "placar",
+    "modelo-1",
+    "modelo-2",
+    "modelo-4",
+    "modelo-5",
+    "modelo-6",
+  ])("clears 4.5:1 for --on-primary on --primary in %s", (name) => {
+    const block =
+      CSS.match(new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`))?.[1] ??
+      "";
+    const token = (key: string) =>
+      block.match(new RegExp(`${key}: (#[0-9a-f]{6});`))?.[1] ?? "";
+    expect(
+      ratio(token("--on-primary"), token("--primary")),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
 });
