@@ -3264,11 +3264,6 @@
   & .ba-bar {
     position: sticky;
     top: 0;
-
-    @media (min-width: 1024px) {
-      top: calc(4rem + 5px);
-    }
-
     z-index: 30;
     display: flex;
     align-items: center;
@@ -3410,7 +3405,7 @@
 
   & .ba-sticker-sem {
     position: absolute;
-    top: 24px;
+    top: -16px;
     right: -36px;
     border: 1.5px solid #d1d5db;
     background: var(--surface);
@@ -3424,7 +3419,6 @@
   }
 
   & .ba-browser {
-    height: 200px;
     overflow: clip;
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -3447,8 +3441,10 @@
 
   & .ba-bigmark {
     overflow-x: clip;
+    container-type: inline-size;
 
     & > p {
+      font-size: 15cqi;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -3555,7 +3551,7 @@
     }
 
     & .ba-bar {
-      top: 64px;
+      top: 75px;
       height: 64px;
     }
 
@@ -3578,7 +3574,7 @@
     }
 
     & .ba-sticker-sem {
-      top: 48px;
+      top: -20px;
       right: -56px;
     }
 
@@ -3609,7 +3605,6 @@
     }
 
     & .ba-browser {
-      height: 400px;
       max-width: 640px;
     }
 
@@ -3657,27 +3652,10 @@
 
     & main:has(#sem:not(:checked)) [data-state="sem"],
     & main:has(#com:not(:checked)) [data-state="com"] {
-      visibility: hidden;
-      opacity: 0;
+      display: none;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      & [data-state] {
-        transition:
-          opacity 180ms ease-out,
-          translate 180ms ease-out,
-          visibility 0s;
-      }
-
-      & main:has(#sem:not(:checked)) [data-state="sem"],
-      & main:has(#com:not(:checked)) [data-state="com"] {
-        translate: 0 8px;
-        transition:
-          opacity 180ms ease-out,
-          translate 180ms ease-out,
-          visibility 0s 180ms;
-      }
-
       & .ba-track::before {
         transition:
           translate 180ms ease-out,
