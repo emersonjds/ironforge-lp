@@ -7,8 +7,9 @@ describe("PricingTiers", () => {
     render(<PricingTiers />);
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(3);
-    expect(cards.map((card) => within(card).getByRole("heading").textContent))
-      .toEqual(["Grátis", "Essencial", "Pro"]);
+    expect(
+      cards.map((card) => within(card).getByRole("heading").textContent),
+    ).toEqual(["Grátis", "Essencial", "Pro"]);
     expect(within(cards[2]).getByText("Recomendado")).toBeInTheDocument();
     expect(within(cards[0]).queryByText("Recomendado")).toBeNull();
     expect(
@@ -23,8 +24,9 @@ describe("PricingTiers", () => {
         card.querySelectorAll("[data-feature]").length,
       ).toBeLessThanOrEqual(5);
     }
-    expect(screen.getByText("Para quem tem turmas e atende em escala."))
-      .toBeInTheDocument();
+    expect(
+      screen.getByText("Para quem tem turmas e atende em escala."),
+    ).toBeInTheDocument();
     expect(screen.getByText("O aluno não paga nada.")).toBeInTheDocument();
   });
 });
