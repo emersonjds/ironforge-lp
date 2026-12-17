@@ -40,7 +40,7 @@ const PanelShell = ({
 const STUDENTS = [
   ["Ana Souza", "Hipertrofia", "Treinou hoje"],
   ["Bruno Lima", "Emagrecimento", "Treinou ontem"],
-  ["Carla Mendes", "Condicionamento", "Encerrou parcial"],
+  ["Carla Mendes", "Condicionamento", "Treinou ontem"],
   ["Diego Rocha", "Força", "Sem treinar há 6 dias"],
   ["Elisa Prado", "Hipertrofia", "Treinou hoje"],
 ];
@@ -206,7 +206,7 @@ export const DashboardMockup = () => (
       <div className="flex flex-col gap-[0.5em] rounded-[0.7em] bg-(--mock-surface) p-[0.8em] shadow-sm">
         <span className="font-semibold">Precisam de atenção</span>
         <span>Diego Rocha: 6 dias sem treinar</span>
-        <span>Carla Mendes: encerrou parcial</span>
+        <span>Carla Mendes: treinou ontem</span>
       </div>
     </div>
   </PanelShell>

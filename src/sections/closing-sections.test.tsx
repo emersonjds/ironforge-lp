@@ -119,10 +119,9 @@ describe("pricing", () => {
       .map((item) => item.textContent?.replace("Em breve", "").trim());
     expect(soonItems).toEqual([
       "dieta no app do aluno",
-      "Anamnese, PAR-Q e avaliação física",
-      "Radar de retenção com WhatsApp e check-in semanal",
-      "Cobrança recorrente dos seus alunos",
-      "Rascunho de ficha com IA, que o personal revisa",
+      "anamnese",
+      "radar de retenção",
+      "cobrança recorrente",
       "A conta da academia distribui licenças Pro para os seus personais",
       "Cada personal mantém os próprios alunos e dados. A academia vê uso e constância, nunca os dados de saúde dos alunos",
       "Painel da academia e modelos de treino compartilhados entre os personais",

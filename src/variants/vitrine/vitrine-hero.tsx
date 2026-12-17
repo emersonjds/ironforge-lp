@@ -140,7 +140,7 @@ const PAIRS = [
     soon: true,
   },
   {
-    trainer: "Você vê quem treinou, até o treino parcial",
+    trainer: "Você vê quem treinou e a frequência de cada um",
     student: "O aluno vê histórico e frequência",
     panel: <DashboardMockup />,
     phone: <ProgressMockup />,

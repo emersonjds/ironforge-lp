@@ -59,7 +59,7 @@ describe("hero", () => {
     ).toBeInTheDocument();
     const chips = container.querySelectorAll(".hero-chip");
     expect([...chips].map((chip) => chip.textContent)).toEqual([
-      "Treino parcial conta",
+      "Frequência de cada aluno",
       "Ficha para a turma toda",
       "30 dias grátis",
     ]);

@@ -4,7 +4,7 @@ import { AppHomeMockup } from "@/components/mockups/app-mockups";
 import { SectionWrapper } from "@/components/section-wrapper";
 
 const CHIPS = [
-  "Treino parcial conta",
+  "Frequência de cada aluno",
   "Ficha para a turma toda",
   "30 dias grátis",
 ];

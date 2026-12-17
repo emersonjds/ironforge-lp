@@ -10,10 +10,9 @@ vi.mock("next/font/local", () => ({
 const SECTION_TITLES = [
   "Seu método merece mais que uma planilha.",
   "O que o IronForge é, e o que não é.",
-  "O que tem dentro",
   "Seis coisas que todo personal sabe.",
   "Quem já assina o manifesto.",
-  "Não é caro. É R$ 39,90 por mês.",
+  "Alunos ilimitados por R$ 39,90 ao mês.",
   "Assine embaixo. Seu acesso começa aqui.",
 ];
 
@@ -31,8 +30,8 @@ const STATEMENTS = [
     "É uma atribuição só para a turma inteira.",
   ],
   [
-    "Não é treino perdido porque ficou pela metade.",
-    "É treino parcial contando na frequência.",
+    "Não é descobrir só depois que o aluno sumiu.",
+    "É ver a frequência de cada aluno no painel.",
   ],
   [
     "Não é mais uma conta para o aluno pagar.",
@@ -42,26 +41,12 @@ const STATEMENTS = [
 ];
 
 const BELIEFS = [
-  "Treino parcial é treino. Constância vale mais que perfeição.",
+  "Constância vale mais que perfeição. Acompanhe a frequência de cada aluno.",
   "Aluno não deveria perguntar qual é o treino de hoje.",
   "Periodização não cabe numa planilha copiada aluno por aluno.",
   "Vídeo de execução vem junto do exercício, não num link solto.",
   "Seu tempo é para treinar gente, não para mandar ficha.",
   "O aluno não paga nada. Quem escolhe a ferramenta é você.",
-];
-
-const NOUNS = [
-  "Periodização por blocos",
-  "Mesociclo",
-  "Treino do dia",
-  "Vídeo de execução",
-  "Turma inteira",
-  "Gestão de alunos",
-  "Histórico",
-  "Mapa de frequência",
-  "Treino parcial",
-  "Dieta montada por você",
-  "App iOS e Android",
 ];
 
 describe("ManifestoPage", () => {
@@ -85,7 +70,7 @@ describe("ManifestoPage", () => {
       SECTION_TITLES[1],
     );
     expect(document.getElementById("acesso-antecipado")).toHaveTextContent(
-      SECTION_TITLES[6],
+      SECTION_TITLES[5],
     );
   });
 
@@ -111,7 +96,7 @@ describe("ManifestoPage", () => {
         (link) =>
           link.closest("[data-cta]")?.getAttribute("data-cta") ?? "missing",
       ),
-    ).toEqual(["hero", "statement", "beliefs", "price", "sticky"]);
+    ).toEqual(["hero", "statement", "beliefs", "sticky"]);
     for (const link of primaries) {
       expect(link).toHaveAttribute("href", "#acesso-antecipado");
     }
@@ -151,25 +136,6 @@ describe("ManifestoPage", () => {
         (belief, index) => `${String(index + 1).padStart(2, "0")}${belief}`,
       ),
     );
-  });
-
-  it("runs the marquee with every noun once for readers and a pause control", () => {
-    render(<ManifestoPage />);
-    const marquee = document.querySelector(".marquee") as HTMLElement;
-    const list = within(marquee).getByRole("list");
-    expect(
-      within(list)
-        .getAllByRole("listitem")
-        .map((item) => item.textContent),
-    ).toEqual(NOUNS);
-    expect(marquee.querySelector(".track")).toHaveAttribute(
-      "aria-hidden",
-      "true",
-    );
-    const pause = within(marquee).getByRole("checkbox", { name: /Pausar/ });
-    expect(pause).toHaveAttribute("id", "pausar");
-    expect(pause.closest("label")?.className).toContain("rounded-full");
-    expect(marquee).toHaveTextContent("Continuar");
   });
 
   it("only uses pill-shaped buttons and links", () => {

@@ -227,8 +227,8 @@ export const BentoGrid = () => (
           id="t4"
           answers
           label="Constância"
-          title="Treino pela metade conta"
-          line="Entra no histórico e no mapa de frequência."
+          title="Frequência de cada aluno"
+          line="Histórico e mapa de frequência no painel."
         >
           <div className="bento-heatmap">
             <Heatmap levels="3213021320312231230113203130" />

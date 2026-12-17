@@ -17,7 +17,9 @@ import {
 } from "@/components/mockups/panel-mockups";
 import { PillLink } from "@/components/pill";
 import { AvatarStack } from "@/components/showcase/avatar-stack";
+import { PricingTiers } from "@/components/showcase/pricing-tiers";
 import { Sticker } from "@/components/showcase/sticker";
+import { StoreBadges } from "@/components/showcase/store-badges";
 import { SkipLink } from "@/components/skip-link";
 import { COACH_HREF } from "@/content/cta";
 import { FAQ } from "@/content/faq";
@@ -329,25 +331,25 @@ const Stats = () => (
           </li>
         ))}
       </ol>
+      <div className="mt-8">
+        <StoreBadges />
+      </div>
     </div>
   </section>
 );
 
 const Price = () => (
   <section id="precos" aria-labelledby="preco-titulo" className="ba-section">
-    <div className="ba-container grid gap-10 lg:grid-cols-12 lg:gap-x-10">
-      <div className="grid content-start gap-5 lg:col-span-5">
-        <h2 id="preco-titulo" className="ba-h2 text-fg">
-          Quanto custa <span className="text-primary">e outras dúvidas</span>
-        </h2>
-        <p className="max-w-[60ch] text-fg text-lg tabular-nums">
-          Grátis até 2 alunos · Essencial R$ 39,90/mês · Pro R$ 49,90/mês com
-          turma inteira. Anual: pague 10, use 12. O aluno não paga nada.
-        </p>
-        <PrimaryCta slot="price" />
+    <div className="ba-container">
+      <h2 id="preco-titulo" className="ba-h2 text-fg">
+        Planos <span className="text-primary">e dúvidas frequentes</span>
+      </h2>
+      <div className="mt-8">
+        <PricingTiers />
       </div>
-      <div id="perguntas" className="lg:col-span-6 lg:col-start-7">
-        <div className="border-line border-t">
+      <div id="perguntas" className="mt-12 max-w-[800px]">
+        <h3 className="font-bold text-fg text-xl">Dúvidas frequentes</h3>
+        <div className="mt-4 border-line border-t">
           {FAQ_PICKS.map((pick) => {
             const item = FAQ.find((entry) => entry.question.startsWith(pick));
             return (
@@ -397,8 +399,8 @@ const Form = () => (
 
 const AntesFooter = () => (
   <footer className="border-line border-t">
-    <div className="ba-container flex flex-col gap-4 py-10 md:flex-row md:flex-wrap md:items-center md:justify-between">
-      <p className="font-bold text-fg text-lg">IronForge</p>
+    <div className="ba-container flex flex-col gap-4 py-10 lg:flex-row lg:items-center lg:justify-between">
+      <BrandLink />
       <nav aria-label="Documentos legais">
         <ul className="flex flex-wrap gap-x-6">
           {LEGAL_LINKS.map((link) => (
@@ -415,10 +417,6 @@ const AntesFooter = () => (
       </nav>
       <p className="text-(--muted) text-sm">
         © 2026 IronForge · Feito para personal trainers no Brasil.
-      </p>
-      <p className="w-full text-(--muted) text-xs">
-        Página de teste para aprovação: fotos, avaliações, depoimentos e alguns
-        números são exemplos.
       </p>
     </div>
   </footer>
@@ -482,7 +480,7 @@ export const AntesPage = () => (
           <State
             eyebrow="Com IronForge"
             title="Você vê quem treinou."
-            body="O painel mostra o último treino de cada aluno, inclusive o feito pela metade."
+            body="O painel mostra o último treino e a frequência de cada aluno."
             tag="Radar de retenção · em breve"
             visual={
               <Browser>
@@ -494,13 +492,13 @@ export const AntesPage = () => (
       />
       <FlipSection
         titleId="constancia-titulo"
-        ink="Treino pela metade"
-        accent="ainda é treino."
+        ink="Frequência e constância"
+        accent="de cada aluno, à vista."
         sem={
           <State
             eyebrow="Sem IronForge"
-            title="Fez metade? Não conta."
-            body="No PDF não existe treino parcial. O aluno acha que falhou e a constância some."
+            title="Planilha não mostra constância."
+            body="No PDF não há histórico. Você só sabe quem treinou se o aluno avisar."
             visual={
               <Phone>
                 <FileMockup />
@@ -511,7 +509,7 @@ export const AntesPage = () => (
         com={
           <State
             eyebrow="Com IronForge"
-            title="Parcial conta na frequência."
+            title="Você acompanha cada aluno."
             body="O aluno encerra o treino quando precisar. Ele entra no histórico e no mapa de frequência."
             visual={
               <Phone>

@@ -106,7 +106,7 @@ export const VerdeProof = () => (
   <div className="verde-proof bg-surface">
     <div className="verde-container py-4 text-center">
       <p className="font-medium text-fg text-sm tabular-nums">
-        200+ alunos no piloto · iOS e Android · treino pela metade conta
+        200+ alunos no piloto · iOS e Android · frequência de cada aluno
       </p>
       <p className="text-(--muted) text-[13px]">Piloto, dez/2026.</p>
     </div>
@@ -153,8 +153,8 @@ const STEPS: Step[] = [
   },
   {
     time: "18h",
-    title: "Treinou pela metade? Conta.",
-    body: "O IronForge mede constância, não completude. Treino encerrado no meio entra no histórico e no mapa de frequência.",
+    title: "Acompanhe cada aluno.",
+    body: "O IronForge mede constância. Cada treino entra no histórico e no mapa de frequência do aluno.",
     screen: <ProgressMockup />,
     dark: true,
   },
@@ -223,7 +223,7 @@ export const VerdeTimeline = () => (
                       1 de 1
                     </span>
                     <span className="font-medium text-sm">
-                      dia contado, mesmo parcial
+                      dia no mapa de frequência
                     </span>
                   </p>
                 )}

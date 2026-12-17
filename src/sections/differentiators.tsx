@@ -7,7 +7,7 @@ import { SectionWrapper } from "@/components/section-wrapper";
 export const CARDS = [
   {
     title: "Constância, não completude.",
-    text: "Treino parcial conta e pinta o dia no mapa de frequência.",
+    text: "Cada treino pinta o dia no mapa de frequência.",
     status: "live",
   },
   {

@@ -10,7 +10,7 @@ export const PRODUCT = {
     "Biblioteca de vídeos de execução",
     "Gestão de alunos",
     "Dieta montada e atribuída pelo personal no painel",
-    "Treino encerrado pela metade conta no histórico e na frequência",
+    "Histórico e mapa de frequência de cada aluno",
   ],
   comingSoon: [
     "Registro de série em um toque com progressão de carga",
@@ -30,7 +30,8 @@ type Plan = {
   monthly: string;
   annual: string;
   students: string;
-  intro?: string;
+  audience: string;
+  cta: string;
   features: string[];
   soon: string[];
   recommended: boolean;
@@ -42,10 +43,13 @@ export const PLANS: Plan[] = [
     monthly: "R$ 0",
     annual: "R$ 0",
     students: "Até 2 alunos",
+    audience: "Para começar com até 2 alunos.",
+    cta: "Começar grátis",
     features: [
+      "Até 2 alunos",
       "Montar treinos com periodização",
       "Biblioteca de vídeos de execução",
-      "App do aluno, e treino parcial conta",
+      "App do aluno no iOS e Android",
       "Dieta montada por você",
     ],
     soon: [],
@@ -56,12 +60,14 @@ export const PLANS: Plan[] = [
     monthly: "R$ 39,90",
     annual: "R$ 399",
     students: "Alunos ilimitados",
+    audience: "Para quem treina muita gente e quer sair da planilha.",
+    cta: "Quero o Essencial",
     features: [
-      "Montar e atribuir treinos com periodização",
+      "Alunos ilimitados",
+      "Atribuir treinos para vários alunos",
+      "Periodização por blocos",
       "Biblioteca de vídeos de execução",
-      "Gestão de alunos",
-      "App do aluno, e treino parcial conta na constância",
-      "Dieta montada por você",
+      "Gestão de alunos e frequência",
     ],
     soon: ["dieta no app do aluno"],
     recommended: false,
@@ -71,17 +77,14 @@ export const PLANS: Plan[] = [
     monthly: "R$ 49,90",
     annual: "R$ 499",
     students: "Alunos ilimitados",
-    intro: "Tudo do Essencial, mais:",
+    audience: "Para quem tem turmas e atende em escala.",
+    cta: "Quero o Pro",
     features: [
-      "Atribuir um treino para uma turma inteira de uma vez",
+      "Tudo do Essencial",
+      "Atribuir um treino à turma inteira de uma vez",
       "Suporte prioritário",
     ],
-    soon: [
-      "Anamnese, PAR-Q e avaliação física",
-      "Radar de retenção com WhatsApp e check-in semanal",
-      "Cobrança recorrente dos seus alunos",
-      "Rascunho de ficha com IA, que o personal revisa",
-    ],
+    soon: ["anamnese", "radar de retenção", "cobrança recorrente"],
     recommended: true,
   },
 ];
@@ -103,7 +106,7 @@ export const PLAN_COLUMNS = ["Grátis", "Essencial", "Pro", "Rede"] as const;
 export const PLAN_COMPARISON = [
   ["Alunos", "até 2", "ilimitados", "ilimitados", "ilimitados por personal"],
   ["Treinos com periodização e vídeos", "yes", "yes", "yes", "yes"],
-  ["App do aluno, treino parcial conta", "yes", "yes", "yes", "yes"],
+  ["App do aluno e frequência por aluno", "yes", "yes", "yes", "yes"],
   ["Dieta montada por você", "yes", "yes", "yes", "yes"],
   ["Atribuir para uma turma inteira", "no", "no", "yes", "yes"],
   ["Anamnese e avaliação física", "no", "no", "soon", "soon"],
