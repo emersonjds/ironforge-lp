@@ -1031,6 +1031,7 @@
   }
 
   & .verde-browser {
+    max-width: 560px;
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 16px;
