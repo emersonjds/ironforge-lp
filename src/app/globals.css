@@ -2436,8 +2436,12 @@
     }
   }
 
+  & .statement-screen > figcaption {
+    justify-self: center;
+  }
+
   & .statement-phone {
-    width: min(100%, 260px);
+    width: min(100%, 240px);
   }
 
   & .manifesto-bigmark {
