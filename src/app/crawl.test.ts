@@ -1,8 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { metadata as model1Metadata } from "./modelo-1/page";
+import { metadata as model2Metadata } from "./modelo-2/page";
 import { metadata as model3Metadata } from "./modelo-3/page";
 import { metadata as model4Metadata } from "./modelo-4/page";
+import { metadata as model5Metadata } from "./modelo-5/page";
 import { metadata as model6Metadata } from "./modelo-6/page";
 import robots from "./robots";
 import sitemap from "./sitemap";
@@ -48,8 +50,10 @@ describe("sitemap", () => {
 describe("template routes", () => {
   it.each([
     ["modelo-1", model1Metadata],
+    ["modelo-2", model2Metadata],
     ["modelo-4", model4Metadata],
     ["modelo-3", model3Metadata],
+    ["modelo-5", model5Metadata],
     ["modelo-6", model6Metadata],
   ])(
     "keeps /%s/ noindex with the canonical on / and out of the sitemap",
@@ -62,7 +66,7 @@ describe("template routes", () => {
     },
   );
 
-  it.each(["versao-b", "versao-c", "modelo-2", "modelo-5"])(
+  it.each(["versao-b", "versao-c"])(
     "drops /%s/ from the app and from every route list",
     (route) => {
       expect(existsSync(`src/app/${route}`)).toBe(false);

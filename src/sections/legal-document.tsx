@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { placarFonts } from "@/components/placar-fonts";
 import { SectionWrapper } from "@/components/section-wrapper";
 import { SkipLink } from "@/components/skip-link";
 import { SiteFooter } from "@/sections/site-footer";
@@ -20,13 +19,16 @@ export const LegalDocument = ({
   title: string;
   sections: LegalSection[];
 }) => (
-  <div data-theme="placar" className={placarFonts}>
+  <div
+    data-theme="placar"
+    className="font-[system-ui,-apple-system,'Segoe_UI',Roboto,sans-serif]"
+  >
     <SkipLink />
     <SiteHeader />
     <main id="conteudo">
       <SectionWrapper theme="light">
         <article className="max-w-[70ch] text-base text-fg leading-relaxed">
-          <h1 className="text-balance hyphens-auto font-display [overflow-wrap:anywhere] text-(--heading) text-h2 uppercase tracking-[0.01em]">
+          <h1 className="text-balance hyphens-auto font-bold [overflow-wrap:anywhere] text-(--heading) text-h2">
             {title}
           </h1>
           <p className="mt-4 text-(--muted)">
@@ -51,7 +53,7 @@ export const LegalDocument = ({
             <section key={section.id} className="mt-12">
               <h2
                 id={section.id}
-                className="hyphens-auto font-display text-(--heading) text-h3 uppercase [overflow-wrap:anywhere] tracking-[0.01em]"
+                className="hyphens-auto font-bold text-(--heading) text-h3 [overflow-wrap:anywhere]"
               >
                 {section.title}
               </h2>

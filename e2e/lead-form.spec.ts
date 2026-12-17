@@ -131,68 +131,58 @@ test("has no axe violation and no console error with the form", async ({
   expect(problems).toEqual([]);
 });
 
-test("walks modelo-4 with the keyboard and blocks step 1 until it is valid", async ({
-  page,
-}) => {
-  await mockApi(page, 202, { status: "received" });
-  await page.goto("/modelo-4/");
-  const stepTwo = page.getByText("Passo 2 de 2");
-  const next = page.getByRole("button", { name: "Continuar" });
+for (const route of ["/modelo-2/", "/modelo-4/", "/modelo-5/", "/modelo-6/"]) {
+  test(`walks ${route} with the keyboard and blocks step 1 until it is valid`, async ({
+    page,
+  }) => {
+    await mockApi(page, 202, { status: "received" });
+    await page.goto(route);
+    const stepTwo = page.getByText("Passo 2 de 2");
+    const next = page.getByRole("button", { name: "Continuar" });
 
-  await next.click();
-  await expect(stepTwo).toBeHidden();
-  await page.getByLabel("E-mail").fill("ana@example.com");
-  await next.click();
-  await expect(stepTwo).toBeHidden();
-  await page.getByLabel("E-mail").fill("");
+    await next.click();
+    await expect(stepTwo).toBeHidden();
+    await page.getByLabel("E-mail").fill("ana@example.com");
+    await next.click();
+    await expect(stepTwo).toBeHidden();
+    await page.getByLabel("E-mail").fill("");
 
-  await page.getByRole("radio", { name: "Até 15" }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("radio", { name: "16 a 40" })).toBeChecked();
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
-  await expect(stepTwo).toBeHidden();
-  await page.keyboard.type("ana@example.com");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
-  await expect(stepTwo).toBeFocused();
+    await page.getByRole("radio", { name: "Até 15" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("radio", { name: "16 a 40" })).toBeChecked();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(stepTwo).toBeHidden();
+    await page.keyboard.type("ana@example.com");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(stepTwo).toBeFocused();
 
-  await page.keyboard.press("Tab");
-  await page.keyboard.type("Ana Souza");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Space");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("Ana Souza");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Space");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
 
-  await expect(
-    page.getByText(
-      "Pronto! Sua vaga está reservada. Avisamos por e-mail quando abrir.",
-    ),
-  ).toBeFocused();
-});
+    await expect(
+      page.getByText(
+        "Pronto! Sua vaga está reservada. Avisamos por e-mail quando abrir.",
+      ),
+    ).toBeFocused();
+  });
+}
 
-test("submits version C", async ({ page }) => {
-  await mockApi(page, 202, { status: "received" });
-  await page.goto("/modelo-6/");
-  const coachForm = page.locator("#acesso-antecipado");
-  await coachForm.getByLabel("Nome").fill("Ana Souza");
-  await coachForm.getByLabel("E-mail").fill("ana@example.com");
-  await coachForm
-    .getByLabel("Quantos alunos você atende?")
-    .selectOption("16-40");
-  await coachForm.getByRole("checkbox").check();
-  await coachForm
-    .getByRole("button", { name: "Quero meu acesso antecipado" })
-    .click();
-
-  await expect(
-    page.locator("#acesso-antecipado").getByText(/Pronto!/),
-  ).toBeFocused();
-});
-
-for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
+for (const route of [
+  "/",
+  "/modelo-6/",
+  "/modelo-1/",
+  "/modelo-4/",
+  "/modelo-2/",
+  "/modelo-5/",
+]) {
   test(`has no axe violation and no console error on ${route}`, async ({
     page,
   }) => {
