@@ -20,7 +20,7 @@ const BELIEFS = [
 
 const FAQ_PICKS = [
   "E se eu já uso outra ferramenta ou planilha?",
-  "Se o aluno não terminar o treino, conta?",
+  "Como acompanho a frequência dos alunos?",
   "Quem paga: o personal ou o aluno?",
   "Quanto custa?",
   "Quando as novidades chegam e como acompanho?",
@@ -71,9 +71,7 @@ export const ManifestoSignatures = () => (
         </h2>
         <AvatarStack />
         <p className="text-(--muted) text-sm">Piloto, dez/2026.</p>
-        <p className="text-[13px] text-fg tabular-nums">
-          ★ 4,8 na App Store · ★ 4,7 no Google Play
-        </p>
+        <StoreBadges />
       </div>
       {RENATO && (
         <figure className="lg:col-span-6 lg:col-start-7">
@@ -89,9 +87,6 @@ export const ManifestoSignatures = () => (
           </figcaption>
         </figure>
       )}
-      <div className="mt-8">
-        <StoreBadges />
-      </div>
     </div>
   </section>
 );
