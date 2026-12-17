@@ -59,7 +59,7 @@ describe("landing page", () => {
     const html = RootLayout({ children: null });
     expect(html.props.lang).toBe("pt-BR");
 
-    render(html.props.children.props.children);
+    render(<Home />);
     expect(
       screen.getByRole("link", { name: "Pular para o conteúdo" }),
     ).toHaveAttribute("href", "#conteudo");

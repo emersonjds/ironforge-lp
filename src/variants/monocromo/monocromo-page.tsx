@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { SkipLink } from "@/components/skip-link";
 import { structuredDataJson } from "@/content/structured-data";
 import { NuvemFaq, NuvemFooter } from "../nuvem/nuvem-closing";
 import { NuvemPricing } from "../nuvem/nuvem-pricing";
@@ -45,6 +46,7 @@ export const MonocromoPage = () => (
     data-theme="modelo-1"
     className={`${archivoDisplay.variable} ${archivo.variable} bg-base text-fg`}
   >
+    <SkipLink />
     <MonocromoHeader />
     <main id="conteudo">
       <MonocromoHero />

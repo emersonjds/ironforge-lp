@@ -68,7 +68,7 @@ const NEXT = [
 
 export const AppHomeMockup = () => (
   <AppShell
-    label="Ilustração do app do aluno: tela inicial com o treino de hoje, frequência semanal, hidratação e o botão Iniciar treino"
+    label="Ilustração do app do aluno: tela inicial com o treino de hoje, frequência semanal, última carga, evolução e o botão Iniciar treino"
     tab="Início"
   >
     <div className="flex flex-col gap-[0.25em]">
@@ -111,25 +111,21 @@ export const AppHomeMockup = () => (
     </div>
     <div className="grid grid-cols-2 gap-[0.7em]">
       <div className={`flex flex-col gap-[0.35em] ${CARD}`}>
-        <span className={LABEL}>HIDRATAÇÃO</span>
+        <span className={LABEL}>ÚLTIMA CARGA</span>
         <span className="font-bold text-[1.25em]">
-          2.1{" "}
+          42,5{" "}
           <span className="font-normal text-(--mock-muted) text-[0.6em]">
-            Litros
+            kg
           </span>
         </span>
-        <span className="h-[0.4em] rounded-full bg-(--mock-card)">
-          <span className="block h-full w-[60%] rounded-full bg-(--mock-chart-3)" />
-        </span>
-        <span className="text-(--mock-muted) text-[0.65em]">Meta: 3.5L</span>
+        <span className="text-(--mock-muted) text-[0.65em]">Supino reto</span>
       </div>
       <div className={`flex flex-col gap-[0.35em] ${CARD}`}>
-        <span className={LABEL}>SUPLEMENTAÇÃO</span>
-        <span className="font-bold text-[0.9em]">Creatina, 5g</span>
-        <Icon
-          path="M5 12.5 10 17 19 7"
-          className="mt-auto h-[1.6em] w-[1.6em] self-end rounded-full bg-(--mock-primary) p-[0.3em] text-(--mock-on-primary)"
-        />
+        <span className={LABEL}>EVOLUÇÃO</span>
+        <span className="font-bold text-[1.25em] text-(--mock-primary)">
+          +5 kg
+        </span>
+        <span className="text-(--mock-muted) text-[0.65em]">em 4 semanas</span>
       </div>
     </div>
     <div className="flex flex-col gap-[0.5em]">

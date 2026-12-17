@@ -1,8 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { SiteFooter } from "@/sections/site-footer";
 import Privacy, { metadata as privacyMetadata } from "./privacidade/page";
 import Terms, { metadata as termsMetadata } from "./termos/page";
+
+vi.mock("next/font/local", () => ({
+  default: () => ({ variable: "font-placar" }),
+}));
 
 const PRIVACY_SECTIONS = [
   "Quem somos",

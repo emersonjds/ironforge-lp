@@ -1,65 +1,65 @@
-import localFont from "next/font/local";
+import { BrandLink } from "@/components/brand-mark";
+import { PillLink } from "@/components/pill";
+import { SkipLink } from "@/components/skip-link";
+import { figtreeFont } from "@/components/template-fonts";
+import { COACH_HREF } from "@/content/cta";
 import { structuredDataJson } from "@/content/structured-data";
+import { VitrineCalculator } from "./vitrine-calculator";
 import {
   VitrineFaq,
-  VitrineFinalCta,
   VitrineFooter,
+  VitrineForm,
+  VitrineProof,
   VitrineStickyCta,
+  VitrineTryIt,
 } from "./vitrine-closing";
-import { VitrineHeader } from "./vitrine-header";
-import { VitrineHero } from "./vitrine-hero";
-import { VitrineHowItWorks } from "./vitrine-how-it-works";
-import { VitrinePricing } from "./vitrine-pricing";
-import { VitrineProblem, VitrineProof } from "./vitrine-problem";
-import {
-  VitrineApp,
-  VitrineComparison,
-  VitrineDifferentiators,
-  VitrineTestimonials,
-} from "./vitrine-showcase";
+import { VitrineHero, VitrineTwoSides } from "./vitrine-hero";
 
-const bricolage = localFont({
-  src: [
-    {
-      path: "../../../assets/fonts/bricolage-grotesque-latin-800.woff2",
-      weight: "800",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-bricolage-local",
-});
+const NAV_LINKS = [
+  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#precos", label: "Preços" },
+  { href: "#perguntas", label: "Dúvidas" },
+];
 
-const figtree = localFont({
-  src: [
-    {
-      path: "../../../assets/fonts/figtree-latin-400.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-figtree-local",
-});
+const VitrineHeader = () => (
+  <header className="sticky top-0 z-40 h-14 text-fg md:h-16">
+    <div className="site-header-pill">
+      <div className="vitrine-container flex w-full items-center justify-between gap-4">
+        <BrandLink />
+        <nav aria-label="Principal" className="hidden md:block">
+          <ul className="flex">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="inline-flex min-h-11 items-center px-3 font-semibold text-(--muted) text-sm hover:text-fg"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <PillLink href={COACH_HREF} variant="compact">
+          Acesso antecipado
+        </PillLink>
+      </div>
+    </div>
+  </header>
+);
 
 export const VitrinePage = () => (
-  <div
-    data-theme="modelo-4"
-    className={`${bricolage.variable} ${figtree.variable} bg-base`}
-  >
+  <div id="topo" data-theme="modelo-4" className={`${figtreeFont} bg-base`}>
+    <SkipLink />
     <VitrineHeader />
     <main id="conteudo">
       <VitrineHero />
+      <VitrineTwoSides />
+      <VitrineCalculator />
+      <VitrineTryIt />
       <VitrineProof />
-      <VitrineProblem />
-      <VitrineHowItWorks />
-      <VitrineApp />
-      <VitrineDifferentiators />
-      <VitrineComparison />
-      <VitrineTestimonials />
-      <VitrinePricing />
       <VitrineFaq />
-      <VitrineFinalCta />
+      <VitrineForm />
       <VitrineStickyCta />
     </main>
     <script

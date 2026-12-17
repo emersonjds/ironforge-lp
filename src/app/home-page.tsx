@@ -1,35 +1,34 @@
+import { placarFonts } from "@/components/placar-fonts";
+import { SkipLink } from "@/components/skip-link";
 import { structuredDataJson } from "@/content/structured-data";
-import { AppPreview } from "@/sections/app-preview";
-import { Comparison } from "@/sections/comparison";
-import { Differentiators } from "@/sections/differentiators";
-import { Faq } from "@/sections/faq";
-import { type CtaVariant, FinalCta } from "@/sections/final-cta";
-import { Hero } from "@/sections/hero";
-import { HowItWorks } from "@/sections/how-it-works";
-import { Marquee } from "@/sections/marquee";
-import { Pricing } from "@/sections/pricing";
-import { Problem } from "@/sections/problem";
-import { SiteFooter } from "@/sections/site-footer";
-import { SiteHeader } from "@/sections/site-header";
-import { StickyCta } from "@/sections/sticky-cta";
-import { Testimonials } from "@/sections/testimonials";
+import {
+  PlacarEnemy,
+  PlacarFaq,
+  PlacarFooter,
+  PlacarForm,
+  PlacarHeader,
+  PlacarHero,
+  PlacarMoves,
+  PlacarPrices,
+  PlacarScoreboard,
+  PlacarStickyCta,
+  PlacarTestimonials,
+} from "@/variants/placar/placar-sections";
 
-export const HomePage = ({ ctaVariant = "a" }: { ctaVariant?: CtaVariant }) => (
-  <div data-theme="placar">
-    <SiteHeader />
+export const HomePage = () => (
+  <div id="topo" data-theme="placar" className={`${placarFonts} bg-base`}>
+    <SkipLink />
+    <PlacarHeader />
     <main id="conteudo">
-      <Hero />
-      <Marquee />
-      <Problem />
-      <HowItWorks />
-      <AppPreview />
-      <Differentiators />
-      <Comparison />
-      <Testimonials />
-      <Pricing />
-      <Faq />
-      <FinalCta variant={ctaVariant} />
-      <StickyCta />
+      <PlacarHero />
+      <PlacarEnemy />
+      <PlacarScoreboard />
+      <PlacarMoves />
+      <PlacarTestimonials />
+      <PlacarPrices />
+      <PlacarFaq />
+      <PlacarForm />
+      <PlacarStickyCta />
     </main>
     <script
       type="application/ld+json"
@@ -38,6 +37,6 @@ export const HomePage = ({ ctaVariant = "a" }: { ctaVariant?: CtaVariant }) => (
       dangerouslySetInnerHTML={{ __html: structuredDataJson }}
     />
     <script src="/lead-form.js" defer data-keep />
-    <SiteFooter />
+    <PlacarFooter />
   </div>
 );

@@ -23,13 +23,6 @@ export const ArrowRight = () => (
   </Lucide>
 );
 
-export const Smartphone = () => (
-  <Lucide>
-    <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
-    <path d="M12 18h.01" />
-  </Lucide>
-);
-
 export const Sheet = () => (
   <Lucide>
     <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
