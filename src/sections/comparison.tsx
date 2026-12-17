@@ -16,7 +16,7 @@ export const ROWS = [
   ],
   ["Periodização em blocos (mesociclo)", "Não", "Varia", "Sim"],
   ["Biblioteca de vídeos de execução", "Não", "Varia", "Sim"],
-  ["Treino parcial também conta como treino feito", "Não", "Varia", "Sim"],
+  ["Frequência de cada aluno no painel", "Não", "Varia", "Sim"],
   [
     "Dieta montada pelo personal (no app do aluno: Em breve)",
     "Não",

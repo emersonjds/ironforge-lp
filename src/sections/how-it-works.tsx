@@ -20,7 +20,7 @@ const STEPS = [
   },
   {
     title: "Acompanhe a constância.",
-    text: "Veja quem treinou, quem encerrou parcial e quem sumiu.",
+    text: "Veja quem treinou e quem sumiu.",
     Mockup: DashboardMockup,
   },
 ];

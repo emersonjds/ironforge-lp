@@ -3,11 +3,11 @@ import { ChatsCircleFill, TableFill } from "@/components/icons/phosphor";
 import { PlanBuilderMockup } from "@/components/mockups/panel-mockups";
 import { PillLink } from "@/components/pill";
 import { PhoneFan } from "@/components/showcase/phone-fan";
+import { PricingTiers } from "@/components/showcase/pricing-tiers";
 import { Sticker } from "@/components/showcase/sticker";
 import { StoreBadges } from "@/components/showcase/store-badges";
 import { COACH_CTA, COACH_CTA_SUBLABEL, COACH_HREF } from "@/content/cta";
 import { FAQ } from "@/content/faq";
-import { PLANS } from "@/content/product";
 import { TESTIMONIALS } from "@/content/testimonials";
 import { LeadForm } from "@/sections/lead-form";
 
@@ -206,9 +206,9 @@ const ROUNDS = [
     ironforge: "0, abre no app",
   },
   {
-    round: "Treino feito pela metade",
-    enemy: "não conta",
-    ironforge: "conta na frequência",
+    round: "Acompanhar a frequência do aluno",
+    enemy: "pergunta por mensagem",
+    ironforge: "mapa no painel",
   },
   {
     round: "Vídeo do exercício",
@@ -281,7 +281,7 @@ const MOVES = [
   },
   {
     title: "3 · Acompanhe",
-    text: "Histórico e mapa de frequência de cada aluno, inclusive o treino parcial.",
+    text: "Histórico e mapa de frequência de cada aluno, no seu painel.",
   },
 ];
 
@@ -355,15 +355,12 @@ export const PlacarTestimonials = () => (
           </li>
         ))}
       </ul>
+      <div className="mt-8">
+        <StoreBadges />
+      </div>
     </div>
   </section>
 );
-
-const PLAN_LINES: Record<string, string> = {
-  Grátis: "até 2 alunos",
-  Essencial: "ilimitados",
-  Pro: "ilimitados + turma inteira",
-};
 
 export const PlacarPrices = () => (
   <section
@@ -375,63 +372,8 @@ export const PlacarPrices = () => (
       <h2 id="precos-titulo" className="placar-h2 max-w-[22ch] text-fg">
         Preço no placar, <span className="text-accent">sem letra miúda</span>
       </h2>
-      <fieldset className="mt-6 flex flex-wrap justify-center gap-2">
-        <legend className="sr-only">Cobrança</legend>
-        <label className="placar-choice">
-          <input
-            type="radio"
-            name="cobranca"
-            id="mensal"
-            defaultChecked
-            className="sr-only"
-          />
-          Mensal
-        </label>
-        <label className="placar-choice">
-          <input type="radio" name="cobranca" id="anual" className="sr-only" />
-          Anual (pague 10, use 12)
-        </label>
-      </fieldset>
-      <ol className="mt-6 divide-y divide-line border-line border-y">
-        {PLANS.map((plan, index) => (
-          <li
-            key={plan.name}
-            data-plan={plan.name}
-            className={`placar-plan ${plan.recommended ? "placar-plan-pro" : ""}`}
-          >
-            <span className="text-(--muted) tabular-nums">{index + 1}</span>
-            <span>
-              <span className="flex flex-wrap items-center gap-2 font-bold text-fg text-xl">
-                {plan.name}
-                {plan.recommended && <Sticker rotate={-3}>Recomendado</Sticker>}
-              </span>
-              <span className="block text-(--muted) text-sm">
-                {PLAN_LINES[plan.name]}
-              </span>
-            </span>
-            <span className="placar-price tabular-nums">
-              <span className="placar-monthly">
-                {plan.monthly}
-                {plan.monthly !== "R$ 0" && (
-                  <small className="font-semibold text-base">/mês</small>
-                )}
-              </span>
-              <span className="placar-annual">
-                {plan.annual}
-                {plan.annual !== "R$ 0" && (
-                  <small className="font-semibold text-base">/ano</small>
-                )}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ol>
-      <p className="mt-4 text-(--muted) text-sm">
-        Sem taxa de adesão. O aluno não paga nada. Rede para academias · em
-        breve.
-      </p>
       <div className="mt-6">
-        <PrimaryCta slot="prices" />
+        <PricingTiers />
       </div>
     </div>
   </section>
@@ -514,18 +456,12 @@ export const PlacarForm = () => (
 
 export const PlacarFooter = () => (
   <footer className="border-line border-t">
-    <div className="placar-container flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+    <div className="placar-container flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
       <div>
-        <p className="font-bold text-fg text-lg">IronForge</p>
+        <BrandLink />
         <p className="text-(--muted) text-sm">
           © 2026 IronForge · Feito para personal trainers no Brasil.
         </p>
-      </div>
-      <div>
-        <p className="mb-2 font-semibold text-fg text-sm">
-          Seu aluno baixa aqui
-        </p>
-        <StoreBadges />
       </div>
       <nav aria-label="Documentos legais">
         <ul className="flex flex-wrap gap-x-6">

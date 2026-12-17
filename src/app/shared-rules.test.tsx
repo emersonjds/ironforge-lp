@@ -21,14 +21,18 @@ describe("rules shared by the six pages", () => {
     ["modelo-6", Model6],
   ])("%s uses the shared tiers, badges and a clean footer", (_name, Page) => {
     const { container } = render(<Page />);
-    expect(container.querySelectorAll("[data-slot='pricing-tiers']"))
-      .toHaveLength(1);
+    expect(
+      container.querySelectorAll("[data-slot='pricing-tiers']"),
+    ).toHaveLength(1);
     expect(
       container.querySelectorAll("a[aria-label='Baixar na App Store']").length,
     ).toBeGreaterThan(0);
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/Página de teste/);
-    const withoutChatMock = text.replaceAll(/Fiz só metade( hoje)?, conta\?/g, "");
+    const withoutChatMock = text.replaceAll(
+      /Fiz só metade( hoje)?, conta\?/g,
+      "",
+    );
     expect(withoutChatMock).not.toMatch(/metade|parcial/i);
   });
 });

@@ -1,4 +1,4 @@
-import { BigWordmark } from "@/components/brand-mark";
+import { BigWordmark, BrandLink } from "@/components/brand-mark";
 import { IphoneFrame } from "@/components/iphone-frame";
 import {
   AppHomeMockup,
@@ -8,10 +8,10 @@ import {
 import { PillLink } from "@/components/pill";
 import { DemoQr } from "@/components/showcase/demo-qr";
 import { PhoneFan } from "@/components/showcase/phone-fan";
+import { PricingTiers } from "@/components/showcase/pricing-tiers";
 import { StoreBadges } from "@/components/showcase/store-badges";
 import { COACH_CTA, COACH_HREF } from "@/content/cta";
 import { FAQ } from "@/content/faq";
-import { PLANS } from "@/content/product";
 import { LeadForm } from "@/sections/lead-form";
 import { Highlight, PrimaryCta } from "./verde-sections";
 
@@ -100,55 +100,9 @@ export const VerdeOffer = () => (
       <h2 id="precos-titulo" className="verde-h2 max-w-[22ch] text-fg">
         Pague pelo plano, <Highlight>não por aluno</Highlight>
       </h2>
-      <ul className="mt-6 grid gap-5 lg:mt-10 lg:grid-cols-3 lg:items-stretch">
-        {PLANS.map((plan) => (
-          <li key={plan.name}>
-            <article
-              data-recommended={plan.recommended || undefined}
-              className="verde-tier flex h-full flex-col gap-4"
-            >
-              {plan.recommended && (
-                <p className="w-fit rounded-full bg-primary px-3 py-1 font-bold text-on-primary text-xs">
-                  Recomendado
-                </p>
-              )}
-              <h3 className="font-bold text-fg text-xl">{plan.name}</h3>
-              <p className="text-fg">
-                <span className="verde-price tabular-nums">{plan.monthly}</span>
-                <span className="text-(--muted)">/mês</span>
-              </p>
-              <p className="font-medium text-fg">{plan.students}</p>
-              <ul className="grid gap-2 text-fg text-sm">
-                {plan.intro && <li>{plan.intro}</li>}
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex gap-2">
-                    <Check />
-                    {feature}
-                  </li>
-                ))}
-                {plan.soon.map((item) => (
-                  <li key={item} className="flex gap-2 text-(--muted)">
-                    <Check />
-                    {item} · em breve
-                  </li>
-                ))}
-              </ul>
-              <div data-cta="offer" className="mt-auto">
-                <PillLink
-                  href={COACH_HREF}
-                  variant={plan.recommended ? undefined : "secondary"}
-                >
-                  {COACH_CTA}
-                </PillLink>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6 max-w-[60ch] text-(--muted) text-sm">
-        30 dias grátis, sem cartão. Devolvemos 100% em até 30 dias da primeira
-        cobrança. Quem entra no acesso antecipado trava o preço.
-      </p>
+      <div className="mt-6 lg:mt-10">
+        <PricingTiers />
+      </div>
     </div>
   </section>
 );
@@ -222,8 +176,8 @@ export const VerdeForm = () => (
 
 export const VerdeFooter = () => (
   <footer className="border-line border-t">
-    <div className="verde-container flex flex-col gap-4 py-10 md:flex-row md:items-center md:justify-between">
-      <p className="font-bold text-fg text-lg">IronForge</p>
+    <div className="verde-container flex flex-col gap-4 py-10 lg:flex-row lg:items-center lg:justify-between">
+      <BrandLink />
       <nav aria-label="Documentos legais">
         <ul className="flex flex-wrap gap-x-6">
           {LEGAL_LINKS.map((link) => (

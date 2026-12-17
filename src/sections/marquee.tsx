@@ -1,7 +1,7 @@
 const CLAIMS = [
   "Treino montado em minutos",
   "Turmas inteiras de uma vez",
-  "Treino parcial também conta",
+  "Frequência de cada aluno",
   "Progresso de verdade",
 ];
 

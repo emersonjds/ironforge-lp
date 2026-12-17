@@ -95,7 +95,7 @@ describe("BentoPage", () => {
         expect(link).toHaveAttribute("href", "#acesso-antecipado");
         return link.closest("[data-cta]")?.getAttribute("data-cta");
       });
-    expect(slots).toEqual(["hero", "grid", "pro", "sticky"]);
+    expect(slots).toEqual(["hero", "grid", "sticky"]);
     const hero = screen.getByRole("heading", { level: 1 }).closest("section");
     expect(
       within(hero as HTMLElement).getByRole("link", {

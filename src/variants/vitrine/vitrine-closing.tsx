@@ -1,4 +1,4 @@
-import { IronForgeMark } from "@/components/brand-mark";
+import { BrandLink, IronForgeMark } from "@/components/brand-mark";
 import { IphoneFrame } from "@/components/iphone-frame";
 import { WorkoutMockup } from "@/components/mockups/app-mockups";
 import { PillLink } from "@/components/pill";
@@ -204,8 +204,8 @@ export const VitrineForm = () => (
 
 export const VitrineFooter = () => (
   <footer className="border-line border-t">
-    <div className="vitrine-container flex flex-col gap-4 py-10 md:flex-row md:items-center md:justify-between">
-      <p className="font-bold text-fg text-lg">IronForge</p>
+    <div className="vitrine-container flex flex-col gap-4 py-10 lg:flex-row lg:items-center lg:justify-between">
+      <BrandLink />
       <nav aria-label="Documentos legais">
         <ul className="flex flex-wrap gap-x-6">
           {LEGAL_LINKS.map((link) => (

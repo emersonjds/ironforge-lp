@@ -12,9 +12,9 @@ const SECTION_TITLES = [
   "Mesmos alunos. Outra semana.",
   "A ficha da semana para todos os alunos.",
   "O aluno que sumiu sem ninguém perceber.",
-  "Treino pela metade ainda é treino.",
+  "Frequência e constância de cada aluno, à vista.",
   "O que muda, com nota de rodapé.",
-  "Quanto custa e outras dúvidas",
+  "Planos e dúvidas frequentes",
   "Fique com o “com”. 30 dias para comparar.",
 ];
 
@@ -80,7 +80,7 @@ describe("AntesPage", () => {
         (link) =>
           link.closest("[data-cta]")?.getAttribute("data-cta") ?? "missing",
       ),
-    ).toEqual(["hero", "constancia", "price", "sticky"]);
+    ).toEqual(["hero", "constancia", "sticky"]);
     const hero = screen.getByRole("heading", { level: 1 }).closest("section");
     expect(
       within(hero as HTMLElement).getByRole("link", {
@@ -116,8 +116,8 @@ describe("AntesPage", () => {
       "Uma atribuição só.",
       "Você descobre três semanas depois.",
       "Você vê quem treinou.",
-      "Fez metade? Não conta.",
-      "Parcial conta na frequência.",
+      "Planilha não mostra constância.",
+      "Você acompanha cada aluno.",
       "Radar de retenção · em breve",
     ]) {
       expect(screen.getByText(text)).toBeInTheDocument();
@@ -170,7 +170,7 @@ describe("AntesPage", () => {
     );
   });
 
-  it("keeps the two-step form, five FAQ picks and the price line", () => {
+  it("keeps the two-step form, five FAQ picks and the shared tiers", () => {
     render(<AntesPage />);
     const form = document.getElementById("acesso-antecipado") as HTMLElement;
     expect(
@@ -178,7 +178,7 @@ describe("AntesPage", () => {
     ).toBeInTheDocument();
     expect(document.querySelectorAll("details")).toHaveLength(5);
     expect(document.getElementById("precos")).toHaveTextContent(
-      "Grátis até 2 alunos · Essencial R$ 39,90/mês · Pro R$ 49,90/mês com turma inteira.",
+      "Para quem tem turmas e atende em escala.",
     );
   });
 

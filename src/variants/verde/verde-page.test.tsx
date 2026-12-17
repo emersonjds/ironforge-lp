@@ -20,7 +20,7 @@ const STEPS = [
   ["06h", "Monta o mesociclo antes do primeiro aluno"],
   ["07h", "Atribui para a turma inteira de uma vez"],
   ["12h", "Seu aluno abre o app e já sabe o que treinar"],
-  ["18h", "Treinou pela metade? Conta."],
+  ["18h", "Acompanhe cada aluno."],
   ["22h", "Você fecha o dia sem copiar planilha"],
 ];
 
@@ -50,7 +50,7 @@ describe("VerdePage", () => {
     );
     expect(
       screen.getByText(
-        "200+ alunos no piloto · iOS e Android · treino pela metade conta",
+        "200+ alunos no piloto · iOS e Android · frequência de cada aluno",
       ),
     ).toBeInTheDocument();
   });
@@ -76,14 +76,7 @@ describe("VerdePage", () => {
       (link) =>
         link.closest("[data-cta]")?.getAttribute("data-cta") ?? "missing",
     );
-    expect(slots).toEqual([
-      "hero",
-      "day-end",
-      "offer",
-      "offer",
-      "offer",
-      "sticky",
-    ]);
+    expect(slots).toEqual(["hero", "day-end", "sticky"]);
     for (const link of primaries) {
       expect(link).toHaveAttribute("href", "#acesso-antecipado");
     }

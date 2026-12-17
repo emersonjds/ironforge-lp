@@ -12,11 +12,7 @@ import {
   ManifestoSignatures,
   ManifestoStickyCta,
 } from "./manifesto-closing";
-import {
-  ManifestoHero,
-  ManifestoMarquee,
-  ManifestoStatements,
-} from "./manifesto-hero";
+import { ManifestoHero, ManifestoStatements } from "./manifesto-hero";
 
 const NAV_LINKS = [
   { href: "#como-funciona", label: "Como funciona" },
@@ -58,7 +54,6 @@ export const ManifestoPage = () => (
     <main id="conteudo">
       <ManifestoHero />
       <ManifestoStatements />
-      <ManifestoMarquee />
       <ManifestoBeliefs />
       <ManifestoSignatures />
       <ManifestoPrice />

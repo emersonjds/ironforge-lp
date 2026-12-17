@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { HomePage } from "@/app/home-page";
-import { PLANS } from "@/content/product";
 
 vi.mock("next/font/local", () => ({
   default: (options: { variable: string }) => ({ variable: options.variable }),
@@ -22,7 +21,11 @@ const SECTION_TITLES = [
 const ROUNDS = [
   ["Enviar o treino da semana", "40 mensagens", "1 atribuição"],
   ["Aluno achar o treino do dia", "1 pergunta por aluno", "0, abre no app"],
-  ["Treino feito pela metade", "não conta", "conta na frequência"],
+  [
+    "Acompanhar a frequência do aluno",
+    "pergunta por mensagem",
+    "mapa no painel",
+  ],
   ["Vídeo do exercício", "link solto", "em cada exercício"],
   ["Tempo por semana*", "~1h20", "minutos"],
 ];
@@ -77,7 +80,7 @@ describe("Placar home page", () => {
       primaries.map(
         (link) => link.closest("[data-cta]")?.getAttribute("data-cta") ?? "",
       ),
-    ).toEqual(["hero", "scoreboard", "prices", "sticky"]);
+    ).toEqual(["hero", "scoreboard", "sticky"]);
     for (const link of primaries) {
       expect(link).toHaveAttribute("href", "#acesso-antecipado");
     }
@@ -126,24 +129,6 @@ describe("Placar home page", () => {
       ).toHaveTextContent(ironforge);
     });
     expect(board).toHaveTextContent("Planilha + WhatsApp");
-  });
-
-  it("prices every plan from PLANS with a monthly and annual toggle", () => {
-    render(<HomePage />);
-    const board = document.getElementById("precos") as HTMLElement;
-    const group = within(board).getByRole("group", { name: "Cobrança" });
-    expect(within(group).getByRole("radio", { name: "Mensal" })).toBeChecked();
-    expect(
-      within(group).getByRole("radio", { name: "Anual (pague 10, use 12)" }),
-    ).not.toBeChecked();
-    for (const plan of PLANS) {
-      const row = board.querySelector(`[data-plan="${plan.name}"]`);
-      expect(row).toHaveTextContent(plan.monthly);
-      expect(row).toHaveTextContent(plan.annual);
-    }
-    expect(board.querySelector('[data-plan="Pro"]')).toHaveTextContent(
-      "Recomendado",
-    );
   });
 
   it("tags the one-tap log as coming soon and keeps the form two-step", () => {
