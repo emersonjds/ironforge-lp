@@ -174,7 +174,7 @@ const AntesHero = () => (
       </div>
       <div className="ba-hero-visual lg:col-span-4 lg:col-start-8">
         <div className="hero-crop">
-          <div className="ba-hero-phone">
+          <div className="hero-phone">
             <IphoneFrame>
               <Flip
                 className="h-full"

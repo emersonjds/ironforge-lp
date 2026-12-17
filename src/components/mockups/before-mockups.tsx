@@ -64,6 +64,9 @@ export const ChatMockup = ({ list = false }: { list?: boolean }) => (
           ))}
         </div>
       )}
+      <p className="mt-auto mb-[2.6em] rounded-full bg-[#F3F4F6] px-[1em] py-[0.6em]">
+        Mensagem
+      </p>
     </div>
   </Mockup>
 );
