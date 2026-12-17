@@ -18,17 +18,28 @@ vi.mock("next/font/local", () => ({
 }));
 
 describe("brand mark", () => {
-  it("draws a rounded tile with three rising bars", () => {
-    const { container } = render(<IronForgeMark tile="#5B3DF5" />);
+  it("draws the slanted I and F, sized by height", () => {
+    const { container } = render(<IronForgeMark size={44} />);
     const svg = container.querySelector("svg");
-    expect(svg).toHaveAttribute("viewBox", "0 0 48 48");
-    expect(svg?.querySelector("rect")).toHaveAttribute("fill", "#5B3DF5");
-    const heights = [
-      ...(svg?.querySelectorAll("rect[fill=currentColor]") ?? []),
-    ].map((bar) => Number(bar.getAttribute("height")));
-    expect(heights).toHaveLength(3);
-    expect(heights[0]).toBeLessThan(heights[1]);
-    expect(heights[1]).toBeLessThan(heights[2]);
+    expect(svg).toHaveAttribute("viewBox", "0 0 170 88");
+    expect(svg).toHaveAttribute("height", "44");
+    expect(svg).toHaveAttribute("width", "85");
+    const letters = [...(svg?.querySelectorAll("polygon") ?? [])];
+    expect(letters).toHaveLength(2);
+    for (const letter of letters) {
+      expect(letter).toHaveAttribute("fill", "currentColor");
+    }
+    expect(svg?.querySelector("rect")).toBeNull();
+    expect(svg).toHaveClass("brand-mark");
+  });
+
+  it("paints the mark in the page accent, darker lime on Verde", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toMatch(
+      /\.brand-mark\s*{\s*color: var\(--mark, var\(--primary\)\);/,
+    );
+    const verde = css.slice(css.indexOf('[data-theme="modelo-1"] {'));
+    expect(verde.slice(0, verde.indexOf("}"))).toContain("--mark: #4d7c0f;");
   });
 
   it("links the header lockup to the top", () => {

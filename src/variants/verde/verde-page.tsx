@@ -25,7 +25,7 @@ const VerdeHeader = () => (
     <div className="site-header-pill">
       <div className="verde-container flex w-full items-center justify-between gap-4">
         <span className="verde-mark">
-          <BrandLink tile="var(--strong)" />
+          <BrandLink />
         </span>
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex">

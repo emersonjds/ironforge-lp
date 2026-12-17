@@ -18,7 +18,7 @@ export const SiteHeader = () => (
           aria-label="IronForge, página inicial"
           className="inline-flex min-h-11 min-w-11 items-center gap-2 font-bold text-lg md:text-xl"
         >
-          <IronForgeMark size={28} />
+          <IronForgeMark size={22} />
           <span className="hidden min-[340px]:inline">IronForge</span>
         </a>
         <nav aria-label="Principal" className="hidden md:block">

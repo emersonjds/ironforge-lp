@@ -1,7 +1,5 @@
 import { BigWordmark, BrandLink } from "@/components/brand-mark";
 import { ChatsCircleFill, TableFill } from "@/components/icons/phosphor";
-import { IphoneFrame } from "@/components/iphone-frame";
-import { AppHomeMockup } from "@/components/mockups/app-mockups";
 import { PlanBuilderMockup } from "@/components/mockups/panel-mockups";
 import { PillLink } from "@/components/pill";
 import { PhoneFan } from "@/components/showcase/phone-fan";
@@ -104,7 +102,7 @@ export const PlacarHero = () => (
       <p className="mt-4 hidden max-w-[56ch] text-(--muted) text-lg lg:block">
         {HERO_SUB}
       </p>
-      <div className="mt-4 flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-start lg:mt-6">
+      <div className="mt-4 flex w-full flex-col gap-2 md:flex-row md:flex-wrap md:items-start lg:mt-6">
         <PrimaryCta slot="hero" />
         <div className="hidden md:block">
           <PillLink href="#como-funciona" variant="secondary">
@@ -128,12 +126,12 @@ export const PlacarHero = () => (
             rotate={-5}
             className="absolute top-24 left-2 z-10 lg:left-6"
           >
-            Parcial conta ✓
+            Veja a constância dos alunos
           </Sticker>
           <Sticker
             soon
             rotate={3}
-            className="absolute top-56 right-2 z-10 lg:right-0"
+            className="absolute top-56 right-2 z-10 lg:right-4"
           >
             1 toque por série · em breve
           </Sticker>
@@ -231,12 +229,7 @@ export const PlacarScoreboard = () => (
     aria-labelledby="placar-titulo"
     className="placar-section placar-board overflow-x-clip"
   >
-    <div className="placar-container relative">
-      <div className="placar-board-phone" aria-hidden="true">
-        <IphoneFrame>
-          <AppHomeMockup />
-        </IphoneFrame>
-      </div>
+    <div className="placar-container">
       <h2 id="placar-titulo" className="placar-h2 max-w-[22ch] text-white">
         O placar da sua semana{" "}
         <span className="text-primary">com 40 alunos</span>

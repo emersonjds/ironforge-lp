@@ -62,7 +62,7 @@ describe("Placar home page", () => {
     expect(
       within(header).getByRole("link", { name: "IronForge, início" }),
     ).toHaveAttribute("href", "#topo");
-    expect(header.querySelector("svg rect")).not.toBeNull();
+    expect(header.querySelector("svg polygon")).not.toBeNull();
     expect(
       within(header).getByRole("link", { name: "Acesso antecipado" }),
     ).toHaveAttribute("href", "#acesso-antecipado");
@@ -149,6 +149,10 @@ describe("Placar home page", () => {
   it("tags the one-tap log as coming soon and keeps the form two-step", () => {
     render(<HomePage />);
     expect(screen.getByText(/1 toque por série/)).toHaveTextContent("em breve");
+    expect(
+      screen.getByText("Veja a constância dos alunos"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Parcial conta ✓/)).not.toBeInTheDocument();
     const form = document.getElementById("acesso-antecipado") as HTMLElement;
     expect(
       within(form).getByRole("button", { name: "Continuar" }),
