@@ -37,10 +37,10 @@ export const BrandLink = ({ tile }: { tile?: string }) => (
   <a
     href="#topo"
     aria-label="IronForge, início"
-    className="inline-flex min-h-11 items-center gap-2 font-bold text-[18px] text-fg"
+    className="inline-flex min-h-11 min-w-11 items-center gap-2 font-bold text-[18px] text-fg"
   >
     <IronForgeMark tile={tile} />
-    IronForge
+    <span className="hidden min-[340px]:inline">IronForge</span>
   </a>
 );
 
