@@ -1,7 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
+for (const route of [
+  "/",
+  "/modelo-6/",
+  "/modelo-1/",
+  "/modelo-4/",
+  "/modelo-2/",
+  "/modelo-5/",
+]) {
   test.describe(route, () => {
     const VIEWPORTS = [
       { width: 1440, height: 900 },
@@ -187,7 +194,6 @@ for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
-      test.skip(route === "/modelo-6/", "version C starts as a pill");
       await page.goto(route);
       const pill = page.locator("header .site-header-pill");
       const measure = () =>
@@ -207,24 +213,6 @@ for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
         .poll(async () => (await measure()).radius)
         .toBeGreaterThanOrEqual(100);
       expect((await measure()).width).toBeLessThanOrEqual(960);
-    });
-
-    test("shows the header as a centered pill from the start on version C", async ({
-      page,
-    }, testInfo) => {
-      test.skip(testInfo.project.name !== "desktop-1440", "measures at 1440");
-      test.skip(route !== "/modelo-6/", "only version C starts as a pill");
-      await page.goto(route);
-      const pill = await page
-        .locator("header .site-header-pill")
-        .evaluate((element) => ({
-          width: element.getBoundingClientRect().width,
-          radius: Number.parseFloat(
-            getComputedStyle(element).borderTopLeftRadius,
-          ),
-        }));
-      expect(pill.radius).toBeGreaterThanOrEqual(100);
-      expect(pill.width).toBeLessThanOrEqual(960);
     });
 
     test("keeps the hero free of WCAG 2.2 AA violations", async ({ page }) => {
@@ -262,14 +250,22 @@ test("loads Space Grotesk and Manrope only on version C", async ({
   const isBentoFont = (url: string) => /space_grotesk|manrope/.test(url);
   expect((await fontsOf("/")).filter(isBentoFont)).toEqual([]);
   const bentoFonts = (await fontsOf("/modelo-6/")).filter(isBentoFont);
-  expect(
-    bentoFonts.filter((url) => url.includes("space_grotesk")),
-  ).toHaveLength(1);
+  expect(bentoFonts.filter((url) => url.includes("space_grotesk"))).toEqual([]);
   expect(bentoFonts.filter((url) => url.includes("manrope"))).toHaveLength(1);
-  const isArchivo = (url: string) => /archivo/.test(url);
-  expect((await fontsOf("/")).filter(isArchivo)).toEqual([]);
-  expect((await fontsOf("/modelo-6/")).filter(isArchivo)).toEqual([]);
-  expect((await fontsOf("/modelo-1/")).filter(isArchivo)).toHaveLength(2);
+  const isUbuntu = (url: string) => /ubuntu/.test(url);
+  expect((await fontsOf("/modelo-4/")).filter(isBentoFont)).toEqual([]);
+  for (const route of [
+    "/",
+    "/modelo-2/",
+    "/modelo-4/",
+    "/modelo-5/",
+    "/modelo-6/",
+  ]) {
+    expect((await fontsOf(route)).filter(isUbuntu), route).toEqual([]);
+  }
+  const verdeFonts = await fontsOf("/modelo-1/");
+  expect(verdeFonts.filter(isUbuntu)).toHaveLength(2);
+  expect(verdeFonts.filter((url) => /archivo/.test(url))).toEqual([]);
 });
 
 test("loads Figtree only on modelo-4", async ({ page }, testInfo) => {
@@ -289,9 +285,7 @@ test("loads Figtree only on modelo-4", async ({ page }, testInfo) => {
   expect((await fontsOf("/modelo-4/")).filter(isVitrineFont)).toHaveLength(1);
 });
 
-test("loads Inter only on the Placar and legal routes", async ({
-  page,
-}, testInfo) => {
+test("loads Inter only on the Placar routes", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
   const fontsOf = async (route: string) => {
     const fonts: string[] = [];
@@ -309,12 +303,84 @@ test("loads Inter only on the Placar and legal routes", async ({
     return [...new Set([...fonts, ...preloads])];
   };
   const isPlacarFont = (url: string) => /inter|anton/.test(url);
-  for (const route of ["/", "/modelo-3/", "/privacidade/", "/termos/"]) {
+  for (const route of ["/", "/modelo-3/"]) {
     const placarFonts = (await fontsOf(route)).filter(isPlacarFont);
     expect(placarFonts, route).toHaveLength(1);
     expect(placarFonts[0], route).toContain("inter");
   }
-  for (const route of ["/modelo-1/", "/modelo-4/", "/modelo-6/"]) {
+  for (const route of [
+    "/modelo-1/",
+    "/modelo-2/",
+    "/modelo-4/",
+    "/modelo-5/",
+    "/modelo-6/",
+    "/privacidade/",
+    "/termos/",
+  ]) {
     expect((await fontsOf(route)).filter(isPlacarFont), route).toEqual([]);
   }
+});
+
+test("loads Plus Jakarta Sans only on modelo-2", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
+  const fontsOf = async (route: string) => {
+    const fonts: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "font") fonts.push(request.url());
+    });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const preloads = await page
+      .locator("link[rel=preload][as=font]")
+      .evaluateAll((links) =>
+        links.map((link) => (link as HTMLLinkElement).href),
+      );
+    page.removeAllListeners("request");
+    return [...new Set([...fonts, ...preloads])];
+  };
+  const isJakarta = (url: string) => /jakarta/.test(url);
+  for (const route of [
+    "/",
+    "/modelo-1/",
+    "/modelo-4/",
+    "/modelo-5/",
+    "/modelo-6/",
+  ]) {
+    expect((await fontsOf(route)).filter(isJakarta), route).toEqual([]);
+  }
+  const manifestoFonts = await fontsOf("/modelo-2/");
+  expect(manifestoFonts.filter(isJakarta)).toHaveLength(1);
+  expect(manifestoFonts.filter((url) => !isJakarta(url))).toEqual([]);
+});
+
+test("loads Nunito only on modelo-5", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1440", "one run is enough");
+  const fontsOf = async (route: string) => {
+    const fonts: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "font") fonts.push(request.url());
+    });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const preloads = await page
+      .locator("link[rel=preload][as=font]")
+      .evaluateAll((links) =>
+        links.map((link) => (link as HTMLLinkElement).href),
+      );
+    page.removeAllListeners("request");
+    return [...new Set([...fonts, ...preloads])];
+  };
+  const isNunito = (url: string) => /nunito/.test(url);
+  for (const route of [
+    "/",
+    "/modelo-1/",
+    "/modelo-2/",
+    "/modelo-4/",
+    "/modelo-6/",
+  ]) {
+    expect((await fontsOf(route)).filter(isNunito), route).toEqual([]);
+  }
+  const antesFonts = await fontsOf("/modelo-5/");
+  expect(antesFonts.filter(isNunito)).toHaveLength(1);
+  expect(antesFonts.filter((url) => !isNunito(url))).toEqual([]);
 });

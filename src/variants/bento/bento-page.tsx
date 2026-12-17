@@ -1,62 +1,64 @@
-import localFont from "next/font/local";
+import { manropeFont } from "@/components/bento-fonts";
+import { BrandLink } from "@/components/brand-mark";
+import { PillLink } from "@/components/pill";
 import { SkipLink } from "@/components/skip-link";
+import { COACH_HREF } from "@/content/cta";
 import { structuredDataJson } from "@/content/structured-data";
 import {
-  BentoFaq,
-  BentoFinalCta,
   BentoFooter,
+  BentoForm,
+  BentoInkBand,
+  BentoPrices,
+  BentoSoon,
   BentoStickyCta,
 } from "./bento-closing";
-import { BentoGrid, BentoProblem, BentoStats } from "./bento-grid";
-import { BentoHeader } from "./bento-header";
-import { BentoHero } from "./bento-hero";
-import { BentoHowItWorks } from "./bento-how-it-works";
-import { BentoPricing } from "./bento-pricing";
-import { BentoApp, BentoComparison, BentoTestimonials } from "./bento-showcase";
+import { BentoGrid, BentoHero, BentoQuiz } from "./bento-hero";
 
-const spaceGrotesk = localFont({
-  src: [
-    {
-      path: "../../../assets/fonts/space-grotesk-latin-700.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-space-grotesk-local",
-});
+const NAV_LINKS = [
+  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#precos", label: "Preços" },
+  { href: "#perguntas", label: "Dúvidas" },
+];
 
-const manrope = localFont({
-  src: [
-    {
-      path: "../../../assets/fonts/manrope-latin-400.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-manrope-local",
-});
+const BentoHeader = () => (
+  <header className="sticky top-0 z-40 h-14 text-fg md:h-16">
+    <div className="site-header-pill">
+      <div className="bento-container flex w-full items-center justify-between gap-4">
+        <BrandLink />
+        <nav aria-label="Principal" className="hidden md:block">
+          <ul className="flex">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="inline-flex min-h-11 items-center px-3 font-semibold text-(--muted) text-sm hover:text-fg"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <PillLink href={COACH_HREF} variant="compact">
+          Acesso antecipado
+        </PillLink>
+      </div>
+    </div>
+  </header>
+);
 
 export const BentoPage = () => (
-  <div
-    data-theme="modelo-6"
-    className={`${spaceGrotesk.variable} ${manrope.variable} bg-base text-fg`}
-  >
+  <div id="topo" data-theme="modelo-6" className={`${manropeFont} bento-page`}>
     <SkipLink />
     <BentoHeader />
     <main id="conteudo">
       <BentoHero />
-      <BentoStats />
-      <BentoProblem />
-      <BentoHowItWorks />
-      <BentoApp />
+      <BentoQuiz />
       <BentoGrid />
-      <BentoComparison />
-      <BentoTestimonials />
-      <BentoPricing />
-      <BentoFaq />
-      <BentoFinalCta />
+      <BentoInkBand />
+      <BentoSoon />
+      <BentoPrices />
+      <BentoForm />
       <BentoStickyCta />
     </main>
     <script
