@@ -43,7 +43,7 @@ const FAQ_PICKS = [
   "Tem teste grátis?",
   "Quanto custa?",
   "Como atender mais alunos sem perder qualidade?",
-  "Se o aluno não terminar o treino, conta?",
+  "Como acompanho a frequência dos alunos?",
   "Meus dados e os dos meus alunos estão seguros?",
 ];
 

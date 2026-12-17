@@ -36,9 +36,9 @@ export const FAQ = [
       "Sim, você monta o treino por período e define séries, repetições e carga. Registro de série com progressão automática de carga está em breve.",
   },
   {
-    question: "Se o aluno não terminar o treino, conta?",
+    question: "Como acompanho a frequência dos alunos?",
     answer:
-      "Sim. O IronForge mede constância: todo treino registrado entra no histórico e no mapa de frequência do aluno.",
+      "No painel, com o mapa de frequência de cada aluno: quem treinou na semana, quem está sumido e o histórico de cada treino registrado.",
   },
   {
     question:
