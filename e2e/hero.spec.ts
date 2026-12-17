@@ -266,10 +266,13 @@ test("loads Space Grotesk and Manrope only on version C", async ({
     bentoFonts.filter((url) => url.includes("space_grotesk")),
   ).toHaveLength(1);
   expect(bentoFonts.filter((url) => url.includes("manrope"))).toHaveLength(1);
-  const isArchivo = (url: string) => /archivo/.test(url);
-  expect((await fontsOf("/")).filter(isArchivo)).toEqual([]);
-  expect((await fontsOf("/modelo-6/")).filter(isArchivo)).toEqual([]);
-  expect((await fontsOf("/modelo-1/")).filter(isArchivo)).toHaveLength(2);
+  const isUbuntu = (url: string) => /ubuntu/.test(url);
+  for (const route of ["/", "/modelo-4/", "/modelo-6/"]) {
+    expect((await fontsOf(route)).filter(isUbuntu), route).toEqual([]);
+  }
+  const verdeFonts = await fontsOf("/modelo-1/");
+  expect(verdeFonts.filter(isUbuntu)).toHaveLength(2);
+  expect(verdeFonts.filter((url) => /archivo/.test(url))).toEqual([]);
 });
 
 test("loads Figtree only on modelo-4", async ({ page }, testInfo) => {

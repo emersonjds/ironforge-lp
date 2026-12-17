@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { MonocromoPage } from "@/variants/monocromo/monocromo-page";
+import { VerdePage } from "@/variants/verde/verde-page";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   robots: { index: false, follow: false },
 };
 
-const Model1 = () => <MonocromoPage />;
+const Model1 = () => <VerdePage />;
 
 export default Model1;

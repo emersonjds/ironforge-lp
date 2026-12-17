@@ -72,7 +72,7 @@ describe("final CTA variant pages", () => {
     expect(render(<Model3 />).container.innerHTML).toBe(homeHtml);
   });
 
-  it("renders modelo-1 in the monochrome theme", () => {
+  it("renders modelo-1 in the verde theme", () => {
     const { container } = render(<Model1 />);
     expect(container.firstElementChild).toHaveAttribute(
       "data-theme",

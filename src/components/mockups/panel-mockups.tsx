@@ -87,6 +87,35 @@ export const StudentsMockup = () => (
   </PanelShell>
 );
 
+export const AssignMockup = () => (
+  <PanelShell
+    label="Ilustração do painel do personal: atribuição de um treino para a turma das 18h, 24 alunos marcados"
+    active="Alunos"
+    title="Atribuir treino"
+  >
+    <span className="w-fit rounded-full bg-(--mock-card) px-[0.8em] py-[0.3em] font-semibold">
+      Turma 18h · 24 alunos
+    </span>
+    <div className="overflow-hidden rounded-[0.7em] bg-(--mock-surface) shadow-sm">
+      {STUDENTS.map(([name, goal]) => (
+        <div
+          key={name}
+          className="flex items-center gap-[0.8em] border-(--mock-card) border-t px-[1em] py-[0.55em] first:border-t-0"
+        >
+          <span className="grid size-[1.2em] place-items-center rounded-[0.3em] bg-(--mock-primary) text-(--mock-on-primary) text-[0.8em]">
+            ✓
+          </span>
+          <span className="flex-1 font-semibold">{name}</span>
+          <span className="text-(--mock-muted)">{goal}</span>
+        </div>
+      ))}
+    </div>
+    <span className="mt-auto self-end rounded-[0.5em] bg-(--mock-primary) px-[1em] py-[0.5em] font-semibold text-(--mock-on-primary)">
+      Atribuir para 24 alunos
+    </span>
+  </PanelShell>
+);
+
 const DAYS = [
   [
     "Treino A",

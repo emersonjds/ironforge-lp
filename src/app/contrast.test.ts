@@ -85,40 +85,53 @@ describe("palette contrast (WCAG 2.x)", () => {
   );
 });
 
-const IRON_202 = readFileSync("docs/specs/IRON-202-six-templates.md", "utf8");
+describe("modelo-1 Verde contrast (IRON-205)", () => {
+  const block = CSS.match(/\[data-theme="modelo-1"\] \{([^}]*)\}/)?.[1] ?? "";
+  const token = (key: string) =>
+    block.match(new RegExp(`${key}: (#[0-9a-f]{6});`))?.[1] ?? "";
+  const LIME = "#c6f432";
+  const MINT = "#74c69d";
 
-describe.each([
-  { name: "modelo-1", column: 1, accentPair: ["--accent", "--bg"] },
-] as const)("$name contrast (IRON-202)", ({ name, column, accentPair }) => {
-  const tokens = Object.fromEntries(
-    IRON_202.split("\n")
-      .filter((line) => line.startsWith("| `--"))
-      .map((line) => {
-        const cells = line.split("|").slice(1, -1);
-        return [
-          cells[0].match(/--[a-z0-9-]+/)?.[0] ?? "",
-          cells[column].match(/#[0-9a-f]{6}/i)?.[0].toLowerCase() ?? "",
-        ];
-      }),
-  );
+  it("ships the brief palette", () => {
+    expect(token("--bg")).toBe("#ffffff");
+    expect(token("--surface")).toBe("#f3f8f1");
+    expect(token("--text")).toBe("#01160e");
+    expect(token("--muted")).toBe("#3c4d45");
+    expect(token("--primary")).toBe(LIME);
+    expect(token("--mock-chart-1")).toBe(MINT);
+    expect([LIME, MINT]).not.toContain(token("--mock-primary"));
+  });
 
   it("clears 4.5:1 on every text pair and 3:1 on the ring", () => {
-    for (const [foreground, background] of [...TEXT_PAIRS, accentPair]) {
+    for (const [foreground, background] of [
+      ["--text", "--bg"],
+      ["--text", "--surface"],
+      ["--muted", "--bg"],
+      ["--muted", "--surface"],
+      ["--on-primary", "--primary"],
+      ["--on-strong", "--strong"],
+      ["--mock-text", "--mock-card"],
+      ["--mock-text", "--mock-bg"],
+      ["--mock-muted", "--mock-card"],
+      ["--mock-muted", "--mock-surface"],
+      ["--mock-on-primary", "--mock-primary"],
+      ["--mock-on-chrome", "--mock-chrome"],
+    ]) {
       expect(
-        ratio(tokens[foreground], tokens[background]),
+        ratio(token(foreground), token(background)),
         `${foreground} on ${background}`,
       ).toBeGreaterThanOrEqual(4.5);
     }
-    expect(ratio(tokens["--ring"], tokens["--bg"])).toBeGreaterThanOrEqual(3);
+    expect(ratio(token("--ring"), token("--bg"))).toBeGreaterThanOrEqual(3);
   });
 
-  it("ships the spec tokens in its theme scope", () => {
-    const block =
-      CSS.match(new RegExp(`\\[data-theme="${name}"\\] \\{([^}]*)\\}`))?.[1] ??
-      "";
-    for (const [token, hex] of Object.entries(tokens)) {
-      expect(block, token).toContain(`${token}: ${hex};`);
+  it("never sets lime or mint as text on white", () => {
+    expect(ratio(LIME, "#ffffff")).toBeLessThan(4.5);
+    expect(ratio(MINT, "#ffffff")).toBeLessThan(4.5);
+    for (const text of ["--text", "--heading", "--muted", "--accent"]) {
+      expect([LIME, MINT], text).not.toContain(token(text));
     }
+    expect(ratio(LIME, token("--strong"))).toBeGreaterThanOrEqual(4.5);
   });
 });
 

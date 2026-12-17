@@ -103,7 +103,7 @@ const unfinishedReveals = () =>
         })
         .map((element) => element.textContent?.trim().slice(0, 30));
 
-const TWO_STEP_ROUTES = ["/", "/modelo-3/", "/modelo-4/"];
+const TWO_STEP_ROUTES = ["/", "/modelo-1/", "/modelo-3/", "/modelo-4/"];
 
 const stickyBarCovers = (page: Page) =>
   page.evaluate(() => {
