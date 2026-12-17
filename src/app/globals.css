@@ -832,6 +832,7 @@
 }
 
 [data-theme="modelo-1"] {
+  --mark: #4d7c0f;
   --bg: #ffffff;
   --surface: #f3f8f1;
   --card: #ffffff;
@@ -3707,4 +3708,8 @@
     opacity: 0;
     translate: 0 8px;
   }
+}
+
+.brand-mark {
+  color: var(--mark, var(--primary));
 }

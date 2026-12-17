@@ -18,7 +18,7 @@ vi.mock("next/font/local", () => ({
 }));
 
 describe("brand mark", () => {
-  it("draws the slanted I and F in the text colour, sized by height", () => {
+  it("draws the slanted I and F, sized by height", () => {
     const { container } = render(<IronForgeMark size={44} />);
     const svg = container.querySelector("svg");
     expect(svg).toHaveAttribute("viewBox", "0 0 170 88");
@@ -30,6 +30,16 @@ describe("brand mark", () => {
       expect(letter).toHaveAttribute("fill", "currentColor");
     }
     expect(svg?.querySelector("rect")).toBeNull();
+    expect(svg).toHaveClass("brand-mark");
+  });
+
+  it("paints the mark in the page accent, darker lime on Verde", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toMatch(
+      /\.brand-mark\s*{\s*color: var\(--mark, var\(--primary\)\);/,
+    );
+    const verde = css.slice(css.indexOf('[data-theme="modelo-1"] {'));
+    expect(verde.slice(0, verde.indexOf("}"))).toContain("--mark: #4d7c0f;");
   });
 
   it("links the header lockup to the top", () => {

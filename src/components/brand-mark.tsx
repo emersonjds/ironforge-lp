@@ -4,7 +4,7 @@ export const IronForgeMark = ({ size = 28 }: { size?: number }) => (
     viewBox="0 0 170 88"
     width={Math.round((size * 170) / 88)}
     height={size}
-    className="shrink-0"
+    className="brand-mark shrink-0"
   >
     <polygon points="0,88 27,88 55,0 28,0" fill="currentColor" />
     <polygon
