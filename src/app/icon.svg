@@ -4,31 +4,13 @@
   width="32"
   height="32"
   viewBox="0 0 32 32"
-  fill="none"
 >
-  <rect width="32" height="32" rx="6.66" fill="#1B4332" />
-  <polygon
-    points="16,3.2 27.08,9.6 27.08,22.4 16,28.8 4.92,22.4 4.92,9.6"
-    fill="none"
-    stroke="#FFFFFF"
-    stroke-width="2.3"
-    stroke-linejoin="round"
-  />
-  <rect
-    x="10.56"
-    y="14.64"
-    width="10.88"
-    height="2.72"
-    rx="0.8"
-    fill="#FFFFFF"
-  />
-  <rect x="9.2" y="11.84" width="2.72" height="8.32" rx="0.8" fill="#FFFFFF" />
-  <rect
-    x="20.08"
-    y="11.84"
-    width="2.72"
-    height="8.32"
-    rx="0.8"
-    fill="#FFFFFF"
-  />
+  <rect width="32" height="32" rx="7" fill="#111111" />
+  <g transform="translate(5 10.3) scale(0.1294)">
+    <polygon points="0,88 27,88 55,0 28,0" fill="#FFFFFF" />
+    <polygon
+      points="44,88 72,0 170,0 162,25 90,25 86.5,36 140,36 132,61 78.6,61 70,88"
+      fill="#FFFFFF"
+    />
+  </g>
 </svg>

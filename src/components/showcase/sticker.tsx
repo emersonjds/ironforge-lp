@@ -14,6 +14,7 @@ export const Sticker = ({
   className?: string;
 }) => (
   <span
+    data-sticker
     aria-hidden={decorative || undefined}
     style={{ rotate: `${rotate}deg` }}
     className={`inline-block rounded-xl px-3 py-2 font-bold text-sm ${
