@@ -107,8 +107,8 @@ export const VitrineHero = () => (
               viewBox="0 0 10 10"
               refX="5"
               refY="5"
-              markerWidth="5"
-              markerHeight="5"
+              markerWidth="8"
+              markerHeight="8"
               orient="auto-start-reverse"
             >
               <path d="M0 0 10 5 0 10z" />

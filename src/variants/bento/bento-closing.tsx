@@ -68,7 +68,7 @@ export const BentoSoon = () => (
 
 const FAQ_PICKS = [
   "Tem teste grátis?",
-  "Como acompanho a frequência dos alunos?",
+  "Quem paga: o personal ou o aluno?",
   "Tem dieta?",
   "Como acompanhar a frequência e evitar que o aluno abandone o treino?",
   "Quando as novidades chegam e como acompanho?",
@@ -120,6 +120,7 @@ export const BentoForm = () => (
     id="acesso-antecipado"
     aria-labelledby="acesso-titulo"
     className="bento-section"
+    data-layout="centered"
   >
     <div className="bento-container">
       <div className="bento-form-card">

@@ -1,6 +1,13 @@
 import { expect, type Page, test } from "@playwright/test";
 
-const ROUTES = ["/", "/modelo-1/", "/modelo-2/", "/modelo-4/", "/modelo-5/"];
+const ROUTES = [
+  "/",
+  "/modelo-1/",
+  "/modelo-2/",
+  "/modelo-4/",
+  "/modelo-5/",
+  "/modelo-6/",
+];
 
 const VIEWPORTS = [
   { width: 1024, height: 768 },
@@ -142,3 +149,44 @@ for (const route of ROUTES)
       expect(await scrollAndCollect(page)).toEqual([]);
     });
   }
+
+const findEmptyHalves = () => {
+  const CONTENT =
+    "h1, h2, h3, p, li, a, button, label, img, svg, form, figure, [data-device]";
+  const problems: string[] = [];
+  for (const section of document.querySelectorAll("section")) {
+    const box = section.getBoundingClientRect();
+    if (box.height <= 300 || section.closest('[data-layout="centered"]'))
+      continue;
+    const style = getComputedStyle(section);
+    const width =
+      box.width -
+      Number.parseFloat(style.paddingLeft) -
+      Number.parseFloat(style.paddingRight);
+    let left = Number.POSITIVE_INFINITY;
+    let right = Number.NEGATIVE_INFINITY;
+    for (const element of section.querySelectorAll(CONTENT)) {
+      const rect = element.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      left = Math.min(left, rect.left);
+      right = Math.max(right, rect.right);
+    }
+    const span = (right - left) / width;
+    if (span < 0.7)
+      problems.push(
+        `section "${section.textContent?.trim().slice(0, 30)}" spans ${Math.round(span * 100)}%`,
+      );
+  }
+  return problems;
+};
+
+for (const route of ROUTES)
+  test(`no section leaves an empty half on ${route} at 1280px`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop-1440", "sets its own size");
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(route);
+    expect(await page.evaluate(findEmptyHalves)).toEqual([]);
+  });
