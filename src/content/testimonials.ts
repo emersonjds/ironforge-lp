@@ -27,6 +27,6 @@ export const TESTIMONIALS = [
     students: 140,
     stat: "140 alunos numa única lista",
     quote:
-      "Aluno que não termina o treino ainda conta o dia. A turma continua voltando e eu paro de cobrar por mensagem.",
+      "Vejo no painel quem treinou na semana e quem sumiu. A turma continua voltando e eu paro de cobrar por mensagem.",
   },
 ];

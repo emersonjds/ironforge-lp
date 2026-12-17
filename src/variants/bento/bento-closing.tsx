@@ -68,7 +68,7 @@ export const BentoSoon = () => (
 
 const FAQ_PICKS = [
   "Tem teste grátis?",
-  "Se o aluno não terminar o treino, conta?",
+  "Como acompanho a frequência dos alunos?",
   "Tem dieta?",
   "Como acompanhar a frequência e evitar que o aluno abandone o treino?",
   "Quando as novidades chegam e como acompanho?",

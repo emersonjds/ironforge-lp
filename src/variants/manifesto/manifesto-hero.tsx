@@ -86,7 +86,7 @@ export const ManifestoHero = () => (
           </div>
         </div>
         <Sticker rotate={-4} className="manifesto-sticker-today">
-          Treino de hoje
+          Treino do dia no app
         </Sticker>
         <Sticker rotate={3} className="manifesto-sticker-partial">
           Frequência de cada aluno
@@ -103,50 +103,60 @@ export const ManifestoHero = () => (
   </section>
 );
 
-const Crop = ({ children }: { children: ReactNode }) => (
-  <div aria-hidden="true" className="statement-crop">
-    {children}
+const Phone = ({ children }: { children: ReactNode }) => (
+  <div className="statement-phone">
+    <IphoneFrame>{children}</IphoneFrame>
   </div>
 );
 
 const STATEMENTS: {
   not: string;
   is: string;
-  crop: ReactNode;
+  screen: ReactNode;
+  caption?: string;
   extra?: ReactNode;
 }[] = [
   {
-    not: "Não é planilha copiada aluno por aluno.",
-    is: "ficha com periodização por blocos, montada uma vez.",
-    crop: <PlanBuilderMockup />,
+    not: "Não é copiar a planilha para cada aluno.",
+    is: "montar uma vez e atribuir a vários alunos.",
+    screen: <PlanBuilderMockup />,
   },
   {
     not: "Não é PDF perdido na conversa.",
-    is: "o treino do dia no app do aluno, com vídeo em cada exercício.",
-    crop: <AppHomeMockup />,
+    is: "o treino do dia no app, com vídeo.",
+    screen: (
+      <Phone>
+        <AppHomeMockup />
+      </Phone>
+    ),
     extra: (
       <p className="statement-tag">Registro de série em um toque · em breve</p>
     ),
   },
   {
-    not: "Não é uma mensagem para cada aluno.",
-    is: "uma atribuição só para a turma inteira.",
-    crop: <AssignMockup />,
+    not: "Não é mandar uma mensagem para cada aluno.",
+    is: "atribuir à turma inteira de uma vez.",
+    screen: <AssignMockup />,
     extra: <p className="statement-tag">No plano Pro.</p>,
   },
   {
     not: "Não é descobrir só depois que o aluno sumiu.",
     is: "ver a frequência de cada aluno no painel.",
-    crop: <ProgressMockup />,
+    screen: (
+      <Phone>
+        <ProgressMockup />
+      </Phone>
+    ),
   },
   {
-    not: "Não é mais uma conta para o aluno pagar.",
-    is: "grátis para ele. Quem assina é você.",
-    crop: (
-      <p className="grid h-full place-content-center bg-white font-bold text-3xl text-fg tabular-nums">
-        Aluno: R$ 0
-      </p>
+    not: "Não é mais uma mensalidade para o aluno.",
+    is: "grátis para o aluno. Quem assina é você.",
+    screen: (
+      <Phone>
+        <AppHomeMockup />
+      </Phone>
     ),
+    caption: "Grátis para o aluno",
   },
 ];
 
@@ -174,7 +184,14 @@ export const ManifestoStatements = () => (
               </p>
               {statement.extra}
             </div>
-            <Crop>{statement.crop}</Crop>
+            <figure className="statement-screen">
+              {statement.screen}
+              {statement.caption && (
+                <figcaption className="statement-tag mt-4">
+                  {statement.caption}
+                </figcaption>
+              )}
+            </figure>
           </li>
         ))}
         <li className="statement statement-last">
@@ -182,18 +199,14 @@ export const ManifestoStatements = () => (
             <p className="font-bold text-(--muted) text-[13px] tabular-nums">
               6/6
             </p>
-            <p className="statement-not">Não é mais um app de treino.</p>
+            <p className="statement-not">Não é só um app de treino.</p>
             <p className="statement-is">
-              <span aria-hidden="true" className="statement-e">
-                É
-              </span>
-              <span className="sr-only">É IronForge.</span>
+              <span className="statement-e">É</span> o seu painel e o app do
+              aluno, juntos.
             </p>
-          </div>
-          <div className="manifesto-bigmark">
-            <BigWordmark />
-          </div>
-          <div className="mt-6">
+            <div className="manifesto-bigmark">
+              <BigWordmark />
+            </div>
             <PrimaryCta slot="statement" />
           </div>
         </li>

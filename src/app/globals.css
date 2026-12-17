@@ -2345,19 +2345,20 @@
     translate: -62% 0;
     rotate: -7deg;
     transform-origin: bottom center;
+    filter: grayscale(1);
   }
 
   & .manifesto-sticker-today {
     position: absolute;
     z-index: 3;
-    top: 18px;
-    right: 150px;
+    top: 130px;
+    left: 0;
   }
 
   & .manifesto-sticker-partial {
     position: absolute;
     z-index: 3;
-    top: 150px;
+    top: 190px;
     left: 0;
   }
 
@@ -2388,8 +2389,8 @@
   & .statement-is {
     max-width: 20ch;
     color: var(--text);
-    font-size: clamp(2rem, 1.2rem + 3.6vw, 4.25rem);
-    line-height: 1.05;
+    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.5rem);
+    line-height: 1.08;
     font-weight: 700;
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -2421,22 +2422,34 @@
     font-weight: 700;
   }
 
-  & .statement-crop {
-    height: 140px;
-    margin-top: 24px;
-    overflow: clip;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: var(--surface);
-    font-size: 11px;
+  & .statement-screen {
+    display: grid;
+    justify-items: center;
+    margin-top: 32px;
+
+    & > .mockup {
+      width: 100%;
+      overflow: clip;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 12px;
+    }
+  }
+
+  & .statement-screen > figcaption {
+    justify-self: center;
+  }
+
+  & .statement-phone {
+    width: min(100%, 240px);
   }
 
   & .manifesto-bigmark {
-    margin-top: 16px;
-    overflow-x: clip;
+    container-type: inline-size;
+    margin-block: 8px 16px;
 
     & > p {
-      font-weight: 700;
+      font-size: 15cqi;
       white-space: nowrap;
     }
   }
@@ -2584,10 +2597,6 @@
   }
 
   @media (min-width: 1024px) {
-    & .manifesto-bigmark > p {
-      font-size: min(15vw, 216px);
-    }
-
     & .manifesto-container {
       padding-inline: 40px;
     }
@@ -2603,24 +2612,24 @@
     }
 
     & .manifesto-front {
-      width: 300px;
+      width: clamp(240px, 22vw, 300px);
     }
 
     & .manifesto-back {
       top: -32px;
-      right: 96px;
-      width: 270px;
+      right: clamp(72px, 7vw, 96px);
+      width: clamp(210px, 19vw, 270px);
       translate: 0 0;
     }
 
     & .manifesto-sticker-today {
-      top: 40px;
-      right: 230px;
+      top: 300px;
+      left: -24px;
     }
 
     & .manifesto-sticker-partial {
-      top: 320px;
-      left: -24px;
+      top: 380px;
+      left: -8px;
     }
 
     & .manifesto-sticker-soon {
@@ -2635,20 +2644,21 @@
       padding-block: 64px;
     }
 
-    & .statement-text {
-      grid-column: 1 / span 8;
+    & .statement {
+      align-items: center;
     }
 
-    & .statement-crop {
-      grid-column: 9 / span 4;
-      width: 280px;
-      height: 180px;
-      margin-top: 28px;
-      justify-self: end;
+    & .statement-text {
+      grid-column: 1 / span 7;
+    }
+
+    & .statement-screen {
+      grid-column: 8 / span 5;
+      margin-top: 0;
     }
 
     & .statement-last > * {
-      grid-column: 1 / -1;
+      grid-column: 1 / span 8;
     }
 
     & .marquee-grid {
