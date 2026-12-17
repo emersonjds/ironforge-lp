@@ -3652,6 +3652,11 @@
 
     & main:has(#sem:not(:checked)) [data-state="sem"],
     & main:has(#com:not(:checked)) [data-state="com"] {
+      visibility: hidden;
+    }
+
+    & main:has(#sem:not(:checked)) .ba-section [data-state="sem"],
+    & main:has(#com:not(:checked)) .ba-section [data-state="com"] {
       display: none;
     }
 
