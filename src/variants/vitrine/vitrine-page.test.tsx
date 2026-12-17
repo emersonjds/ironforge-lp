@@ -138,6 +138,50 @@ describe("VitrinePage", () => {
     );
   });
 
+  it("points the hero connector at the phone with an arrowhead", () => {
+    render(<VitrinePage />);
+    const path = document.querySelector(".vitrine-connector path");
+    expect(path?.getAttribute("marker-end")).toBe("url(#vitrine-arrowhead)");
+    expect(document.getElementById("vitrine-arrowhead")?.tagName).toBe(
+      "marker",
+    );
+  });
+
+  it("lays each pair out as panel, arrow, phone with captions under screens", () => {
+    render(<VitrinePage />);
+    const pairs = document.querySelectorAll(".vitrine-pair");
+    expect(pairs).toHaveLength(3);
+    for (const pair of pairs) {
+      expect(
+        [...pair.children].map(
+          (child) => child.getAttribute("class")?.split(" ")[0],
+        ),
+      ).toEqual([
+        "vitrine-pair-trainer",
+        "vitrine-arrow",
+        "vitrine-pair-student",
+      ]);
+    }
+    const css = readFileSync("src/app/globals.css", "utf8");
+    const scope = css.slice(css.indexOf('[data-theme="modelo-4"] {'));
+    expect(scope).toMatch(
+      /\.vitrine-pair \{[^}]*grid-template-columns: minmax\(0, 55fr\) auto minmax\(0, 45fr\)/,
+    );
+  });
+
+  it("splits the calculator band into question and result columns", () => {
+    render(<VitrinePage />);
+    const band = document.getElementById("precos") as HTMLElement;
+    const result = band.querySelector(".calc-result") as HTMLElement;
+    expect(result).not.toBeNull();
+    expect(result.querySelector("[data-cta=calculator]")).not.toBeNull();
+    for (const row of result.querySelectorAll(".calc-row")) {
+      expect(row.querySelectorAll(".calc-figures > .calc-figure")).toHaveLength(
+        2,
+      );
+    }
+  });
+
   it("keeps the lead form two-step", () => {
     render(<VitrinePage />);
     const form = document.getElementById("acesso-antecipado") as HTMLElement;

@@ -102,9 +102,9 @@ export const VitrineProof = () => (
         <ul className="mt-8 grid gap-6 border-line border-t pt-8 md:grid-cols-2">
           {TESTIMONIALS.filter((person) => PHOTOS[person.name]).map(
             (person) => (
-              <li key={person.name}>
+              <li key={person.name} className="flex flex-col">
                 <blockquote className="text-fg">“{person.quote}”</blockquote>
-                <div className="mt-4 flex items-center gap-3">
+                <div className="mt-auto flex items-center gap-3 pt-4">
                   {/* biome-ignore lint/performance/noImgElement: static export, committed webp */}
                   <img
                     src={`/photos/vitrine/${PHOTOS[person.name]}-480.webp`}
@@ -115,7 +115,7 @@ export const VitrineProof = () => (
                     decoding="async"
                     className="size-16 rounded-full object-cover"
                   />
-                  <p className="grid text-sm">
+                  <p className="grid min-h-[3lh] content-start text-sm">
                     <span className="font-bold text-fg">{person.name}</span>
                     <span className="text-(--muted)">
                       {person.role} · depoimento de exemplo

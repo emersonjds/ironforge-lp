@@ -15,7 +15,7 @@ export const VitrineCalculator = () => (
     className="vitrine-band vitrine-section calc"
   >
     <div className="vitrine-container grid gap-8 lg:grid-cols-12 lg:gap-x-10">
-      <div className="lg:col-span-4">
+      <div className="lg:col-span-5">
         <h2 id="calculadora-titulo" className="vitrine-h2 max-w-[22ch]">
           Quanto custa por aluno{" "}
           <span className="vitrine-underline">na sua carteira?</span>
@@ -41,23 +41,25 @@ export const VitrineCalculator = () => (
           </div>
         </fieldset>
       </div>
-      <div className="lg:col-span-7 lg:col-start-6">
+      <div className="calc-result lg:col-span-7">
         <div aria-live="polite" className="calc-results">
           {ROWS.map((row) => (
             <div key={row.students} data-n={row.students} className="calc-row">
-              <p className="calc-figure">
-                <strong>{row.essencial}</strong>
-                <span>por aluno no Essencial</span>
-              </p>
-              <p className="calc-figure">
-                <strong>{row.time}</strong>
-                <span>por semana sem mandar ficha*</span>
-              </p>
-              <p className="col-span-full font-semibold text-sm">
+              <div className="calc-figures">
+                <p className="calc-figure">
+                  <strong>{row.essencial}</strong>
+                  <span>por aluno no Essencial</span>
+                </p>
+                <p className="calc-figure">
+                  <strong>{row.time}</strong>
+                  <span>por semana sem mandar ficha*</span>
+                </p>
+              </div>
+              <p className="font-semibold text-sm">
                 Pro: {row.pro} por aluno · {row.students} mensagens de ficha
                 evitadas por semana*
               </p>
-              <p className="col-span-full text-lg">
+              <p className="text-lg">
                 Com {row.students} alunos, o IronForge sai a partir de{" "}
                 {row.essencial} por aluno no mês.
               </p>
@@ -89,7 +91,7 @@ export const VitrineCalculator = () => (
           Preço por aluno = mensalidade ÷ alunos. *Exemplo: 1 envio de ficha por
           aluno por semana, 2 min cada. Placeholder para aprovação.
         </p>
-        <div className="vitrine-invert mt-6 flex lg:justify-end">
+        <div className="vitrine-invert mt-6">
           <PrimaryCta slot="calculator" />
         </div>
       </div>

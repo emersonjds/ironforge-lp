@@ -64,9 +64,9 @@ Monte a ficha uma vez e atribua de uma só vez para todos os alunos do mesmo blo
 
 Sim, você monta o treino por período e define séries, repetições e carga. Registro de série com progressão automática de carga está em breve.
 
-### Se o aluno não terminar o treino, conta?
+### Como acompanho a frequência dos alunos?
 
-Sim. O IronForge mede constância: todo treino registrado entra no histórico e no mapa de frequência do aluno.
+No painel, com o mapa de frequência de cada aluno: quem treinou na semana, quem está sumido e o histórico de cada treino registrado.
 
 ### Como acompanhar a frequência e evitar que o aluno abandone o treino?
 
