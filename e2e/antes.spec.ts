@@ -33,7 +33,9 @@ for (const viewport of VIEWPORTS)
       if (!box || !mark) return 999;
       const range = document.createRange();
       range.selectNodeContents(mark);
-      return range.getBoundingClientRect().right - box.getBoundingClientRect().right;
+      return (
+        range.getBoundingClientRect().right - box.getBoundingClientRect().right
+      );
     });
     expect(overflow).toBeLessThanOrEqual(0);
   });
