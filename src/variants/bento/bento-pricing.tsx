@@ -1,9 +1,27 @@
 import { Reveal } from "@/components/motion/reveal";
 import { SectionWrapper } from "@/components/section-wrapper";
-import { NETWORK_PLAN, PLAN_COLUMNS, PLANS } from "@/content/product";
-import { planGroups } from "@/variants/nuvem/nuvem-pricing";
+import {
+  NETWORK_PLAN,
+  PLAN_COLUMNS,
+  PLAN_COMPARISON,
+  PLANS,
+} from "@/content/product";
 import { BentoHeading } from "./bento-heading";
 import { BentoCheck } from "./bento-showcase";
+
+const planGroups = () => {
+  const groups = new Map<
+    string,
+    { features: string[]; values: readonly string[] }
+  >();
+  for (const [feature, ...values] of PLAN_COMPARISON) {
+    const key = values.join();
+    const group = groups.get(key);
+    if (group) group.features.push(feature);
+    else groups.set(key, { features: [feature], values });
+  }
+  return [...groups.values()];
+};
 
 const BILLING = [
   { id: "cobranca-mensal", label: "Mensal" },
