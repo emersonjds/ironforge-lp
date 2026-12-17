@@ -2298,7 +2298,7 @@
   --mock-bg: #ffffff;
   --mock-surface: #f4f4f5;
   --mock-card: #ffffff;
-  --mock-primary: #e11d48;
+  --mock-primary: #9f1239;
   --mock-on-primary: #ffffff;
   --mock-text: #18181b;
   --mock-muted: #52525b;
@@ -2484,11 +2484,13 @@
 
   & .marquee-grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
   & .marquee-row {
     display: flex;
+    min-width: 0;
     min-height: 72px;
     align-items: center;
     overflow: clip;
@@ -2516,6 +2518,7 @@
     display: inline-flex;
     gap: 0.5em;
     padding-right: 0.5em;
+    background: var(--bg);
     color: var(--text);
     font-size: 20px;
     font-weight: 700;
@@ -2676,7 +2679,7 @@
     }
 
     & .marquee-grid {
-      grid-template-columns: 2fr 8fr 2fr;
+      grid-template-columns: 2fr minmax(0, 8fr) 2fr;
       align-items: center;
       gap: 24px;
     }
@@ -2739,8 +2742,20 @@
         animation-range: entry 10% cover 30%;
       }
 
-      & .statement-is {
+      & :is(.statement-is, .statement-tag) {
         animation: manifesto-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 25% cover 45%;
+      }
+
+      & .statement-last .statement-not {
+        animation: manifesto-fade linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+      }
+
+      & :is(.manifesto-bigmark, .statement-last .statement-is) {
+        animation: manifesto-fade linear both;
         animation-timeline: view();
         animation-range: entry 25% cover 45%;
       }
@@ -2781,8 +2796,14 @@
 
 @keyframes manifesto-reveal {
   from {
-    opacity: 0.12;
+    opacity: 0;
     translate: 0 24px;
+  }
+}
+
+@keyframes manifesto-fade {
+  from {
+    opacity: 0;
   }
 }
 
