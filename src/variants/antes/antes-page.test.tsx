@@ -10,27 +10,22 @@ vi.mock("next/font/local", () => ({
 
 const SECTION_TITLES = [
   "Mesmos alunos. Outra semana.",
-  "A ficha da semana para todos os alunos.",
-  "O aluno que sumiu sem ninguém perceber.",
+  "A ficha da semana para todos de uma vez.",
+  "Quem parou de treinar você vê no painel.",
   "Frequência e constância de cada aluno, à vista.",
-  "O que muda, com nota de rodapé.",
+  "O que muda no seu dia a dia.",
   "Planos e dúvidas frequentes",
   "Fique com o “com”. 30 dias para comparar.",
 ];
 
 const STATS = [
-  ["1h20", "1", "por semana de volta, com 40 alunos"],
+  ["1h20", "por semana a menos enviando ficha, com 40 alunos (estimativa)"],
   [
     "1",
-    "2",
-    "atribuição para a turma inteira, em vez de uma mensagem por aluno",
+    "atribuição para a turma inteira, no lugar de uma mensagem por aluno (plano Pro)",
   ],
-  ["200+", "3", "alunos de um personal no piloto"],
-  [
-    "82%",
-    "4",
-    "dos treinos começados terminam registrados, inteiros ou parciais",
-  ],
+  ["200+", "alunos de um personal no piloto, dez/2026"],
+  ["30", "dias grátis, sem cartão"],
 ];
 
 describe("AntesPage", () => {
@@ -124,32 +119,34 @@ describe("AntesPage", () => {
     }
   });
 
-  it("shows four footnoted stats and the notes list", () => {
+  it("shows four stats with plain captions and no footnotes", () => {
     render(<AntesPage />);
     const items = document.querySelectorAll(".ba-stats > li");
     expect(items).toHaveLength(4);
     items.forEach((item, index) => {
-      const [value, note, label] = STATS[index];
-      const ref = within(item as HTMLElement).getByRole("link", {
-        name: `Nota ${note}`,
-      });
-      expect(ref).toHaveAttribute("href", `#nota-${note}`);
-      expect(ref).toHaveAttribute("id", `ref-${note}`);
-      expect(ref.closest("sup")).not.toBeNull();
-      expect(item).toHaveTextContent(`${value}${note}`);
-      expect(item).toHaveTextContent(label);
+      const [value, label] = STATS[index];
+      expect(item).toHaveTextContent(`${value}${label}`);
     });
-    const notes = screen.getByRole("heading", { name: "Notas" })
-      .nextElementSibling as HTMLElement;
-    const noteItems = within(notes).getAllByRole("listitem");
-    expect(noteItems).toHaveLength(4);
-    noteItems.forEach((item, index) => {
-      expect(item).toHaveAttribute("id", `nota-${index + 1}`);
-      expect(
-        within(item).getByRole("link", { name: "Voltar ao número" }),
-      ).toHaveAttribute("href", `#ref-${index + 1}`);
-    });
-    expect(noteItems[3]).toHaveTextContent("Placeholder para aprovação.");
+    expect(document.querySelector("sup")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Notas" })).toBeNull();
+    expect(document.body).not.toHaveTextContent("82%");
+  });
+
+  it("never leads with the half-workout message", () => {
+    render(<AntesPage />);
+    expect(document.body.textContent).not.toMatch(
+      /treino pela metade|parcial conta|treino parcial|inteiros ou parciais|encerra o treino quando/i,
+    );
+  });
+
+  it("hangs the unread sticker above the phone, off the screen header", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    const scope = css.slice(css.indexOf('[data-theme="modelo-5"] {'));
+    const rules = [...scope.matchAll(/\.ba-sticker-sem \{([^}]*)\}/g)];
+    expect(rules.length).toBeGreaterThan(0);
+    for (const [, body] of rules) {
+      expect(body).not.toMatch(/top: \d/);
+    }
   });
 
   it("only uses pill-shaped buttons and links", () => {
