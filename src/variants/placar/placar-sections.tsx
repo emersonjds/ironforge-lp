@@ -58,7 +58,7 @@ const PrimaryCta = ({
 export const PlacarHeader = () => (
   <header className="sticky top-0 z-40 h-14 text-fg md:h-16">
     <div className="site-header-pill">
-      <div className="placar-container flex w-full items-center justify-between gap-4">
+      <div className="placar-container flex w-full items-center justify-between gap-2">
         <BrandLink />
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex">
@@ -96,7 +96,7 @@ export const PlacarHero = () => (
       </p>
       <h1
         id="hero-titulo"
-        className="placar-h1 mt-3 max-w-[18ch] text-balance text-fg"
+        className="placar-h1 mt-2 max-w-[18ch] text-balance text-fg"
       >
         Sua ficha chega para <span className="text-accent">200 alunos</span>{" "}
         numa atribuição só.
@@ -113,7 +113,7 @@ export const PlacarHero = () => (
         </div>
       </div>
     </div>
-    <div className="placar-fan-band mt-4 lg:mt-0">
+    <div className="placar-fan-band mt-2 lg:mt-0">
       <div className="hero-crop">
         <div className="hero-phone relative">
           <PhoneFan />

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { IphoneFrame } from "../iphone-frame";
 import {
   AppHomeMockup,
   ProgressMockup,
@@ -13,21 +14,16 @@ const SIDE =
 
 export const PhoneFan = ({
   left = { label: "Gráfico de progresso de carga", screen: <ProgressMockup /> },
-  centre = {
-    label: "Treino de hoje no app do aluno",
-    screen: <AppHomeMockup />,
-  },
+  centre = <AppHomeMockup />,
   right = { label: "Treino em execução com vídeo", screen: <WorkoutMockup /> },
 }: {
   left?: Screen;
-  centre?: Screen;
+  centre?: ReactNode;
   right?: Screen;
 }) => (
   <div className="relative mx-auto flex w-full justify-center lg:w-[640px]">
-    <div data-fan="centre" className="relative z-[3]">
-      <Phone label={centre.label} className="w-[216px] lg:w-[300px]">
-        {centre.screen}
-      </Phone>
+    <div data-fan="centre" className="relative z-[3] w-[216px] lg:w-[300px]">
+      <IphoneFrame>{centre}</IphoneFrame>
     </div>
     <div
       data-fan="left"

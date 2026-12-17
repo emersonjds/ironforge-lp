@@ -12,7 +12,9 @@ export const Phone = ({
 }) => (
   <div role="img" aria-label={label} className={className}>
     <IphoneFrame>
-      <div aria-hidden="true">{children}</div>
+      <div aria-hidden="true" className="h-full">
+        {children}
+      </div>
     </IphoneFrame>
   </div>
 );
