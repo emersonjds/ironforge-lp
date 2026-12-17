@@ -2133,8 +2133,12 @@
 
   & .vitrine-wordmark-mark {
     display: inline-flex;
-    width: 0.7em;
-    height: 0.7em;
+    height: 0.62em;
+
+    & > svg {
+      width: auto;
+      height: 100%;
+    }
     margin-right: 0.06em;
 
     & svg {

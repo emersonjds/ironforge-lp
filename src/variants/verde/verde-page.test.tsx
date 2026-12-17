@@ -61,7 +61,7 @@ describe("VerdePage", () => {
     expect(
       within(header).getByRole("link", { name: "IronForge, início" }),
     ).toHaveAttribute("href", "#topo");
-    expect(header.querySelector("svg rect")).not.toBeNull();
+    expect(header.querySelector("svg polygon")).not.toBeNull();
     expect(
       within(header).getByRole("link", { name: "Acesso antecipado" }),
     ).toHaveAttribute("href", "#acesso-antecipado");

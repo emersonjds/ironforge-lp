@@ -194,7 +194,7 @@ export const VerdeForm = () => (
         </div>
       </div>
       <div className="verde-mark verde-wordmark lg:col-span-7">
-        <BigWordmark tile="var(--strong)" />
+        <BigWordmark />
       </div>
     </div>
   </section>
