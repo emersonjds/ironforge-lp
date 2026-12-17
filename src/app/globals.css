@@ -1279,7 +1279,7 @@
   & .bento-hero-grid {
     display: grid;
     grid-template-areas: "text" "tile" "more";
-    gap: 20px;
+    gap: 8px;
   }
 
   & .bento-hero-text {
@@ -1302,7 +1302,7 @@
   & .bento-hero-tile .hero-crop {
     width: 216px;
     height: auto;
-    margin: 40px auto 0;
+    margin: 0 auto;
     overflow: visible;
     mask-image: none;
   }
@@ -1601,8 +1601,29 @@
   }
 
   & .bento-form-card {
+    --text: #ffffff;
+    --muted: #ffffff;
+    --ring: #ffffff;
     max-width: 560px;
     margin-inline: auto;
+    padding: 24px 16px;
+    border-radius: 32px;
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  & .bento-form-card label.bg-white:not(:has(:checked)) {
+    background: transparent;
+    color: #ffffff;
+  }
+
+  & .bento-form-card .bento-h2 span {
+    text-decoration: underline 4px #b9aaff;
+    text-underline-offset: 6px;
+  }
+
+  & .bento-wordmark p {
+    font-size: min(15vw, 176px);
   }
 
   & [data-slot="lead-form"] :is(button, label) {
@@ -1627,6 +1648,25 @@
     width: 100%;
   }
 
+  @media (min-width: 768px) {
+    & .bento-hero-grid {
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-areas:
+        "text text text text text text text tile tile tile tile tile"
+        "more more more more more more more tile tile tile tile tile";
+      grid-template-rows: auto 1fr;
+      column-gap: 24px;
+    }
+
+    & .bento-hero-tile {
+      height: 420px;
+    }
+
+    & .bento-hero-tile .hero-crop {
+      margin-top: 56px;
+    }
+  }
+
   @media (min-width: 1024px) {
     & .bento-container {
       padding-inline: 40px;
@@ -1634,15 +1674,6 @@
 
     & .bento-hero {
       padding-top: 48px;
-    }
-
-    & .bento-hero-grid {
-      grid-template-columns: repeat(12, 1fr);
-      grid-template-areas:
-        "text text text text text text text tile tile tile tile tile"
-        "more more more more more more more tile tile tile tile tile";
-      grid-template-rows: auto 1fr;
-      column-gap: 32px;
     }
 
     & .bento-hero-tile {
@@ -1735,6 +1766,10 @@
     & .bento-ink-phone-frame {
       width: 260px;
       height: 440px;
+    }
+
+    & .bento-form-card {
+      padding: 48px 40px;
     }
 
     & .bento-prices {

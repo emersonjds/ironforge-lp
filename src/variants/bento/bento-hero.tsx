@@ -51,7 +51,7 @@ export const BentoHero = () => (
         <p className="mt-4 hidden max-w-[60ch] text-(--muted) text-lg lg:block">
           {HERO_SUB}
         </p>
-        <div className="mt-5 flex flex-col gap-2 md:flex-row md:items-start">
+        <div className="mt-4 flex flex-col gap-2 md:flex-row md:flex-wrap md:items-start">
           <PrimaryCta slot="hero" />
           <PillLink href="#diagnostico" variant="secondary">
             Ver como funciona

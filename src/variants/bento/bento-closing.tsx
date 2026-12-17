@@ -152,8 +152,7 @@ export const BentoForm = () => (
     <div className="bento-container">
       <div className="bento-form-card">
         <h2 id="acesso-titulo" className="bento-h2 max-w-[22ch] text-fg">
-          Marcou alguma?{" "}
-          <span className="text-primary">Comece pelo acesso antecipado.</span>
+          Marcou alguma? <span>Comece pelo acesso antecipado.</span>
         </h2>
         <p className="mt-3 mb-6 text-(--muted) text-lg">
           Nome, e-mail e quantos alunos você atende. Só isso.
@@ -173,7 +172,7 @@ const LEGAL_LINKS = [
 
 export const BentoFooter = () => (
   <footer className="border-line border-t">
-    <div className="bento-container overflow-x-clip pt-10">
+    <div className="bento-container bento-wordmark overflow-x-clip pt-10">
       <BigWordmark />
     </div>
     <div className="bento-container flex flex-col gap-4 py-10 md:flex-row md:items-center md:justify-between">
