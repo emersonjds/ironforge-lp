@@ -153,8 +153,14 @@ describe("VitrinePage", () => {
     expect(pairs).toHaveLength(3);
     for (const pair of pairs) {
       expect(
-        [...pair.children].map((child) => child.getAttribute("class")?.split(" ")[0]),
-      ).toEqual(["vitrine-pair-trainer", "vitrine-arrow", "vitrine-pair-student"]);
+        [...pair.children].map(
+          (child) => child.getAttribute("class")?.split(" ")[0],
+        ),
+      ).toEqual([
+        "vitrine-pair-trainer",
+        "vitrine-arrow",
+        "vitrine-pair-student",
+      ]);
     }
     const css = readFileSync("src/app/globals.css", "utf8");
     const scope = css.slice(css.indexOf('[data-theme="modelo-4"] {'));
