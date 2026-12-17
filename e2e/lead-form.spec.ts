@@ -131,7 +131,7 @@ test("has no axe violation and no console error with the form", async ({
   expect(problems).toEqual([]);
 });
 
-for (const route of ["/modelo-4/", "/modelo-6/"]) {
+for (const route of ["/modelo-2/", "/modelo-4/", "/modelo-6/"]) {
   test(`walks ${route} with the keyboard and blocks step 1 until it is valid`, async ({
     page,
   }) => {
@@ -175,7 +175,13 @@ for (const route of ["/modelo-4/", "/modelo-6/"]) {
   });
 }
 
-for (const route of ["/", "/modelo-6/", "/modelo-1/", "/modelo-4/"]) {
+for (const route of [
+  "/",
+  "/modelo-6/",
+  "/modelo-1/",
+  "/modelo-4/",
+  "/modelo-2/",
+]) {
   test(`has no axe violation and no console error on ${route}`, async ({
     page,
   }) => {

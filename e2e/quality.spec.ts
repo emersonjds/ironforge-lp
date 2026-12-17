@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 
 for (const path of [
   "/",
+  "/modelo-2/",
   "/modelo-4/",
   "/modelo-6/",
   "/modelo-3/",
@@ -17,6 +18,7 @@ for (const path of [
 
 for (const path of [
   "/",
+  "/modelo-2/",
   "/modelo-4/",
   "/modelo-6/",
   "/modelo-3/",
