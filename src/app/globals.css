@@ -1476,7 +1476,7 @@
 
   & .bento-blocks {
     display: grid;
-    grid-template-columns: 3fr 4fr 2fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 4px;
     font-size: 13px;
     font-weight: 700;
