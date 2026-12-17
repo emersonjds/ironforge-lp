@@ -2931,10 +2931,6 @@
     padding-top: 8px;
   }
 
-  & .placar-board-phone {
-    display: none;
-  }
-
   & .placar-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -3111,7 +3107,7 @@
 
     & .placar-hero {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: center;
       max-width: 1200px;
       margin-inline: auto;
@@ -3126,12 +3122,12 @@
       height: auto;
     }
 
-    & .placar-board-phone {
-      display: block;
-      position: absolute;
-      top: -120px;
-      right: 40px;
-      width: 200px;
+    & .hero-phone > :first-child {
+      width: 100%;
+    }
+
+    & .hero-phone [data-fan] {
+      width: min(18vw, 230px);
     }
 
     & .placar-row {
@@ -3155,7 +3151,7 @@
     }
 
     & .placar-row-final .placar-ironforge {
-      font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+      font-size: clamp(2.5rem, 3.5vw, 3.5rem);
       line-height: 0.9;
     }
 
