@@ -430,6 +430,7 @@ export const PlacarForm = () => (
       id="acesso-antecipado"
       aria-labelledby="acesso-titulo"
       className="placar-section bg-surface"
+      data-layout="centered"
     >
       <div className="placar-container">
         <div className="placar-form-card mx-auto">
