@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { SkipLink } from "@/components/skip-link";
 import { structuredDataJson } from "@/content/structured-data";
 import {
   NuvemFaq,
@@ -47,6 +48,7 @@ export const NuvemPage = () => (
     data-theme="modelo-2"
     className={`${instrumentSerif.variable} ${instrumentSans.variable} bg-base`}
   >
+    <SkipLink />
     <NuvemHeader />
     <main id="conteudo">
       <NuvemHero />

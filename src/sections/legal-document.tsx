@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { placarFonts } from "@/components/placar-fonts";
 import { SectionWrapper } from "@/components/section-wrapper";
+import { SkipLink } from "@/components/skip-link";
 import { SiteFooter } from "@/sections/site-footer";
 import { SiteHeader } from "@/sections/site-header";
 
@@ -18,7 +20,8 @@ export const LegalDocument = ({
   title: string;
   sections: LegalSection[];
 }) => (
-  <>
+  <div className={placarFonts}>
+    <SkipLink />
     <SiteHeader />
     <main id="conteudo">
       <SectionWrapper theme="light">
@@ -61,5 +64,5 @@ export const LegalDocument = ({
       </SectionWrapper>
     </main>
     <SiteFooter />
-  </>
+  </div>
 );
