@@ -8,6 +8,7 @@ module.exports = {
         "http://localhost/termos/",
         "http://localhost/modelo-2/",
         "http://localhost/modelo-4/",
+        "http://localhost/modelo-5/",
         "http://localhost/modelo-6/",
         "http://localhost/modelo-1/",
       ],

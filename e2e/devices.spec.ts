@@ -39,6 +39,7 @@ const HOME_ROUTES = [
   "/",
   "/modelo-2/",
   "/modelo-4/",
+  "/modelo-5/",
   "/modelo-6/",
   "/modelo-3/",
   "/modelo-1/",
@@ -110,6 +111,7 @@ const TWO_STEP_ROUTES = [
   "/modelo-2/",
   "/modelo-3/",
   "/modelo-4/",
+  "/modelo-5/",
   "/modelo-6/",
 ];
 
