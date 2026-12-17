@@ -26,7 +26,7 @@ export const LegalDocument = ({
     <main id="conteudo">
       <SectionWrapper theme="light">
         <article className="max-w-[70ch] text-base text-fg leading-relaxed">
-          <h1 className="text-balance font-display text-(--heading) text-h2 uppercase tracking-[0.01em]">
+          <h1 className="text-balance hyphens-auto font-display [overflow-wrap:anywhere] text-(--heading) text-h2 uppercase tracking-[0.01em]">
             {title}
           </h1>
           <p className="mt-4 text-(--muted)">
@@ -51,7 +51,7 @@ export const LegalDocument = ({
             <section key={section.id} className="mt-12">
               <h2
                 id={section.id}
-                className="font-display text-(--heading) text-h3 uppercase tracking-[0.01em]"
+                className="hyphens-auto font-display text-(--heading) text-h3 uppercase [overflow-wrap:anywhere] tracking-[0.01em]"
               >
                 {section.title}
               </h2>
