@@ -11,8 +11,8 @@ const NAV_LINKS = [
 export const SiteHeader = () => (
   <header data-theme="dark" className="sticky top-0 z-40 h-[70px] text-fg">
     <div className="site-header-pill">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
-        <p className="font-display text-2xl uppercase tracking-[0.01em]">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 md:gap-4 md:px-8">
+        <p className="font-display text-xl uppercase tracking-[0.01em] md:text-2xl">
           IronForge
         </p>
         <nav aria-label="Principal" className="hidden md:block">
