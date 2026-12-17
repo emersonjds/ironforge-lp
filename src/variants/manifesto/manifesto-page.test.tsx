@@ -13,31 +13,28 @@ const SECTION_TITLES = [
   "Seis coisas que todo personal sabe.",
   "Quem já assina o manifesto.",
   "Alunos ilimitados por R$ 39,90 ao mês.",
-  "Assine embaixo. Seu acesso começa aqui.",
+  "Garanta seu acesso antecipado. 30 dias grátis, sem cartão.",
 ];
 
 const STATEMENTS = [
   [
-    "Não é planilha copiada aluno por aluno.",
-    "É ficha com periodização por blocos, montada uma vez.",
+    "Não é copiar a planilha para cada aluno.",
+    "É montar uma vez e atribuir a vários alunos.",
   ],
+  ["Não é PDF perdido na conversa.", "É o treino do dia no app, com vídeo."],
   [
-    "Não é PDF perdido na conversa.",
-    "É o treino do dia no app do aluno, com vídeo em cada exercício.",
-  ],
-  [
-    "Não é uma mensagem para cada aluno.",
-    "É uma atribuição só para a turma inteira.",
+    "Não é mandar uma mensagem para cada aluno.",
+    "É atribuir à turma inteira de uma vez.",
   ],
   [
     "Não é descobrir só depois que o aluno sumiu.",
     "É ver a frequência de cada aluno no painel.",
   ],
   [
-    "Não é mais uma conta para o aluno pagar.",
-    "É grátis para ele. Quem assina é você.",
+    "Não é mais uma mensalidade para o aluno.",
+    "É grátis para o aluno. Quem assina é você.",
   ],
-  ["Não é mais um app de treino.", "É IronForge."],
+  ["Não é só um app de treino.", "É o seu painel e o app do aluno, juntos."],
 ];
 
 const BELIEFS = [
@@ -124,6 +121,32 @@ describe("ManifestoPage", () => {
     expect(section).toHaveTextContent(
       "Registro de série em um toque · em breve",
     );
+  });
+
+  it("shows a full screen beside statements 2 to 5, with no price box", () => {
+    render(<ManifestoPage />);
+    const section = document.getElementById("como-funciona") as HTMLElement;
+    const items = within(section).getAllByRole("listitem");
+    for (const item of items.slice(1, 5)) {
+      expect(item.querySelector(".statement-screen")).not.toBeNull();
+      expect(item.querySelector(".statement-crop")).toBeNull();
+    }
+    expect(items[4]).toHaveTextContent("Grátis para o aluno");
+    expect(section).not.toHaveTextContent("Aluno: R$ 0");
+  });
+
+  it("lists what happens after sign-up beside the form", () => {
+    render(<ManifestoPage />);
+    const form = document.getElementById("acesso-antecipado") as HTMLElement;
+    expect(within(form).getByText("O que acontece depois")).toBeInTheDocument();
+    const steps = form.querySelectorAll("ol.manifesto-steps > li");
+    expect(
+      [...steps].map((step) => step.querySelector("h3")?.textContent),
+    ).toEqual([
+      "Você deixa nome e e-mail",
+      "Avisamos quando abrir",
+      "Você monta e atribui",
+    ]);
   });
 
   it("lists the six beliefs in the single dark band", () => {

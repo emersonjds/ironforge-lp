@@ -137,36 +137,58 @@ export const ManifestoPrice = () => (
   </section>
 );
 
+const NEXT_STEPS = [
+  {
+    title: "Você deixa nome e e-mail",
+    line: "Leva menos de um minuto, sem cartão.",
+  },
+  {
+    title: "Avisamos quando abrir",
+    line: "Seu acesso antecipado chega por e-mail, com o preço travado.",
+  },
+  {
+    title: "Você monta e atribui",
+    line: "Crie a ficha, escolha os alunos e atribua. O aluno vê o treino no app.",
+  },
+];
+
 export const ManifestoForm = () => (
   <section
     id="acesso-antecipado"
     aria-labelledby="acesso-titulo"
     className="manifesto-section"
   >
-    <div className="manifesto-container grid items-start gap-10 lg:grid-cols-12">
+    <div className="manifesto-container grid items-center gap-10 lg:grid-cols-12">
       <div className="manifesto-form-card lg:col-span-6">
         <h2 id="acesso-titulo" className="manifesto-h2 text-fg">
-          Assine embaixo.{" "}
+          Garanta seu acesso antecipado.{" "}
           <span className="text-(--muted-headline)">
-            Seu acesso começa aqui.
+            30 dias grátis, sem cartão.
           </span>
         </h2>
         <p className="mt-3 mb-6 text-(--muted) text-lg">
-          Deixe nome e e-mail. Avisamos quando seu acesso abrir.
+          Deixe nome e e-mail. Avisamos quando seu acesso abrir, com o preço
+          travado.
         </p>
         <div data-slot="lead-form">
           <LeadForm steps />
         </div>
       </div>
-      <div className="hidden gap-6 text-(--muted) text-lg lg:col-span-5 lg:col-start-8 lg:grid">
-        {[0, 5].map((index) => (
-          <p key={index}>
-            <span className="mr-2 font-bold text-primary tabular-nums">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            {BELIEFS[index]}
-          </p>
-        ))}
+      <div className="lg:col-span-5 lg:col-start-8">
+        <p className="font-bold text-fg text-lg">O que acontece depois</p>
+        <ol className="manifesto-steps mt-6 grid gap-6">
+          {NEXT_STEPS.map((step, index) => (
+            <li key={step.title} className="flex gap-4">
+              <span className="grid size-9 shrink-0 place-content-center rounded-full bg-primary font-bold text-on-primary tabular-nums">
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="font-bold text-fg text-lg">{step.title}</h3>
+                <p className="mt-1 text-(--muted)">{step.line}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
