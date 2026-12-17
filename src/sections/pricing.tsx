@@ -108,10 +108,7 @@ export const Pricing = () => (
                   {tier.annual === "R$ 0" ? " para sempre" : "/ano"}
                 </span>
               </p>
-              <p className="font-semibold text-fg">{tier.students}</p>
-              {tier.intro ? (
-                <p className="text-sm text-fg">{tier.intro}</p>
-              ) : null}
+              <p className="font-semibold text-fg">{tier.audience}</p>
               <ul className="grid gap-2 text-sm text-fg">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex gap-2">

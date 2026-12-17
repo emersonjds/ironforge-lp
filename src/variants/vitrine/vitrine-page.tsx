@@ -4,7 +4,7 @@ import { SkipLink } from "@/components/skip-link";
 import { figtreeFont } from "@/components/template-fonts";
 import { COACH_HREF } from "@/content/cta";
 import { structuredDataJson } from "@/content/structured-data";
-import { VitrineCalculator } from "./vitrine-calculator";
+import { VitrineCalculator, VitrinePlans } from "./vitrine-calculator";
 import {
   VitrineFaq,
   VitrineFooter,
@@ -56,6 +56,7 @@ export const VitrinePage = () => (
       <VitrineHero />
       <VitrineTwoSides />
       <VitrineCalculator />
+      <VitrinePlans />
       <VitrineTryIt />
       <VitrineProof />
       <VitrineFaq />

@@ -38,13 +38,13 @@ export const FAQ = [
   {
     question: "Se o aluno não terminar o treino, conta?",
     answer:
-      "Conta. O IronForge mede constância, não completude: treino encerrado pela metade entra no histórico e no mapa de frequência.",
+      "Sim. O IronForge mede constância: todo treino registrado entra no histórico e no mapa de frequência do aluno.",
   },
   {
     question:
       "Como acompanhar a frequência e evitar que o aluno abandone o treino?",
     answer:
-      "Cada treino registrado entra no histórico e no mapa de frequência do aluno, inclusive o encerrado pela metade. O radar de retenção, que mostra quem está sumindo, está em breve.",
+      "Cada treino registrado entra no histórico e no mapa de frequência do aluno. O radar de retenção, que mostra quem está sumindo, está em breve.",
   },
   {
     question: "Tem dieta?",

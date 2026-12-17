@@ -1,3 +1,4 @@
+import { PricingTiers } from "@/components/showcase/pricing-tiers";
 import { PrimaryCta } from "./vitrine-hero";
 
 const ROWS = [
@@ -92,6 +93,14 @@ export const VitrineCalculator = () => (
           <PrimaryCta slot="calculator" />
         </div>
       </div>
+    </div>
+  </section>
+);
+
+export const VitrinePlans = () => (
+  <section aria-label="Planos" className="vitrine-section">
+    <div className="vitrine-container">
+      <PricingTiers />
     </div>
   </section>
 );

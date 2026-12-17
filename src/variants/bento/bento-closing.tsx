@@ -1,12 +1,12 @@
-import { BigWordmark } from "@/components/brand-mark";
+import { BigWordmark, BrandLink } from "@/components/brand-mark";
 import { IphoneFrame } from "@/components/iphone-frame";
 import { ProgressMockup } from "@/components/mockups/app-mockups";
 import { PillLink } from "@/components/pill";
+import { PricingTiers } from "@/components/showcase/pricing-tiers";
 import { StoreBadges } from "@/components/showcase/store-badges";
 import { COACH_CTA, COACH_HREF } from "@/content/cta";
 import { FAQ } from "@/content/faq";
 import { LeadForm } from "@/sections/lead-form";
-import { PrimaryCta } from "./bento-hero";
 
 export const BentoInkBand = () => (
   <section aria-labelledby="constancia-titulo" className="bento-ink">
@@ -17,9 +17,8 @@ export const BentoInkBand = () => (
           <span className="bento-tint">que treino perfeito</span>
         </h2>
         <p className="mt-4 max-w-[60ch] text-lg">
-          Aluno que termina metade do treino ainda conta o dia. Ele vê a
-          sequência continuar e volta amanhã. Você vê quem está treinando, sem
-          cobrar por mensagem.
+          O aluno vê a sequência de dias crescer e volta amanhã. Você acompanha
+          a frequência de cada um, sem cobrar por mensagem.
         </p>
       </div>
       <div className="bento-ink-phone">
@@ -75,11 +74,6 @@ const FAQ_PICKS = [
   "Quando as novidades chegam e como acompanho?",
 ];
 
-const PLANS = [
-  { name: "Grátis", price: "R$ 0", detail: "até 2 alunos" },
-  { name: "Essencial", price: "R$ 39,90/mês", detail: "ilimitados" },
-];
-
 export const BentoPrices = () => (
   <section
     id="precos"
@@ -91,31 +85,9 @@ export const BentoPrices = () => (
         Um preço para{" "}
         <span className="text-primary">cada fase da carteira</span>
       </h2>
-      <ul className="bento-prices mt-6 lg:mt-10">
-        {PLANS.map((plan) => (
-          <li key={plan.name} className="bento-tile">
-            <h3 className="font-bold text-fg text-xl">{plan.name}</h3>
-            <p className="bento-number mt-4 text-fg tabular-nums">
-              {plan.price}
-            </p>
-            <p className="mt-2 text-(--muted)">{plan.detail}</p>
-          </li>
-        ))}
-        <li className="bento-tile bento-pro">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-bold text-xl">Pro</h3>
-            <span className="bento-recommended rounded-full">Recomendado</span>
-          </div>
-          <p className="bento-number mt-4 tabular-nums">R$ 49,90/mês</p>
-          <p className="mt-2">ilimitados + turma inteira</p>
-          <div className="mt-6">
-            <PrimaryCta slot="pro" />
-          </div>
-        </li>
-      </ul>
-      <p className="mt-4 text-(--muted) text-sm">
-        Anual: pague 10 meses, use 12. 30 dias grátis, sem cartão.
-      </p>
+      <div className="mt-6 lg:mt-10">
+        <PricingTiers />
+      </div>
       <div id="perguntas" className="mx-auto mt-12 max-w-[760px]">
         <h3 className="font-bold text-fg text-xl">Dúvidas</h3>
         <div className="mt-3 border-line border-t">
@@ -175,8 +147,8 @@ export const BentoFooter = () => (
     <div className="bento-container bento-wordmark overflow-x-clip pt-10">
       <BigWordmark />
     </div>
-    <div className="bento-container flex flex-col gap-4 py-10 md:flex-row md:items-center md:justify-between">
-      <p className="font-bold text-fg text-lg">IronForge</p>
+    <div className="bento-container flex flex-col gap-4 py-10 lg:flex-row lg:items-center lg:justify-between">
+      <BrandLink />
       <nav aria-label="Documentos legais">
         <ul className="flex flex-wrap gap-x-6">
           {LEGAL_LINKS.map((link) => (

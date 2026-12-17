@@ -64,7 +64,9 @@ describe("app preview", () => {
     expect(
       screen.getByRole("region", { name: "Telas do app do aluno" }),
     ).toHaveAttribute("tabindex", "0");
-    expect(screen.getByText(/Terminou antes\? Tudo bem\./)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Você acompanha a frequência de cada aluno\./),
+    ).toBeInTheDocument();
   });
 });
 

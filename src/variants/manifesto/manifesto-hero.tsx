@@ -89,7 +89,7 @@ export const ManifestoHero = () => (
           Treino de hoje
         </Sticker>
         <Sticker rotate={3} className="manifesto-sticker-partial">
-          Parcial conta na frequência
+          Frequência de cada aluno
         </Sticker>
         <Sticker soon rotate={-2} className="manifesto-sticker-soon">
           Registro em um toque · em breve
@@ -135,8 +135,8 @@ const STATEMENTS: {
     extra: <p className="statement-tag">No plano Pro.</p>,
   },
   {
-    not: "Não é treino perdido porque ficou pela metade.",
-    is: "treino parcial contando na frequência.",
+    not: "Não é descobrir só depois que o aluno sumiu.",
+    is: "ver a frequência de cada aluno no painel.",
     crop: <ProgressMockup />,
   },
   {
@@ -198,60 +198,6 @@ export const ManifestoStatements = () => (
           </div>
         </li>
       </ol>
-    </div>
-  </section>
-);
-
-const NOUNS = [
-  "Periodização por blocos",
-  "Mesociclo",
-  "Treino do dia",
-  "Vídeo de execução",
-  "Turma inteira",
-  "Gestão de alunos",
-  "Histórico",
-  "Mapa de frequência",
-  "Treino parcial",
-  "Dieta montada por você",
-  "App iOS e Android",
-];
-
-const Nouns = ({ copy = false }: { copy?: boolean }) => (
-  <span className={copy ? "track-copy" : "track-set"}>
-    {NOUNS.map((noun) => (
-      <span key={noun} className="track-noun">
-        {noun}
-        <span className="text-primary">·</span>
-      </span>
-    ))}
-  </span>
-);
-
-export const ManifestoMarquee = () => (
-  <section aria-labelledby="dentro-titulo" className="marquee">
-    <div className="manifesto-container marquee-grid">
-      <h2
-        id="dentro-titulo"
-        className="font-bold text-(--muted) text-[13px] leading-snug"
-      >
-        O que tem dentro
-      </h2>
-      <ul className="sr-only">
-        {NOUNS.map((noun) => (
-          <li key={noun}>{noun}</li>
-        ))}
-      </ul>
-      <div className="marquee-row">
-        <div aria-hidden="true" className="track">
-          <Nouns />
-          <Nouns copy />
-        </div>
-      </div>
-      <label className="marquee-pause inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[#d0d3d9] bg-white px-[18px] font-semibold text-[15px] text-fg">
-        <input id="pausar" type="checkbox" className="sr-only" />
-        <span className="pause-on">Pausar</span>
-        <span className="pause-off">Continuar</span>
-      </label>
     </div>
   </section>
 );

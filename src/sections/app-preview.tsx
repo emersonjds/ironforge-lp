@@ -39,8 +39,7 @@ export const AppPreview = () => (
       </ul>
     </section>
     <p className="mt-6 max-w-[62ch] text-lead text-fg">
-      Terminou antes? Tudo bem. Treino encerrado pela metade conta. O que
-      importa é a constância.
+      Você acompanha a frequência de cada aluno. O que importa é a constância.
     </p>
     <p className="mt-4 max-w-[62ch] text-subtle text-sm">
       Em breve: registro de série com progressão de carga, timer na tela de

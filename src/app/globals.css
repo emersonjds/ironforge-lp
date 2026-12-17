@@ -1051,24 +1051,6 @@
     background: #ffffff;
   }
 
-  & .verde-tier {
-    padding: 24px;
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    background: #ffffff;
-
-    &[data-recommended] {
-      border: 2px solid var(--primary);
-      box-shadow: 0 12px 32px rgb(0 0 0 / 0.08);
-    }
-  }
-
-  & .verde-price {
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 1;
-  }
-
   & .verde-wordmark {
     min-width: 0;
   }
@@ -3269,6 +3251,11 @@
   & .ba-bar {
     position: sticky;
     top: 0;
+
+    @media (min-width: 1024px) {
+      top: calc(4rem + 5px);
+    }
+
     z-index: 30;
     display: flex;
     align-items: center;
@@ -3712,4 +3699,22 @@
 
 .brand-mark {
   color: var(--mark, var(--primary));
+}
+
+.pricing-tier {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--bg);
+
+  &[data-recommended] {
+    border: 2px solid var(--primary);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.08);
+  }
+}
+
+.pricing-price {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
 }
