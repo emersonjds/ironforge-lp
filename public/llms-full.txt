@@ -9,7 +9,7 @@
 - Biblioteca de vídeos de execução
 - Gestão de alunos
 - Dieta montada e atribuída pelo personal no painel
-- Treino encerrado pela metade conta no histórico e na frequência
+- Histórico e mapa de frequência de cada aluno
 
 ## Em breve
 
@@ -66,11 +66,11 @@ Sim, você monta o treino por período e define séries, repetições e carga. R
 
 ### Se o aluno não terminar o treino, conta?
 
-Conta. O IronForge mede constância, não completude: treino encerrado pela metade entra no histórico e no mapa de frequência.
+Sim. O IronForge mede constância: todo treino registrado entra no histórico e no mapa de frequência do aluno.
 
 ### Como acompanhar a frequência e evitar que o aluno abandone o treino?
 
-Cada treino registrado entra no histórico e no mapa de frequência do aluno, inclusive o encerrado pela metade. O radar de retenção, que mostra quem está sumindo, está em breve.
+Cada treino registrado entra no histórico e no mapa de frequência do aluno. O radar de retenção, que mostra quem está sumindo, está em breve.
 
 ### Tem dieta?
 
