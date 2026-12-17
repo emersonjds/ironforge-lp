@@ -120,6 +120,7 @@ export const BentoForm = () => (
     id="acesso-antecipado"
     aria-labelledby="acesso-titulo"
     className="bento-section"
+    data-layout="centered"
   >
     <div className="bento-container">
       <div className="bento-form-card">

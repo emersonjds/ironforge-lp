@@ -340,7 +340,7 @@ const Form = () => (
   <section
     id="acesso-antecipado"
     aria-labelledby="acesso-titulo"
-    className="ba-section"
+    className="ba-section" data-layout="centered"
   >
     <div className="ba-container">
       <div className="ba-form-card">

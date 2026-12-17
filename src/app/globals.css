@@ -1660,7 +1660,7 @@
 
     & .bento-grid {
       grid-template-columns: repeat(12, 1fr);
-      grid-auto-rows: 120px;
+      grid-auto-rows: minmax(120px, auto);
       gap: 16px;
     }
 
@@ -1697,18 +1697,6 @@
       height: auto;
     }
 
-    &
-      :is(
-        [data-tile="t3"],
-        [data-tile="t4"],
-        [data-tile="t5"],
-        [data-tile="t6"],
-        [data-tile="t7"]
-      )
-      .bento-tile-ui {
-      overflow: hidden;
-    }
-
     & .bento-ink-grid {
       grid-template-columns: repeat(12, 1fr);
       align-items: center;
@@ -1724,7 +1712,7 @@
 
     & .bento-ink-phone-frame {
       width: 260px;
-      height: 440px;
+      height: auto;
     }
 
     & .bento-form-card {
@@ -2977,10 +2965,6 @@
   & .placar-testis {
     display: grid;
     gap: 32px;
-  }
-
-  & .placar-price-board {
-    max-width: 880px;
   }
 
   & .placar-choice {
