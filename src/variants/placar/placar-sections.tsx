@@ -102,7 +102,7 @@ export const PlacarHero = () => (
       <p className="mt-4 hidden max-w-[56ch] text-(--muted) text-lg lg:block">
         {HERO_SUB}
       </p>
-      <div className="mt-4 flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-start lg:mt-6">
+      <div className="mt-4 flex w-full flex-col gap-2 md:flex-row md:flex-wrap md:items-start lg:mt-6">
         <PrimaryCta slot="hero" />
         <div className="hidden md:block">
           <PillLink href="#como-funciona" variant="secondary">
